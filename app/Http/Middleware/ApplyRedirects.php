@@ -17,13 +17,16 @@ class ApplyRedirects
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! in_array($request->getMethod(), ['GET', 'HEAD'], true) || $request->is('admin', 'admin/*', 'livewire/*', '_debugbar/*')) {
+        $path = '/' . ltrim($request->path(), '/');
+
+        if (! in_array($request->getMethod(), ['GET', 'HEAD'], true) || Redirects::isProtectedSource($path)) {
             return $next($request);
         }
 
-        $match = Redirects::match('/' . ltrim($request->path(), '/'));
+        $match = Redirects::match($path);
 
-        if ($match === null) {
+        // Une cible relative au protocole (//evil.com) enverrait vers un autre domaine.
+        if ($match === null || ($match['code'] !== 410 && Redirects::isUnsafeTarget($match['to']))) {
             return $next($request);
         }
 

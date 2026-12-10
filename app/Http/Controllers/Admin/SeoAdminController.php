@@ -143,11 +143,16 @@ class SeoAdminController extends Controller
         $created = 0;
         $updated = 0;
         $errors = [];
-        $handle = fopen($request->file('file')->getRealPath(), 'r');
+        $path = $request->file('file')->getRealPath();
+        $delimiter = $this->delimiter($path);
+        $handle = fopen($path, 'r');
         $line = 0;
 
-        while (($row = fgetcsv($handle, 2000, $this->delimiter($request->file('file')->getRealPath()))) !== false) {
+        while (($row = fgetcsv($handle, 2000, $delimiter)) !== false) {
             $line++;
+            if ($line === 1 && isset($row[0])) {
+                $row[0] = $this->stripBom((string) $row[0]);
+            }
             [$from, $to, $code] = array_pad(array_map(fn ($cell) => trim((string) $cell), $row), 3, '');
 
             if ($line === 1 && ! str_starts_with($from, '/') && ! preg_match('#^https?://#i', $from)) {
@@ -166,7 +171,7 @@ class SeoAdminController extends Controller
 
             $redirect = Redirect::query()->firstOrNew(['from_path' => $from]);
             $redirect->exists ? $updated++ : $created++;
-            $redirect->fill(['to_url' => $this->normalizeTarget($to), 'status_code' => $code, 'is_active' => true, 'updated_by_id' => auth()->id()])->save();
+            $redirect->fill(['to_url' => $code === 410 ? '' : $this->normalizeTarget($to), 'status_code' => $code, 'is_active' => true, 'updated_by_id' => auth()->id()])->save();
         }
 
         fclose($handle);
@@ -184,7 +189,7 @@ class SeoAdminController extends Controller
             $out = fopen('php://output', 'w');
             fputcsv($out, ['ancienne_url', 'nouvelle_url', 'code', 'visites', 'derniere_visite']);
             Redirect::query()->orderBy('from_path')->each(function (Redirect $redirect) use ($out): void {
-                fputcsv($out, [$redirect->from_path, $redirect->to_url, $redirect->status_code, $redirect->hits, $redirect->last_hit_at?->toDateTimeString()]);
+                fputcsv($out, array_map($this->csvCell(...), [$redirect->from_path, $redirect->to_url, $redirect->status_code, $redirect->hits, $redirect->last_hit_at?->toDateTimeString()]));
             });
             fclose($out);
         }, 'redirections-' . now()->format('Y-m-d') . '.csv', ['Content-Type' => 'text/csv; charset=UTF-8']);
@@ -215,7 +220,7 @@ class SeoAdminController extends Controller
 
         return [
             'from_path' => Redirects::normalize($data['from_path']),
-            'to_url' => $this->normalizeTarget((string) ($data['to_url'] ?? '/')),
+            'to_url' => (int) $data['status_code'] === 410 ? '' : $this->normalizeTarget((string) ($data['to_url'] ?? '')),
             'status_code' => (int) $data['status_code'],
             'is_active' => $request->boolean('is_active', true),
             'note' => $data['note'] ?? null,
@@ -236,6 +241,10 @@ class SeoAdminController extends Controller
             return 'les adresses de l’admin ne peuvent pas être redirigées.';
         }
 
+        if (Redirects::isProtectedSource($from)) {
+            return 'cette adresse technique (connexion, sitemap, robots…) ne peut pas être redirigée.';
+        }
+
         if ($checkDuplicate && Redirect::query()->where('from_path', $from)->when($current, fn ($query) => $query->whereKeyNot($current->id))->exists()) {
             return 'une redirection existe déjà pour cette adresse.';
         }
@@ -247,6 +256,10 @@ class SeoAdminController extends Controller
         $target = $this->normalizeTarget($to);
         if ($target === '' || (! str_starts_with($target, '/') && ! preg_match('#^https://#i', $target))) {
             return 'la nouvelle adresse doit commencer par / ou https://.';
+        }
+
+        if (Redirects::isUnsafeTarget($target)) {
+            return 'la nouvelle adresse ne peut pas commencer par // ou /\\.';
         }
 
         $targetPath = str_starts_with($target, '/') ? Redirects::normalize($target) : null;
@@ -282,8 +295,29 @@ class SeoAdminController extends Controller
 
     private function delimiter(string $path): string
     {
-        $first = (string) fgets(fopen($path, 'r'));
+        $handle = fopen($path, 'r');
+        $first = $handle === false ? '' : (string) fgets($handle);
+        if ($handle !== false) {
+            fclose($handle);
+        }
 
         return substr_count($first, ';') > substr_count($first, ',') ? ';' : ',';
+    }
+
+    private function stripBom(string $cell): string
+    {
+        return str_starts_with($cell, "\xEF\xBB\xBF") ? substr($cell, 3) : $cell;
+    }
+
+    /**
+     * Neutralise l'injection de formules à l'ouverture dans un tableur.
+     */
+    private function csvCell(mixed $value): mixed
+    {
+        if (is_string($value) && $value !== '' && in_array($value[0], ['=', '+', '-', '@', "\t", "\r"], true)) {
+            return "'" . $value;
+        }
+
+        return $value;
     }
 }

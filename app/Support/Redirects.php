@@ -20,6 +20,14 @@ class Redirects
     /** Le memo est lie a l'instance de l'application (tests, workers longue duree). */
     private static ?int $appId = null;
 
+    /**
+     * Adresses qui ne peuvent jamais servir de source : admin, authentification,
+     * sonde de sante, Livewire et fichiers SEO techniques.
+     */
+    private const PROTECTED_EXACT = ['/login', '/logout', '/up', '/sitemap.xml', '/robots.txt'];
+
+    private const PROTECTED_PREFIXES = ['/admin', '/two-factor-challenge', '/forgot-password', '/reset-password', '/livewire', '/_debugbar'];
+
     public static function normalize(?string $path): string
     {
         $path = trim((string) $path);
@@ -34,6 +42,34 @@ class Redirects
         $path = preg_replace('#/+#', '/', $path) ?? $path;
 
         return $path === '/' ? '/' : rtrim(mb_strtolower($path), '/');
+    }
+
+    public static function isProtectedSource(?string $path): bool
+    {
+        $path = self::normalize($path);
+
+        if (in_array($path, self::PROTECTED_EXACT, true)) {
+            return true;
+        }
+
+        foreach (self::PROTECTED_PREFIXES as $prefix) {
+            if (str_starts_with($path, $prefix)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
+
+    /**
+     * Cible relative au protocole (//evil.com, /\evil.com) : url() et les
+     * navigateurs l'interpretent comme un autre domaine.
+     */
+    public static function isUnsafeTarget(?string $target): bool
+    {
+        $target = trim((string) $target);
+
+        return str_starts_with($target, '//') || str_starts_with($target, '/\\');
     }
 
     /**

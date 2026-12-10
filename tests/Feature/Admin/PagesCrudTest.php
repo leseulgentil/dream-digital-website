@@ -360,6 +360,18 @@ class PagesCrudTest extends TestCase
         ];
     }
 
+    public function test_image_paths_reject_protocol_relative_urls(): void
+    {
+        $this->post(route('admin.pages.store'), array_merge($this->formPayload(), [
+            'meta_image_path' => '//evil.tld/x.jpg',
+            'hero_image_path' => '//evil.tld/x.jpg',
+        ]))->assertSessionHasErrors(['meta_image_path', 'hero_image_path']);
+
+        $this->post(route('admin.pages.store'), array_merge($this->formPayload(), [
+            'meta_image_path' => '/img/cms/pages/a.jpg',
+        ]))->assertSessionHasNoErrors();
+    }
+
     private function formPayload(): array
     {
         return [

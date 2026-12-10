@@ -22,6 +22,7 @@ class ServiceStatusController extends Controller
 
         $incidents = ServiceIncident::query()
             ->published()
+            ->whereHas('service', fn ($query) => $query->where('is_public', true))
             ->with('service')
             ->where(function ($query) {
                 $query->whereNull('resolved_at')

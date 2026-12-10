@@ -42,7 +42,7 @@ class SiteImagesController extends Controller
     {
         $validated = $request->validate([
             'image_path' => ['nullable', 'string', 'max:500'],
-            'image' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
+            'image' => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
             'alt_fr' => ['nullable', 'string', 'max:220'],
             'alt_en' => ['nullable', 'string', 'max:220'],
             'label' => ['nullable', 'string', 'max:200'],

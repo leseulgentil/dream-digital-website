@@ -59,6 +59,7 @@
                 @php($asset = $item['asset'])
                 @php($usage = $item['usage'])
                 @php($siteImages = $item['site_images'])
+                @php($profiles = $item['profiles'])
                 <div class="col-xl-6">
                   <article class="border rounded p-3 h-100">
                     <div class="row g-3">
@@ -103,7 +104,7 @@
 
                         <div class="mt-3">
                           <h3 class="h6 mb-2">Utilisation</h3>
-                          @if($usage->isEmpty() && $siteImages->isEmpty())
+                          @if($usage->isEmpty() && $siteImages->isEmpty() && $profiles->isEmpty())
                             <p class="small text-muted mb-2">Cette image n’est utilisée nulle part.</p>
                             <form method="POST" action="{{ route('admin.media.destroy', $asset) }}" onsubmit="return confirm('Supprimer ce media du disque ?');">
                               @csrf
@@ -126,6 +127,12 @@
                                   <span class="text-muted">(image du site)</span>
                                 </li>
                               @endforeach
+                              @foreach($profiles as $profile)
+                                <li>
+                                  <a href="{{ route('admin.company-profile.edit') }}">{{ $profile->company_name ?: 'Profil société' }}</a>
+                                  <span class="text-muted">(image de partage {{ strtoupper((string) $profile->country_code) }}/{{ strtoupper((string) $profile->locale) }})</span>
+                                </li>
+                              @endforeach
                             </ul>
                           @endif
                         </div>
@@ -137,6 +144,9 @@
             </div>
           @endif
         </div>
+        @if($media->hasPages())
+          <div class="card-footer">{{ $media->links() }}</div>
+        @endif
       </div>
     </div>
   </div>

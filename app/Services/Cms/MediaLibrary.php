@@ -103,24 +103,62 @@ class MediaLibrary
     }
 
     /**
-     * @return array{pages: Collection<int, Page>, site_images: Collection<int, SiteImage>, total: int}
+     * Endroits où un média est utilisé : pages (image de partage, bandeau,
+     * sections), images du site et image de partage des profils société.
+     *
+     * Pour lister de nombreux médias, passer les collections préchargées
+     * (voir usageContext()) afin d'éviter de recharger les pages à chaque média.
+     *
+     * @param  array{pages?: Collection<int, Page>, site_images?: Collection<int, Collection<int, SiteImage>>, profiles?: Collection<int, CompanyProfile>}|null  $context
+     * @return array{pages: Collection<int, Page>, site_images: Collection<int, SiteImage>, profiles: Collection<int, CompanyProfile>, total: int}
      */
-    public function usage(MediaAsset|string $asset): array
+    public function usage(MediaAsset|string $asset, ?array $context = null): array
     {
         $path = $asset instanceof MediaAsset ? $asset->path : $asset;
+        $context ??= $this->usageContext($asset instanceof MediaAsset ? [$asset->id] : []);
 
-        $pages = Page::query()
-            ->orderBy('section')
-            ->orderBy('slug')
-            ->get(['id', 'section', 'slug', 'locale', 'title', 'meta_image_path', 'content_blocks'])
+        $pages = $context['pages']
             ->filter(fn (Page $page) => $page->meta_image_path === $path || $this->contains($page->content_blocks ?? [], $path))
             ->values();
 
-        $siteImages = $asset instanceof MediaAsset && Schema::hasTable('site_images')
-            ? SiteImage::query()->where('media_asset_id', $asset->id)->get()
+        $siteImages = $asset instanceof MediaAsset
+            ? ($context['site_images']->get($asset->id) ?? collect())->values()
             : collect();
 
-        return ['pages' => $pages, 'site_images' => $siteImages, 'total' => $pages->count() + $siteImages->count()];
+        $profiles = $context['profiles']
+            ->filter(fn (CompanyProfile $profile) => $profile->og_image_path === $path)
+            ->values();
+
+        return [
+            'pages' => $pages,
+            'site_images' => $siteImages,
+            'profiles' => $profiles,
+            'total' => $pages->count() + $siteImages->count() + $profiles->count(),
+        ];
+    }
+
+    /**
+     * Charge en une fois les données nécessaires au calcul d'utilisation.
+     *
+     * @param  array<int, int>  $assetIds  médias dont il faut charger les images du site
+     * @return array{pages: Collection<int, Page>, site_images: Collection<int, Collection<int, SiteImage>>, profiles: Collection<int, CompanyProfile>}
+     */
+    public function usageContext(array $assetIds = []): array
+    {
+        $pages = Page::query()
+            ->orderBy('section')
+            ->orderBy('slug')
+            ->get(['id', 'section', 'slug', 'locale', 'title', 'meta_image_path', 'content_blocks']);
+
+        $siteImages = $assetIds !== [] && Schema::hasTable('site_images')
+            ? SiteImage::query()->whereIn('media_asset_id', $assetIds)->orderBy('key')->get()->groupBy('media_asset_id')
+            : collect();
+
+        $profiles = Schema::hasTable('company_profiles') && Schema::hasColumn('company_profiles', 'og_image_path')
+            ? CompanyProfile::query()->whereNotNull('og_image_path')->get(['id', 'country_code', 'locale', 'company_name', 'og_image_path'])
+            : collect();
+
+        return ['pages' => $pages, 'site_images' => $siteImages, 'profiles' => $profiles];
     }
 
     public function urlFor(MediaAsset $asset): string
@@ -161,6 +199,10 @@ class MediaLibrary
 
         if (Schema::hasTable('company_profiles') && Schema::hasColumn('company_profiles', 'og_image_path')) {
             CompanyProfile::query()->where('og_image_path', $oldPath)->update(['og_image_path' => $newPath]);
+        }
+
+        if (Schema::hasTable('page_revisions') && Schema::hasColumn('page_revisions', 'meta_image_path')) {
+            DB::table('page_revisions')->where('meta_image_path', $oldPath)->update(['meta_image_path' => $newPath]);
         }
     }
 

@@ -7,10 +7,28 @@ use App\Http\Requests\Front\AiChatLeadRequest;
 use App\Http\Requests\Front\AiChatMessageRequest;
 use App\Models\AiChatSession;
 use App\Services\Ai\AiChatResponder;
+use App\Support\SiteChat;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Routing\Controllers\HasMiddleware;
 
-class AiChatController extends Controller
+class AiChatController extends Controller implements HasMiddleware
 {
+    /**
+     * Ancien assistant local : quand le site affiche Dialo (ou aucun chat),
+     * le widget est caché et ces routes ne doivent plus déclencher d'appel IA
+     * facturé. Le contrôle passe avant la validation des FormRequest.
+     */
+    public static function middleware(): array
+    {
+        return [
+            function ($request, $next) {
+                abort_unless(SiteChat::usesLocalAssistant(), 404);
+
+                return $next($request);
+            },
+        ];
+    }
+
     public function message(AiChatMessageRequest $request, AiChatResponder $responder): JsonResponse
     {
         $validated = $request->validated();

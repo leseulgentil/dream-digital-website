@@ -18,6 +18,13 @@
       </div>
     </div>
 
+    <div class="col-12">
+      <div class="alert alert-warning mb-0" role="alert">
+        Le nouveau site n’utilise plus ces liens : son méga-menu se modifie dans
+        <a href="{{ route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/_menu']) }}" class="alert-link">Pages du site &gt; Menu principal</a>.
+      </div>
+    </div>
+
     @if(session('status'))
       <div class="col-12">
         <div class="alert alert-success" role="alert">{{ session('status') }}</div>

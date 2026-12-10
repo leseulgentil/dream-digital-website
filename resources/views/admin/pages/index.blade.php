@@ -5,6 +5,12 @@
 @section('content')
   <div class="row g-6">
     <div class="col-12">
+      <div class="alert alert-info mb-0" role="alert">
+        Ici : articles du blog et textes juridiques. Les autres pages du nouveau site (services, tarifs, contact…) se modifient dans
+        <a href="{{ route('admin.site-pages.index') }}" class="alert-link">Pages du site</a>.
+      </div>
+    </div>
+    <div class="col-12">
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>

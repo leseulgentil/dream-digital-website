@@ -163,4 +163,14 @@ class SitePagesEditorTest extends TestCase
         $this->actingAs($viewer)->get(route('admin.site-pages.index'))->assertOk();
         $this->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/services/sms']))->assertForbidden();
     }
+
+    public function test_blog_and_legal_editors_link_to_the_new_urls(): void
+    {
+        $this->actingAs($this->admin());
+        $blog = Page::create(['slug' => 'mon-article', 'section' => 'blog', 'locale' => 'en', 'title' => 'Article', 'content_blocks' => [], 'is_published' => true, 'published_at' => now()]);
+        $legal = Page::create(['slug' => 'rgpd', 'section' => 'legal', 'locale' => 'fr', 'title' => 'Confidentialité', 'content_blocks' => [], 'is_published' => true, 'published_at' => now()]);
+
+        $this->get(route('admin.pages.edit', $blog))->assertOk()->assertSee('/en/resources/blog/mon-article', false);
+        $this->get(route('admin.pages.edit', $legal))->assertOk()->assertSee('/fr/legal/confidentialite', false);
+    }
 }

@@ -248,4 +248,15 @@ class MediaLibraryTest extends TestCase
         $response = $this->get(route('admin.media.index'))->assertOk()->assertSee('Visuel utilisé')->assertSee('Profil RDC');
         $this->assertInstanceOf(\Illuminate\Contracts\Pagination\LengthAwarePaginator::class, $response->viewData('media'));
     }
+
+    public function test_image_picker_offers_folder_filter(): void
+    {
+        $admin = User::factory()->create();
+        SiteImage::create(['key' => 'home.hero', 'default_path' => '/img/site/hero.webp']);
+
+        $this->actingAs($admin)->get(route('admin.site-images.index'))
+            ->assertOk()
+            ->assertSee('data-dd-media-folder', false)
+            ->assertSee("url.searchParams.set('folder', folderSelect.value)", false);
+    }
 }

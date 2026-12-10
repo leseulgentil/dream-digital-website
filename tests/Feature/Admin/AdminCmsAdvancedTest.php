@@ -64,6 +64,29 @@ class AdminCmsAdvancedTest extends TestCase
             ->assertSee('Titre revise');
     }
 
+    public function test_page_image_extension_comes_from_file_content_not_client_name(): void
+    {
+        $png = UploadedFile::fake()->image('source.png', 40, 40);
+        $disguised = new UploadedFile($png->getPathname(), 'cover.html', null, null, true);
+
+        $this->post(route('admin.pages.store'), [
+            'slug' => 'media-extension-test',
+            'section' => 'blog',
+            'locale' => 'fr',
+            'title' => 'Extension test',
+            'meta_description' => 'Description',
+            'lead' => 'Lead',
+            'sections_json' => '[]',
+            'image_file' => $disguised,
+            'is_published' => '1',
+        ])->assertRedirect(route('admin.pages.index'));
+
+        $path = Page::where('slug', 'media-extension-test')->firstOrFail()->meta_image_path;
+        $this->assertStringEndsWith('.png', $path);
+
+        File::delete(public_path(ltrim($path, '/')));
+    }
+
     public function test_media_library_lists_images_uploaded_from_pages(): void
     {
         $file = UploadedFile::fake()->image('cms-media.jpg', 800, 450);

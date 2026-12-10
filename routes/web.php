@@ -43,6 +43,7 @@ use App\Http\Controllers\Admin\AiImportController as AdminAiImportController;
 use App\Http\Controllers\Admin\AiKnowledgeController as AdminAiKnowledgeController;
 use App\Http\Controllers\Admin\AiWebSourcesController as AdminAiWebSourcesController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
@@ -410,9 +411,21 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         ->middleware('admin.permission:media.manage')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('/library', 'library')->name('library');
             Route::post('/', 'store')->name('store');
+            Route::post('/{media}/replace', 'replace')->name('replace');
             Route::put('/{media}', 'update')->name('update');
             Route::delete('/{media}', 'destroy')->name('destroy');
+        });
+
+    Route::prefix('admin/site-images')
+        ->name('admin.site-images.')
+        ->controller(AdminSiteImagesController::class)
+        ->middleware('admin.permission:media.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/{siteImage}', 'update')->name('update');
+            Route::post('/{siteImage}/reset', 'reset')->name('reset');
         });
 
     Route::prefix('admin/users')

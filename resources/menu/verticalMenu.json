@@ -45,6 +45,13 @@
       "permission": "media.manage"
     },
     {
+      "url": "admin/site-images",
+      "name": "Images du site",
+      "icon": "dd-menu-icon icon-base bx bx-images",
+      "slug": "admin.site-images",
+      "permission": "media.manage"
+    },
+    {
       "url": "admin/pricing",
       "name": "Pricing",
       "icon": "dd-menu-icon icon-base bx bx-purchase-tag-alt",

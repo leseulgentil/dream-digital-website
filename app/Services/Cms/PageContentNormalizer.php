@@ -24,15 +24,40 @@ class PageContentNormalizer
                     $body = $this->htmlToText($bodyHtml);
                 }
 
-                return [
+                $normalized = [
                     'heading' => trim(strip_tags((string) ($section['heading'] ?? ''))),
                     'body' => $body,
                     'body_html' => $bodyHtml,
                 ];
+
+                // Image de section remplaçable (choisie dans la médiathèque).
+                $imagePath = $this->imagePath($section['image_path'] ?? null);
+                if ($imagePath !== null) {
+                    $normalized['image_path'] = $imagePath;
+                    $normalized['image_alt'] = trim(strip_tags((string) ($section['image_alt'] ?? '')));
+                }
+
+                return $normalized;
             })
-            ->filter(fn (array $section) => $section['heading'] !== '' || $section['body'] !== '' || $section['body_html'] !== '')
+            ->filter(fn (array $section) => $section['heading'] !== '' || $section['body'] !== '' || $section['body_html'] !== '' || isset($section['image_path']))
             ->values()
             ->all();
+    }
+
+    private function imagePath(mixed $path): ?string
+    {
+        $path = trim((string) $path);
+        if ($path === '') {
+            return null;
+        }
+
+        foreach (config('dream-digital.cms.rich_text.allowed_image_prefixes', ['/img/cms/pages/']) as $prefix) {
+            if (str_starts_with($path, $prefix) && ! str_contains($path, '..')) {
+                return $path;
+            }
+        }
+
+        return null;
     }
 
     private function bodyToHtml(string $body): string

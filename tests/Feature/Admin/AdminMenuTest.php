@@ -70,6 +70,7 @@ class AdminMenuTest extends TestCase
             'Company Profile',
             'Blog',
             'Media CMS',
+            'Images du site',
             'Pricing',
             'Leads',
             'Suppression des données',

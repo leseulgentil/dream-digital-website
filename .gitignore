@@ -68,3 +68,6 @@ yarn-error.log
 
 /resources/assets/vendor/fonts/flags/**
 /resources/assets/vendor/fonts/fontawesome/**
+
+# Images téléversées depuis l’admin (médiathèque) : jamais versionnées
+/public/img/cms/

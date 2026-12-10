@@ -161,4 +161,12 @@ class SiteDesignPagesTest extends TestCase
             ->assertSee('<strong>validé</strong>', false)
             ->assertSee('1. Responsable');
     }
+
+    public function test_faq_panels_have_plain_html_attributes(): void
+    {
+        $this->get('/fr/services/sms')->assertOk()
+            ->assertSee('aria-controls="faq-0"', false)
+            ->assertSee('id="faq-0"', false)
+            ->assertDontSee('id=\\"faq-', false);
+    }
 }

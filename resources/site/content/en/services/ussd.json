@@ -1,0 +1,144 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "USSD: services available without Internet",
+  "lead": "Offer interactive menus on every phone, even without a smartphone or Internet connection: balance, registration, payment, surveys.",
+  "icon": "ussd",
+  "color": "#6366f1",
+  "badges": [
+   "USSD",
+   "Menus",
+   "All phones"
+  ],
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ],
+  "points": [
+   "Works on every phone",
+   "No Internet connection needed",
+   "Menus built with you"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "phone",
+   "All mobiles",
+   "Basic phones and smartphones alike."
+  ],
+  [
+   "bolt",
+   "Instant response",
+   "A real-time interactive session."
+  ],
+  [
+   "plug",
+   "Connected to your systems",
+   "The menu queries your application via API."
+  ]
+ ],
+ "steps": [
+  [
+   "Design the journey",
+   "Menu screens, choices and messages."
+  ],
+  [
+   "Get the short code",
+   "Requested from the country’s mobile carriers · [timeframes to be confirmed]"
+  ],
+  [
+   "Go live",
+   "Tests, then public launch."
+  ]
+ ],
+ "cases": [
+  [
+   "pay",
+   "Payment",
+   "Pay a bill or a subscription."
+  ],
+  [
+   "user",
+   "Registration",
+   "Register a customer or a beneficiary."
+  ],
+  [
+   "chart",
+   "Lookup",
+   "Balance, loyalty points, case status."
+  ],
+  [
+   "list",
+   "Survey",
+   "Short multiple-choice questions."
+  ]
+ ],
+ "specs": [
+  [
+   "Access",
+   "*XXX# short code depending on the carrier · [to be confirmed]"
+  ],
+  [
+   "Integration",
+   "HTTP API to your application"
+  ],
+  [
+   "Session",
+   "Limited duration set by the carrier"
+  ],
+  [
+   "Countries",
+   "[list of countries to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "Do I need a short code per carrier?",
+   "Often yes: each mobile carrier assigns its own code. We coordinate the process."
+  ],
+  [
+   "How long does a session last?",
+   "The duration is set by each carrier; menus must stay short."
+  ],
+  [
+   "Can I combine USSD and SMS?",
+   "Yes, for example to send an SMS receipt at the end of a USSD session."
+  ]
+ ],
+ "band": {
+  "title": "A service available to everyone",
+  "text": "Describe your USSD project and we will reply with a proposal.",
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "USSD",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "USSD — Dream Digital"
+ }
+}

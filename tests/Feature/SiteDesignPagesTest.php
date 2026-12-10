@@ -85,9 +85,9 @@ class SiteDesignPagesTest extends TestCase
         $this->get('/en/pricing')->assertOk();
     }
 
-    public function test_untranslated_english_page_declares_french_content(): void
+    public function test_english_pages_declare_english_content(): void
     {
-        $this->get('/en/carriers')->assertOk()->assertSee('<html lang="fr">', false);
+        $this->get('/en/carriers')->assertOk()->assertSee('<html lang="en">', false);
         $this->get('/en/services/sms')->assertOk()->assertSee('<html lang="en">', false);
     }
 

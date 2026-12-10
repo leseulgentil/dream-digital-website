@@ -1,0 +1,165 @@
+{
+ "hero": {
+  "eyebrow": "Platform · Mobile connectivity",
+  "title": "eSIM Zone: Internet wherever you travel",
+  "lead": "Local, regional and global data plans, activated in minutes by QR code, payable by card or Mobile Money.",
+  "icon": "mob",
+  "color": "#0E9F6E",
+  "brand": "esim",
+  "badges": [
+   "eSIM",
+   "iOS",
+   "Android"
+  ],
+  "cta1": [
+   "See the plans",
+   "/mobilite/forfaits/locaux"
+  ],
+  "cta2": [
+   "Become a partner",
+   "/mobilite/partenaires"
+  ],
+  "points": [
+   "Over 200 destinations · to be confirmed",
+   "Payment by card or Mobile Money",
+   "Installation by QR code in minutes"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "phone": true,
+ "shotsHead": [
+  "The app",
+  "eSIM Zone in pictures"
+ ],
+ "shotsNote": "App screens",
+ "shots": [
+  [
+   "Destinations",
+   "Search for your destination among the available countries.",
+   "img/site/esim-destinations.webp"
+  ],
+  [
+   "Plans",
+   "Compare plans by volume and duration.",
+   "img/site/esim-forfaits.webp"
+  ],
+  [
+   "Payment",
+   "Pay by card or Mobile Money.",
+   "img/site/esim-paiement.webp"
+  ],
+  [
+   "Installation",
+   "Install the eSIM by scanning the QR code.",
+   "img/site/esim-installation.webp"
+  ],
+  [
+   "My eSIMs",
+   "Find your eSIMs and your usage.",
+   "img/site/esim-suivi.webp"
+  ]
+ ],
+ "featHead": [
+  "Who it’s for",
+  "An offer for every need"
+ ],
+ "feats": [
+  {
+   "i": "plane",
+   "t": "Travellers",
+   "d": "One plan per trip.",
+   "k": [
+    "Buy before you leave",
+    "Activate on arrival",
+    "One-click top-up"
+   ]
+  },
+  {
+   "i": "layers",
+   "t": "Business",
+   "d": "Manage your teams’ plans.",
+   "k": [
+    "Business account",
+    "Usage tracking",
+    "Single invoice"
+   ]
+  },
+  {
+   "i": "cart",
+   "t": "Partners",
+   "d": "Resell eSIMs to your customers.",
+   "k": [
+    "Resale programme",
+    "Distribution tools",
+    "eSIM API"
+   ]
+  }
+ ],
+ "cases": [
+  [
+   "plane",
+   "Business travel",
+   "Connected from the airport."
+  ],
+  [
+   "user",
+   "Holidays",
+   "No surprise roaming charges."
+  ],
+  [
+   "brief",
+   "Fleets",
+   "Teams on assignment."
+  ],
+  [
+   "cart",
+   "Agencies",
+   "Sell data with the trip."
+  ]
+ ],
+ "faq": [
+  [
+   "Is my phone compatible?",
+   "The app checks compatibility before purchase."
+  ],
+  [
+   "Where are prices shown?",
+   "In the eSIM Zone app, by destination."
+  ],
+  [
+   "Can I keep my number?",
+   "Yes, the eSIM adds data without replacing your SIM card."
+  ]
+ ],
+ "band": {
+  "title": "Download eSIM Zone",
+  "text": "Available on iOS and Android · [store links to be provided]",
+  "cta1": [
+   "See the plans",
+   "/mobilite/forfaits/locaux"
+  ],
+  "cta2": [
+   "eSIM API",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Platforms",
+   "/services"
+  ],
+  [
+   "eSIM Zone",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplPlateforme",
+  "menu": "svc",
+  "title": "eSIM Zone — Dream Digital"
+ }
+}

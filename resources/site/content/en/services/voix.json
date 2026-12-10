@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "Voice: international termination and cloud telephony",
+  "lead": "Make international calls and give your teams cloud-hosted telephony, with quality monitoring on every route.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "Cloud",
+   "CDR"
+  ],
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "See SIP Trunking",
+   "/services/sip-trunking"
+  ],
+  "points": [
+   "Termination to Africa and worldwide",
+   "Business telephony with no hardware to install",
+   "Call quality monitoring"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "route",
+   "Selected routes",
+   "Several routes per destination to balance quality and cost."
+  ],
+  [
+   "gauge",
+   "Measured quality",
+   "ASR, ACD and call set-up time monitored."
+  ],
+  [
+   "cloud",
+   "Hosted in the cloud",
+   "No server to install on your premises."
+  ]
+ ],
+ "steps": [
+  [
+   "Define your needs",
+   "Destinations, estimated volumes, connection type."
+  ],
+  [
+   "Connect",
+   "SIP trunk to your IP-PBX or access to cloud telephony."
+  ],
+  [
+   "Call and track",
+   "Detailed CDRs and quality dashboards."
+  ]
+ ],
+ "cases": [
+  [
+   "users",
+   "Call centre",
+   "Outbound calls to your customers in Africa."
+  ],
+  [
+   "brief",
+   "Multi-country offices",
+   "Shared telephony for all your locations."
+  ],
+  [
+   "phone",
+   "Inbound numbers",
+   "Local inbound lines to your switchboard."
+  ],
+  [
+   "refresh",
+   "Backup",
+   "Backup route if your carrier has an incident."
+  ]
+ ],
+ "specs": [
+  [
+   "Signalling",
+   "SIP over UDP, TCP or TLS"
+  ],
+  [
+   "Codecs",
+   "G.711 (a-law, µ-law), G.729 · [list to be confirmed]"
+  ],
+  [
+   "Media",
+   "RTP, SRTP on request"
+  ],
+  [
+   "Billing",
+   "Per second or per minute depending on contract · [to be confirmed]"
+  ],
+  [
+   "Reports",
+   "Detailed CDRs, CSV export"
+  ]
+ ],
+ "faq": [
+  [
+   "Do I need to change my IP-PBX?",
+   "No. If your IP-PBX supports SIP, you just configure it with the trunk settings we send you."
+  ],
+  [
+   "Can I keep my numbers?",
+   "Portability depends on the country and your current carrier. We review each request case by case."
+  ],
+  [
+   "How is quality measured?",
+   "Per route and per destination: answer-seizure ratio (ASR), average call duration (ACD) and set-up time."
+  ]
+ ],
+ "band": {
+  "title": "Need voice pricing?",
+  "text": "Tell us your destinations and volumes and an engineer will reply.",
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "Voice",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "Voice — Dream Digital"
+ }
+}

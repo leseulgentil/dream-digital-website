@@ -1,0 +1,68 @@
+{
+ "eyebrow": "Mobility · eSIM plans",
+ "title": "Global plans",
+ "lead": "One plan to travel across several continents.",
+ "items": [
+  {
+   "cat": "World",
+   "title": "Global",
+   "text": "[number of countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "route",
+   "big": "GL",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "World",
+   "title": "Global Plus",
+   "text": "[number of countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "route",
+   "big": "G+",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  }
+ ],
+ "band": {
+  "title": "Ready to go?",
+  "text": "Prices and purchases are handled in the eSIM Zone app.",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Travellers",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Sample plans · volumes, durations and prices to be confirmed in the app.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Plans",
+   "/mobilite"
+  ],
+  [
+   "Global plans",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Global plans — Dream Digital"
+ }
+}

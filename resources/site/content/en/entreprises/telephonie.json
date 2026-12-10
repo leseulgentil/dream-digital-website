@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Business · Solutions",
+  "title": "Business telephony",
+  "lead": "SIP lines, virtual numbers and a cloud switchboard: telephony for all your sites, with no hardware to manage.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "DID",
+   "Cloud"
+  ],
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "SIP Trunking",
+   "/services/sip-trunking"
+  ],
+  "points": [
+   "SIP Trunking",
+   "Virtual numbers",
+   "Cloud switchboard"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "cloud",
+   "No hardware",
+   "The switchboard is hosted in the cloud."
+  ],
+  [
+   "globe",
+   "Multi-site",
+   "A shared numbering plan for all your offices."
+  ],
+  [
+   "head",
+   "Scalable",
+   "Move to the Dialo contact centre when you need it."
+  ]
+ ],
+ "steps": [
+  [
+   "Needs assessment",
+   "Sites, users, numbers."
+  ],
+  [
+   "Set-up",
+   "Trunk, numbers, extensions or cloud switchboard."
+  ],
+  [
+   "Follow-up",
+   "Support and call reports."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "Headquarters and subsidiaries",
+   "Shared telephony."
+  ],
+  [
+   "users",
+   "Mobile teams",
+   "Softphone app · [to be confirmed]"
+  ],
+  [
+   "phone",
+   "Home",
+   "IVR and queues."
+  ],
+  [
+   "head",
+   "Customer service",
+   "Upgrade to Dialo."
+  ]
+ ],
+ "specs": [
+  [
+   "Connection",
+   "SIP Trunking or cloud switchboard"
+  ],
+  [
+   "Numbers",
+   "Local DIDs"
+  ],
+  [
+   "Extensions",
+   "IP phones and softphones · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "Can I keep my IP-PBX?",
+   "Yes, with SIP Trunking. Otherwise we offer a cloud switchboard."
+  ]
+ ],
+ "band": {
+  "title": "Modernise your telephony",
+  "text": "Describe your sites and teams.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "DID numbers",
+   "/services/numeros-did"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Telephony",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "ent",
+  "title": "Telephony — Dream Digital"
+ }
+}

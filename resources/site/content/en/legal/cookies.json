@@ -1,0 +1,105 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Cookie policy",
+ "lead": "The cookies used on our websites and how to manage them.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "What is a cookie",
+   [
+    "A small file saved by your browser."
+   ]
+  ],
+  [
+   "Cookies used",
+   [],
+   null,
+   [
+    [
+     "Type",
+     "Use",
+     "Duration"
+    ],
+    [
+     "Necessary",
+     "Language, session, security",
+     "[to be confirmed]"
+    ],
+    [
+     "Audience measurement",
+     "Anonymised statistics",
+     "[to be confirmed]"
+    ],
+    [
+     "Marketing",
+     "Not used · [to be confirmed]",
+     "—"
+    ]
+   ]
+  ],
+  [
+   "Your choice",
+   [
+    "Only necessary cookies are set without your consent. You can change your choices at any time from the cookie banner."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookie policy",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Cookie policy — Dream Digital"
+ }
+}

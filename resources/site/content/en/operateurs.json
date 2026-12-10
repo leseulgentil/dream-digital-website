@@ -1,0 +1,74 @@
+{
+ "menu": "op",
+ "hero": {
+  "eyebrow": "Carriers and aggregators",
+  "title": "The telecom infrastructure connecting Africa to the world",
+  "lead": "A2P SMS, voice termination, numbering and SMPP and SIP interconnection, run on cloud platforms and monitored by a telecom team.",
+  "icon": "op",
+  "color": "#0B4847",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "See coverage",
+   "/couverture"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "Why us",
+  "A wholesale partner in Africa",
+  "Monitored routes and a dedicated technical contact."
+ ],
+ "proofs": [
+  [
+   "plug",
+   "SMPP 3.4 and SIP",
+   "Standard carrier protocols."
+  ],
+  [
+   "gauge",
+   "Monitored quality",
+   "ASR, ACD, delivery rate."
+  ],
+  [
+   "users",
+   "Local teams",
+   "DRC, Congo, Côte d’Ivoire, Kenya."
+  ],
+  [
+   "doc",
+   "Clear billing",
+   "CDRs and regular statements."
+  ]
+ ],
+ "band": {
+  "title": "Let’s exchange traffic",
+  "text": "Fill in the technical interconnection form.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "SMPP and SIP settings",
+   "/developpeurs/smpp-sip"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "op",
+  "title": "Carriers — Dream Digital"
+ }
+}

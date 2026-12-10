@@ -84,8 +84,8 @@ class SeoIndexableTest extends TestCase
         $response->assertDontSee('/fr/recherche</loc>', false);
         // Articles de démonstration en noindex.
         $response->assertDontSee('/fr/ressources/guides/article</loc>', false);
-        // Pas d'URL anglaise pour une page sans contenu anglais (repli FR).
-        $response->assertDontSee('/en/services/voice</loc>', false);
+        // Pages traduites (lot 2) : l'URL anglaise est listée.
+        $response->assertSee('/en/services/voice</loc>', false);
     }
 
     public function test_sitemap_contains_published_legal_pages(): void

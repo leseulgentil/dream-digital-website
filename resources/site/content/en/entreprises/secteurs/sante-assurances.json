@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Business · Healthcare and insurance",
+  "title": "Healthcare and insurance: reminders and assistance",
+  "lead": "Appointment reminders, case follow-up and a reachable helpline, with confidentiality respected.",
+  "icon": "heart",
+  "color": "#0B4847",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "Dialo",
+   "USSD"
+  ],
+  "pointsTitle": "Recommended services"
+ },
+ "issuesHead": [
+  "Challenges",
+  "What matters in your industry"
+ ],
+ "issues": [
+  [
+   "cal",
+   "Appointments",
+   "Reduce missed appointments."
+  ],
+  [
+   "lock",
+   "Confidentiality",
+   "Messages without sensitive medical data."
+  ],
+  [
+   "head",
+   "Assistance",
+   "An available helpline."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Recommended services"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Appointment reminders.",
+   "/services/sms"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Helpline.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "ussd",
+   "USSD",
+   "Case lookup without Internet.",
+   "/services/ussd",
+   "#6366f1"
+  ],
+  [
+   "voice",
+   "Voice",
+   "Outbound calls.",
+   "/services/voix"
+  ]
+ ],
+ "scenHead": [
+  "Typical scenario",
+  "How it works"
+ ],
+ "scen": [
+  [
+   "Booking an appointment",
+   "Immediate confirmation."
+  ],
+  [
+   "The day before",
+   "SMS reminder."
+  ],
+  [
+   "Question",
+   "The policyholder calls the helpline."
+  ]
+ ],
+ "faq": [
+  [
+   "Do the messages contain health data?",
+   "We recommend never including any; templates are designed with you."
+  ]
+ ],
+ "band": {
+  "title": "Simplify follow-up",
+  "text": "Talk to an expert.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Data security",
+   "/legal/securite"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Industries",
+   "/entreprises"
+  ],
+  [
+   "Healthcare and insurance",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Healthcare and insurance — Dream Digital"
+ }
+}

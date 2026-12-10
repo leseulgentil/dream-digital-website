@@ -1,0 +1,86 @@
+{
+ "cat": "Case study · Finance",
+ "title": "[Customer to be confirmed]: OTPs delivered faster",
+ "lead": "Case study template. The content will be written with the customer and published only with their consent.",
+ "author": "[Author to be confirmed]",
+ "date": "[date to be confirmed]",
+ "reading": 5,
+ "icon": "bank",
+ "color": "#0B4847",
+ "secs": [
+  [
+   "The context",
+   [
+    "[Customer situation to be written with them.]"
+   ]
+  ],
+  [
+   "The need",
+   [
+    "[Problem encountered, to be written.]"
+   ]
+  ],
+  [
+   "The solution",
+   [
+    "[Services deployed: SMS, OTP, Dialo…]"
+   ]
+  ],
+  [
+   "The results",
+   [
+    "[Results measured and confirmed by the customer.]"
+   ]
+  ]
+ ],
+ "tags": [
+  "Finance",
+  "OTP"
+ ],
+ "related": [
+  [
+   "Banks and fintechs",
+   "Industry",
+   "/entreprises/secteurs/finance"
+  ],
+  [
+   "SMS and OTP",
+   "Service",
+   "/services/sms"
+  ]
+ ],
+ "band": {
+  "title": "A similar project?",
+  "text": "Let’s talk.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "consentNote": "Published with the customer’s consent · [to be confirmed]",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Case studies",
+   "/ressources/etudes-de-cas"
+  ],
+  [
+   "Case study",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "noindex": true,
+  "title": "Case study — Dream Digital"
+ }
+}

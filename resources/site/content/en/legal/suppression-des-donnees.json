@@ -1,0 +1,164 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Data deletion",
+ "lead": "How to request the deletion of your personal data, including data received via WhatsApp, Facebook or Instagram.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "What you can request",
+   [
+    "You can request the deletion of the personal data Dream Digital holds about you: contact and account data, and conversation histories processed for our customers."
+   ]
+  ],
+  [
+   "How to do it",
+   [],
+   [
+    "Fill in the form below",
+    "Or write to privacy@dream-digital.info with the subject “Data deletion”",
+    "Or reply STOP to a message you received to stop receiving messages (this does not delete the data)"
+   ]
+  ],
+  [
+   "Verifying your identity",
+   [
+    "To protect your data, we may ask you to confirm your identity, for example with a code sent to the number concerned."
+   ]
+  ],
+  [
+   "Processing time",
+   [
+    "We acknowledge receipt within [time to be confirmed] and complete the deletion within [time to be confirmed], unless the law requires us to keep the data."
+   ]
+  ],
+  [
+   "Data we must keep",
+   [
+    "Some data (billing, CDRs, carrier regulatory obligations) may be kept for the period required by law, then deleted."
+   ]
+  ],
+  [
+   "Tracking your request",
+   [
+    "You are given a request number; you can use it to track the processing."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Full name",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "email",
+   "label": "Email",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Phone number concerned",
+   "type": "tel",
+   "ph": "+243 …",
+   "ac": "tel"
+  },
+  {
+   "id": "scopes",
+   "label": "Data concerned",
+   "type": "checks",
+   "opts": [
+    [
+     "account",
+     "Customer account"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp conversations"
+    ],
+    [
+     "sms",
+     "SMS messages"
+    ],
+    [
+     "contact_requests",
+     "Contact requests"
+    ],
+    [
+     "all",
+     "All my data"
+    ]
+   ]
+  },
+  {
+   "id": "message",
+   "label": "Details",
+   "type": "area"
+  }
+ ],
+ "formTitle": "Deletion request form",
+ "formLead": "Requests are tracked in the Dream Digital administration.",
+ "submit": "Send my deletion request",
+ "conf": "you receive an email with your request number.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Data deletion",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Data deletion — Dream Digital"
+ },
+ "form": "data-deletion"
+}

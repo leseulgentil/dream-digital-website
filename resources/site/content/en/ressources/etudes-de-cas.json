@@ -1,0 +1,70 @@
+{
+ "eyebrow": "Resources",
+ "title": "Case studies",
+ "lead": "Projects delivered with our customers. Each case study is published with the customer’s consent.",
+ "items": [
+  {
+   "cat": "Finance",
+   "title": "[Customer to be confirmed]: OTPs delivered faster",
+   "text": "Case study template to be completed with a real customer.",
+   "meta": "Bank · [country to be confirmed]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "bank",
+   "big": "",
+   "badge": "Template to be confirmed",
+   "color": "#0B4847"
+  },
+  {
+   "cat": "Retail",
+   "title": "[Customer to be confirmed]: order tracking on WhatsApp",
+   "text": "Case study template to be completed.",
+   "meta": "E-commerce · [country to be confirmed]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "cart",
+   "big": "",
+   "badge": "Template to be confirmed",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "Contact centre",
+   "title": "[Customer to be confirmed]: a contact centre in the cloud",
+   "text": "Case study template to be completed.",
+   "meta": "Services · [country to be confirmed]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "head",
+   "big": "",
+   "badge": "Template to be confirmed",
+   "color": "#1E3A8A"
+  }
+ ],
+ "band": {
+  "title": "Your project could be next",
+  "text": "Let’s talk about your needs.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "accent": "#0B4847",
+ "note": "All case studies are templates until a customer has given consent.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Case studies",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Case studies — Dream Digital"
+ }
+}

@@ -1,0 +1,102 @@
+{
+ "eyebrow": "Resources",
+ "title": "Technical guides",
+ "lead": "Step-by-step integrations, tested by our engineers.",
+ "items": [
+  {
+   "cat": "API",
+   "title": "Sending an SMS with the REST API",
+   "text": "From the test key to the first delivery receipt.",
+   "meta": "15 min",
+   "href": "/ressources/guides/article",
+   "icon": "code",
+   "big": "",
+   "badge": "",
+   "color": "#6366f1"
+  },
+  {
+   "cat": "SMPP",
+   "title": "Opening an SMPP bind",
+   "text": "Settings, tests and best practices.",
+   "meta": "20 min",
+   "href": "/ressources/guides/article",
+   "icon": "plug",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "SIP",
+   "title": "Configuring a SIP trunk on Asterisk",
+   "text": "Sample configuration and call tests.",
+   "meta": "25 min",
+   "href": "/ressources/guides/article",
+   "icon": "sip",
+   "big": "",
+   "badge": "",
+   "color": "#2d7ad9"
+  },
+  {
+   "cat": "WhatsApp",
+   "title": "Getting a WhatsApp template approved",
+   "text": "Categories, variables and common rejection reasons.",
+   "meta": "10 min",
+   "href": "/ressources/guides/article",
+   "icon": "wa",
+   "big": "",
+   "badge": "",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "eSIM",
+   "title": "Integrating the eSIM API",
+   "text": "Catalogue, ordering and QR code.",
+   "meta": "20 min",
+   "href": "/ressources/guides/article",
+   "icon": "mob",
+   "big": "",
+   "badge": "",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Dialo",
+   "title": "Connecting your numbers to Dialo",
+   "text": "Queues and IVR.",
+   "meta": "15 min",
+   "href": "/ressources/guides/article",
+   "icon": "head",
+   "big": "",
+   "badge": "",
+   "color": "#1E3A8A"
+  }
+ ],
+ "band": {
+  "title": "Missing a guide?",
+  "text": "Tell us what you want to integrate.",
+  "cta1": [
+   "Technical support",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "accent": "#6366f1",
+ "note": "",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Technical guides",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Technical guides — Dream Digital"
+ }
+}

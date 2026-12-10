@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Resources",
+ "title": "Help centre and FAQ",
+ "lead": "Answers to frequent questions and step-by-step procedures.",
+ "items": [
+  {
+   "cat": "Account",
+   "title": "How do I get an API key?",
+   "text": "The steps to access the API.",
+   "meta": "Account",
+   "href": "/ressources/aide/article",
+   "icon": "key",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "SMS",
+   "title": "Why isn’t my SMS delivered?",
+   "text": "Common causes and how to check them.",
+   "meta": "SMS",
+   "href": "/ressources/aide/article",
+   "icon": "sms",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "Billing",
+   "title": "How do I read my invoice?",
+   "text": "Lines, units and periods.",
+   "meta": "Billing",
+   "href": "/ressources/aide/article",
+   "icon": "doc",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "eSIM",
+   "title": "My eSIM won’t connect",
+   "text": "Checks to run on the phone.",
+   "meta": "eSIM",
+   "href": "/ressources/aide/article",
+   "icon": "mob",
+   "big": "",
+   "badge": "",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Data",
+   "title": "How do I request the deletion of my data?",
+   "text": "The procedure and timeframes.",
+   "meta": "Data",
+   "href": "/legal/suppression-des-donnees",
+   "icon": "trash",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "WhatsApp",
+   "title": "How do I unsubscribe from messages?",
+   "text": "Reply STOP or use the form.",
+   "meta": "Messaging",
+   "href": "/legal/consentement-messagerie",
+   "icon": "stop",
+   "big": "",
+   "badge": "",
+   "color": "#0b8b6b"
+  }
+ ],
+ "band": {
+  "title": "Can’t find the answer?",
+  "text": "Open a ticket with support.",
+  "cta1": [
+   "Technical support",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "accent": "#2d7ad9",
+ "note": "",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Help centre and FAQ",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Help centre and FAQ — Dream Digital"
+ }
+}

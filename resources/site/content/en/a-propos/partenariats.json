@@ -1,0 +1,96 @@
+{
+ "hero": {
+  "eyebrow": "Company",
+  "title": "Partnerships",
+  "lead": "We work with carriers, software vendors and resellers. The partnerships shown are to be confirmed before publication.",
+  "icon": "users",
+  "color": "#0B4847",
+  "cta1": [
+   "Contact us",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Partners",
+   "title": "Our partners",
+   "lead": "Partner logos and names will only be shown with their written consent.",
+   "cards": [
+    [
+     "brief",
+     "[Partner to be confirmed]",
+     "[Type of partnership]"
+    ],
+    [
+     "brief",
+     "[Partner to be confirmed]",
+     "[Type of partnership]"
+    ],
+    [
+     "brief",
+     "[Partner to be confirmed]",
+     "[Type of partnership]"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Become a partner",
+   "title": "Three ways to work with us",
+   "cards": [
+    [
+     "op",
+     "Carriers",
+     "Traffic exchange and interconnection."
+    ],
+    [
+     "cart",
+     "Resellers",
+     "Resale of our services and of eSIM Zone.",
+     null,
+     "#0E9F6E"
+    ],
+    [
+     "code",
+     "Software vendors",
+     "Integration of our APIs.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Become a partner",
+  "text": "Tell us about your business.",
+  "cta1": [
+   "Sales contact",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "eSIM partners",
+   "/mobilite/partenaires"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "About us",
+   "/a-propos"
+  ],
+  [
+   "Partnerships",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Partnerships — Dream Digital"
+ }
+}

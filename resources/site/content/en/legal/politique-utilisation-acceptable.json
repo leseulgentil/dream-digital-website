@@ -1,0 +1,103 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Acceptable use policy",
+ "lead": "What is prohibited on our messaging and voice networks and platforms.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Prohibited content",
+   [],
+   [
+    "Unsolicited messages (spam)",
+    "Unlawful, fraudulent or misleading content",
+    "Phishing and identity theft",
+    "Hateful or violent content"
+   ]
+  ],
+  [
+   "Prohibited traffic",
+   [],
+   [
+    "Diverted or artificially inflated traffic",
+    "Caller ID spoofing",
+    "Circumventing carrier rules"
+   ]
+  ],
+  [
+   "Controls",
+   [
+    "We monitor traffic to detect abuse and may block a suspicious send."
+   ]
+  ],
+  [
+   "Sanctions",
+   [
+    "Immediate account suspension in case of serious abuse · [to be confirmed]."
+   ]
+  ],
+  [
+   "Report abuse",
+   [
+    "abuse@dream-digital.info · [address to be confirmed]"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Acceptable use policy",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Acceptable use policy — Dream Digital"
+ }
+}

@@ -1,0 +1,572 @@
+{
+  "_meta": {
+    "template": "Accueil",
+    "title": "Dream Digital — Messaging, voice and connectivity for Africa",
+    "description": "Messaging, voice, contact centre and mobile connectivity: one telecom platform to engage your customers in Africa and worldwide."
+  },
+  "slides": [
+    {
+      "tab": "Business",
+      "eyebrow": "For businesses",
+      "title": "Connect with your customers, anywhere in the world.",
+      "lead": "Messaging, voice, contact centre and mobile connectivity: one telecom platform to engage your customers in Africa and worldwide.",
+      "cta1": "Request a quote",
+      "cta2": "Discover Dialo",
+      "args": [
+        "A single telecom partner, from messaging to contact centre",
+        "Local teams in Africa to support you",
+        "Documented APIs for your developers"
+      ],
+      "services": [
+        "Dialo",
+        "Business SMS and OTP",
+        "WhatsApp Business",
+        "SIP Trunking",
+        "eSIM Zone",
+        "API"
+      ],
+      "cases": [
+        "Banking OTP",
+        "Customer follow-up",
+        "Cloud call centre"
+      ]
+    },
+    {
+      "tab": "Carriers",
+      "eyebrow": "For carriers and aggregators",
+      "title": "The telecom infrastructure connecting Africa to the world.",
+      "lead": "SMPP and SIP interconnection, voice termination, A2P SMS and DID numbering, run on cloud platforms.",
+      "cta1": "Request an interconnection",
+      "cta2": "See coverage",
+      "args": [
+        "SMPP 3.4 and SIP interconnection",
+        "Routes monitored by a telecom team",
+        "Direct access to Central, West and East Africa"
+      ],
+      "services": [
+        "SMS Wholesale",
+        "Voice Wholesale",
+        "DID Numbers",
+        "SMPP",
+        "SIP",
+        "Corridors"
+      ],
+      "cases": [
+        "A2P termination",
+        "Voice transit",
+        "Africa–Europe corridors"
+      ]
+    },
+    {
+      "tab": "Dialo",
+      "eyebrow": "Cloud contact centre",
+      "title": "Your calls and messages, in a single console.",
+      "lead": "Dialo brings together voice, WhatsApp, Messenger, email and SMS for your agents and supervisors, with no hardware to install.",
+      "cta1": "Request a demo",
+      "cta2": "Discover Dialo",
+      "args": [
+        "Voice and digital channels in one agent workspace",
+        "Real-time supervision and wallboard",
+        "IVR, queues and campaigns"
+      ],
+      "services": [
+        "Voice",
+        "WhatsApp",
+        "Messenger",
+        "Email",
+        "SMS",
+        "Website chat"
+      ],
+      "cases": [
+        "Customer service",
+        "Debt collection",
+        "Technical support"
+      ]
+    },
+    {
+      "tab": "eSIM Zone",
+      "eyebrow": "International mobile connectivity",
+      "title": "Internet wherever you travel.",
+      "lead": "eSIM Zone offers local, regional and global data plans, activated in minutes, for travellers, businesses and partners.",
+      "cta1": "Discover eSIM Zone",
+      "cta2": "Become a partner",
+      "args": [
+        "Over 200 destinations · to be confirmed",
+        "Payment by card or Mobile Money",
+        "Installation by QR code in minutes"
+      ],
+      "services": [
+        "Local plans",
+        "Regional",
+        "Global",
+        "Business",
+        "Resale",
+        "eSIM API"
+      ],
+      "cases": [
+        "Travellers",
+        "Corporate fleets",
+        "Travel agencies"
+      ]
+    },
+    {
+      "tab": "Developers",
+      "eyebrow": "For developers",
+      "title": "A simple API. Carrier-grade protocols.",
+      "lead": "REST and webhooks for your applications, SMPP and SIP for your telecom platforms. Sandbox and code samples included.",
+      "cta1": "Start the Quickstart",
+      "cta2": "Documentation",
+      "args": [
+        "Send your first SMS in minutes",
+        "Status webhooks and inbound messages",
+        "cURL, Python, PHP and JavaScript examples"
+      ],
+      "services": [
+        "SMS API",
+        "Voice API",
+        "WhatsApp API",
+        "eSIM API",
+        "Webhooks",
+        "SMPP"
+      ],
+      "cases": [
+        "OTP",
+        "Notifications",
+        "SaaS integration"
+      ]
+    }
+  ],
+  "map": {
+    "places": {
+      "kin": {
+        "name": "DRC · Congo",
+        "role": "Dream Digital offices"
+      },
+      "abj": {
+        "name": "Côte d’Ivoire",
+        "role": "Dream Digital office"
+      },
+      "nbo": {
+        "name": "Kenya",
+        "role": "Dream Digital office"
+      },
+      "dkr": {
+        "name": "Dakar",
+        "role": "Reachable destination — illustrative"
+      },
+      "los": {
+        "name": "Lagos",
+        "role": "Reachable destination — illustrative"
+      },
+      "jnb": {
+        "name": "Johannesburg",
+        "role": "Reachable destination — illustrative"
+      },
+      "par": {
+        "name": "Paris",
+        "role": "Reachable destination — illustrative"
+      },
+      "lon": {
+        "name": "London",
+        "role": "Reachable destination — illustrative"
+      },
+      "dxb": {
+        "name": "Dubai",
+        "role": "Reachable destination — illustrative"
+      },
+      "bom": {
+        "name": "Mumbai",
+        "role": "Reachable destination — illustrative"
+      },
+      "sin": {
+        "name": "Singapore",
+        "role": "Reachable destination — illustrative"
+      },
+      "hkg": {
+        "name": "Hong Kong",
+        "role": "Reachable destination — illustrative"
+      },
+      "nyc": {
+        "name": "New York",
+        "role": "Reachable destination — illustrative"
+      },
+      "mia": {
+        "name": "Miami",
+        "role": "Reachable destination — illustrative"
+      },
+      "gru": {
+        "name": "São Paulo",
+        "role": "Reachable destination — illustrative"
+      }
+    },
+    "regions": {
+      "centrale": {
+        "label": "Central Africa",
+        "role": "Dream Digital offices in the DRC and the Republic of the Congo."
+      },
+      "ouest": {
+        "label": "West Africa",
+        "role": "Dream Digital office in Côte d’Ivoire. Destinations reachable across the sub-region."
+      },
+      "est": {
+        "label": "East Africa",
+        "role": "Dream Digital office in Kenya."
+      },
+      "australe": {
+        "label": "Southern Africa",
+        "role": "Reachable destinations — illustrative corridor."
+      },
+      "europe": {
+        "label": "Europe",
+        "role": "Reachable destinations — illustrative corridor."
+      },
+      "mo": {
+        "label": "Middle East",
+        "role": "Reachable destinations — illustrative corridor."
+      },
+      "asie": {
+        "label": "Asia",
+        "role": "Reachable destinations — illustrative corridor."
+      },
+      "am": {
+        "label": "Americas",
+        "role": "Reachable destinations — illustrative corridor."
+      }
+    },
+    "services": {
+      "all": "All services",
+      "sms": "SMS",
+      "voice": "Voice",
+      "did": "DID",
+      "esim": "eSIM"
+    },
+    "types": {
+      "office": "Dream Digital presence",
+      "dest": "Reachable destination"
+    }
+  },
+  "code_text": "Your verification code: 482913",
+  "shots": {
+    "agent": {
+      "title": "Agent workspace",
+      "text": "Voice and digital channels on the left, conversation in the centre, ongoing calls on the right."
+    },
+    "wall": {
+      "title": "Supervisor wallboard",
+      "text": "Live overview of the centre: agents, queues and conversations by channel."
+    },
+    "call": {
+      "title": "Call in progress",
+      "text": "Agent workspace: guided script, customer form and one-click call actions."
+    },
+    "histo": {
+      "title": "Call history",
+      "text": "All the centre’s calls, by channel, with filters, playback and export."
+    }
+  },
+  "requests": {
+    "devis": {
+      "title": "Quote request",
+      "text": "Businesses: messaging, voice, contact centre."
+    },
+    "ic": {
+      "title": "Interconnection request",
+      "text": "Carriers and aggregators: SMPP, SIP, voice termination."
+    },
+    "demo": {
+      "title": "DIALO demo",
+      "text": "See the cloud contact centre in action."
+    },
+    "esim": {
+      "title": "eSIM partnership",
+      "text": "Resale, distribution and API integration."
+    }
+  },
+  "texts": {
+    "top.aria-label-a-la-une": "Featured",
+    "top.aria-label-diapositives": "Slides",
+    "top.aria-label-mode-de-defilement": "Scrolling mode",
+    "top.auto": "Auto",
+    "top.manuel": "Manual",
+    "top.aria-label-diapositive-precedente": "Previous slide",
+    "top.aria-label-diapositive-suivante": "Next slide",
+    "top.plateformes-telecom-dans-le": "Cloud telecom platforms",
+    "top.apercu-illustratif": "Illustrative preview",
+    "top.vos-canaux-clients": "Your customer channels",
+    "top.en-ligne": "Online",
+    "top.canal": "Channel",
+    "top.usage": "Use",
+    "top.etat": "Status",
+    "top.whatsapp-business": "WhatsApp Business",
+    "top.modeles-et-conversations": "Templates and conversations",
+    "top.commande-n1042": "Order #1042",
+    "top.livre": "Delivered",
+    "top.sms-otp": "SMS OTP",
+    "top.expediteur-a-votre-marque": "Branded sender ID",
+    "top.code-482-913": "Code 482 913",
+    "top.dialo-file-support": "Dialo · Support queue",
+    "top.voix-et-omnicanal": "Voice and omnichannel",
+    "top.3-en-attente": "3 waiting",
+    "top.en-direct": "Live",
+    "top.exemple-dinterface-donnees-fictives": "Sample interface · fictitious data",
+    "top.supervision-des-routes": "Route monitoring",
+    "top.plateforme-cloud": "Cloud platform",
+    "top.destination": "Destination",
+    "top.service": "Service",
+    "top.proto": "Proto.",
+    "top.rdc-mobile": "DRC · mobile",
+    "top.sms-a2p": "A2P SMS",
+    "top.smpp": "SMPP",
+    "top.active": "Active",
+    "top.kenya-mobile": "Kenya · mobile",
+    "top.voice": "Voice",
+    "top.sip": "SIP",
+    "top.france-mobile": "France · mobile",
+    "top.surveillee": "Monitored",
+    "top.cote-divoire-fixe": "Côte d’Ivoire · landline",
+    "top.alt-capture-de-lespace-agent": "Screenshot of the Dialo agent workspace",
+    "top.alt-ecran-esim-zone-destinations": "eSIM Zone screen: destinations",
+    "top.alt-ecran-esim-zone-forfaits": "eSIM Zone screen: plans",
+    "top.curl": "cURL",
+    "top.post-v1sms-exemple": "POST /v1/sms · example",
+    "top.services-associes": "Related services",
+    "top.cas-dusage": "Use cases",
+    "top.defilement-automatique-sarrete-des": "Automatic scrolling · stops as soon as you point at the carousel",
+    "top.en-pause": "Paused",
+    "chiffres-cles.bilan-indicateurs": "Key figures",
+    "chiffres-cles.pays-couverts-pour-les": "countries covered for SMS",
+    "chiffres-cles.a-valider": "To be confirmed",
+    "chiffres-cles.sla-cible-de-disponibilite": "Target availability SLA",
+    "chiffres-cles.objectif-a-valider": "Target to be confirmed",
+    "chiffres-cles.pays-ou-nous-avons": "countries with our offices",
+    "chiffres-cles.a-confirmer": "To be confirmed",
+    "chiffres-cles.supervision-reseau": "network monitoring",
+    "chiffres-cles.smpp-sip": "SMPP · SIP",
+    "chiffres-cles.standards-operateur": "carrier standards",
+    "chiffres-cles.protocoles": "Protocols",
+    "services.catalogue-de-services": "Service catalogue",
+    "services.du-wholesale-operateur-aux": "From carrier wholesale to customer platforms.",
+    "services.voir-tous-les-tarifs": "See all pricing",
+    "services.operateurs": "Carriers",
+    "services.sms-wholesale": "SMS Wholesale",
+    "services.terminaison-sms-a2p-pour": "A2P SMS termination for carriers and aggregators, connected over SMPP.",
+    "services.smpp-34": "SMPP 3.4",
+    "services.dlr-temps-reel": "Real-time DLR",
+    "services.routes-premium": "Premium routes",
+    "services.decouvrir": "Learn more",
+    "services.voice-wholesale": "Voice Wholesale",
+    "services.terminaison-et-transit-voix": "International voice termination and transit over SIP interconnection.",
+    "services.sip": "SIP",
+    "services.cdr": "CDR",
+    "services.supervision": "Monitoring",
+    "services.did-numbers": "DID Numbers",
+    "services.numeros-locaux-et-internationaux": "Local and international numbers delivered to your SIP.",
+    "services.locaux": "Local",
+    "services.internationaux": "International",
+    "services.entreprises": "Business",
+    "services.sms-retail-et-api": "Retail SMS and API",
+    "services.sms-professionnels-otp-et": "Business SMS, OTP and notifications, via console or API.",
+    "services.otp": "OTP",
+    "services.marketing": "Marketing",
+    "services.api-rest": "REST API",
+    "services.sip-trunking": "SIP Trunking",
+    "services.raccordez-votre-ipbx-a": "Connect your IP-PBX to our voice network.",
+    "services.ipbx": "IP-PBX",
+    "services.numeros": "Numbers",
+    "services.cloud": "Cloud",
+    "services.whatsapp-business": "WhatsApp Business",
+    "services.conversations-whatsapp-a-grande": "WhatsApp conversations at scale, connected to your tools and to Dialo.",
+    "services.api-a-valider": "API · to be confirmed",
+    "services.modeles": "Templates",
+    "services.chatbots": "Chatbots",
+    "services.d": "D",
+    "services.plateforme": "Platform",
+    "services.dialo": "Dialo",
+    "services.centre-de-contact-cloud": "Cloud contact centre: voice, WhatsApp, SMS, IVR and analytics.",
+    "services.ccaas": "CCaaS",
+    "services.omnicanal": "Omnichannel",
+    "services.ivr": "IVR",
+    "services.esim-zone": "eSIM Zone",
+    "services.connectivite-mobile-internationale-pour": "International mobile connectivity for travellers, businesses and partners.",
+    "services.local": "Local",
+    "services.regional": "Regional",
+    "services.global": "Global",
+    "couverture.corridors-internationaux": "International corridors",
+    "couverture.un-reseau-dinterconnexion-entre": "An interconnection network between Africa and the world.",
+    "couverture.nos-plateformes-sont-hebergees": "Our platforms are hosted in the cloud. The links shown are illustrative until confirmed by Dream Digital.",
+    "couverture.aria-label-filtrer-par-service": "Filter by service",
+    "couverture.recherche-par-pays": "Search by country",
+    "couverture.bientot": "Soon",
+    "couverture.alt-carte-du-monde-stylisee": "Stylised world map",
+    "couverture.bureaux-dream-digital": "Dream Digital offices",
+    "couverture.destination-accessible": "Reachable destination",
+    "couverture.corridor-illustratif": "Illustrative corridor",
+    "couverture.interconnexion-confirmee-a-renseigner": "Confirmed interconnection · to be completed",
+    "couverture.partenaire-a-renseigner": "Partner · to be completed",
+    "couverture.regions": "Regions",
+    "couverture.aria-label-choisir-une-region": "Choose a region",
+    "couverture.voir-la-couverture-detaillee": "See detailed coverage",
+    "dialo.d": "D",
+    "dialo.dialo": "Dialo",
+    "dialo.centre-de-contact-cloud": "Cloud contact centre · by Dream Digital",
+    "dialo.votre-centre-de-contact": "Your contact centre, in the cloud.",
+    "dialo.appels-whatsapp-messenger-email": "Calls, WhatsApp, Messenger, email and SMS in a single console for your agents and supervisors.",
+    "dialo.decouvrir-dialo": "Discover Dialo",
+    "dialo.demander-une-demonstration": "Request a demo",
+    "dialo.aria-label-ecrans-dialo": "Dialo screens",
+    "dialo.captures-de-la-maquette": "Dialo mock-up screenshots · demo data",
+    "esim.esim-zone": "eSIM Zone",
+    "esim.global-esim-anytime-anywhere": "Global eSIM, Anytime, Anywhere · by Dream Digital",
+    "esim.internet-partout-ou-vous": "Internet wherever you travel.",
+    "esim.forfaits-locaux-regionaux-et": "Local, regional and global plans, payment by card or Mobile Money, installation by QR code. For travellers, businesses and reseller partners.",
+    "esim.decouvrir-esim-zone": "Discover eSIM Zone",
+    "esim.devenir-partenaire": "Become a partner",
+    "esim.alt-ecran-esim-zone-destinations": "eSIM Zone screen: Destinations",
+    "esim.destinations": "Destinations",
+    "esim.alt-ecran-esim-zone-forfaits": "eSIM Zone screen: Plans",
+    "esim.forfaits": "Plans",
+    "esim.alt-ecran-esim-zone-paiement": "eSIM Zone screen: Payment",
+    "esim.paiement": "Payment",
+    "esim.alt-ecran-esim-zone-installation": "eSIM Zone screen: Installation",
+    "esim.installation": "Installation",
+    "esim.alt-ecran-esim-zone-mes": "eSIM Zone screen: My eSIMs",
+    "esim.mes-esim": "My eSIMs",
+    "esim.voyageurs": "Travellers",
+    "esim.connectes-des-latterrissage-installation": "Connected as soon as you land, installation by QR code.",
+    "esim.entreprises": "Business",
+    "esim.equipez-vos-equipes-et": "Equip your teams and track usage.",
+    "esim.partenaires": "Partners",
+    "esim.revente-distribution-et-integration": "Resale, distribution and API integration.",
+    "developpeurs.developpeurs": "Developers",
+    "developpeurs.une-api-simple-des": "A simple API. Carrier-grade protocols.",
+    "developpeurs.rest-et-webhooks-pour": "REST and webhooks for your applications, SMPP and SIP for your telecom platforms.",
+    "developpeurs.creez-votre-cle-api": "Create your API key",
+    "developpeurs.depuis-lespace-client-en": "From the customer portal, in sandbox mode.",
+    "developpeurs.envoyez-votre-premier-sms": "Send your first SMS",
+    "developpeurs.un-appel-post-une": "One POST call, one JSON response.",
+    "developpeurs.recevez-les-statuts-par": "Receive statuses by webhook",
+    "developpeurs.dlr-et-messages-entrants": "DLRs and inbound messages to your URL.",
+    "developpeurs.smpp-34": "SMPP 3.4",
+    "developpeurs.sip": "SIP",
+    "developpeurs.rest-json": "REST · JSON",
+    "developpeurs.webhooks": "Webhooks",
+    "developpeurs.demarrer-le-quickstart": "Start the Quickstart",
+    "developpeurs.documentation": "Documentation",
+    "developpeurs.aria-label-langage": "Language",
+    "developpeurs.post-v1sms": "POST /v1/sms",
+    "developpeurs.reponse": "Response ·",
+    "developpeurs.202-accepted": "202 Accepted",
+    "developpeurs.statuts-delivered-et-failed": "Delivered and failed statuses and inbound messages, sent signed to your URL.",
+    "developpeurs.post-votreappwebhooksdlr": "POST your-app/webhooks/dlr",
+    "developpeurs.exemples-de-demonstration-endpoints": "Demo examples: endpoints, fields and codes are not contractual and remain to be confirmed by the technical team.",
+    "secteurs.solutions-par-secteur": "Solutions by industry",
+    "secteurs.des-usages-concrets-secteur": "Concrete use cases, industry by industry.",
+    "secteurs.secteur": "Industry",
+    "secteurs.cas-dusage": "Use cases",
+    "secteurs.services": "Services",
+    "secteurs.finance": "Finance",
+    "secteurs.3-secteurs": "· 3 industries",
+    "secteurs.banques-et-institutions-financieres": "Banks and financial institutions",
+    "secteurs.otp-alertes-de-transaction": "OTP, transaction alerts, contact centre",
+    "secteurs.sms-otp": "SMS OTP",
+    "secteurs.dialo": "Dialo",
+    "secteurs.voice": "Voice",
+    "secteurs.fintechs": "Fintechs",
+    "secteurs.verification-didentite-et-notifications": "Identity verification and notifications",
+    "secteurs.api-sms": "SMS API",
+    "secteurs.whatsapp": "WhatsApp",
+    "secteurs.assurances": "Insurance",
+    "secteurs.relances-sinistres-assistance": "Reminders, claims, assistance",
+    "secteurs.sms": "SMS",
+    "secteurs.commerce-et-services": "Commerce and services",
+    "secteurs.4-secteurs": "· 4 industries",
+    "secteurs.retail-et-ecommerce": "Retail and e-commerce",
+    "secteurs.confirmations-de-commande-et": "Order confirmations and campaigns",
+    "secteurs.sms-marketing": "Marketing SMS",
+    "secteurs.logistique-et-transport": "Logistics and transport",
+    "secteurs.suivi-de-livraison-equipes": "Delivery tracking, field teams",
+    "secteurs.ussd": "USSD",
+    "secteurs.esim": "eSIM",
+    "secteurs.sante": "Healthcare",
+    "secteurs.rappels-de-rendezvous-ligne": "Appointment reminders, information line",
+    "secteurs.tourisme-et-hotellerie": "Tourism and hospitality",
+    "secteurs.reservations-et-voyageurs-connectes": "Bookings and connected travellers",
+    "secteurs.esim-zone": "eSIM Zone",
+    "secteurs.public-et-technologie": "Public sector and technology",
+    "secteurs.2-secteurs": "· 2 industries",
+    "secteurs.administrations-publiques": "Public administrations",
+    "secteurs.information-citoyenne": "Citizen information",
+    "secteurs.plateformes-saas": "SaaS platforms",
+    "secteurs.communications-integrees-au-produit": "In-product communications",
+    "secteurs.api": "API",
+    "secteurs.webhooks": "Webhooks",
+    "a-propos.presence-internationale": "International presence",
+    "a-propos.des-plateformes-dans-le": "Platforms in the cloud, teams in Africa.",
+    "a-propos.nos-services-sont-operes": "Our services run on cloud platforms, reachable from anywhere. Our sales and technical teams are based in four countries.",
+    "a-propos.plateformes-cloud": "Cloud platforms",
+    "a-propos.supervision-par-nos-equipes": "Monitoring by our teams",
+    "a-propos.voir-nos-adresses": "See our addresses",
+    "a-propos.nos-bureaux": "Our offices",
+    "a-propos.cd": "CD",
+    "a-propos.republique-democratique-du-congo": "Democratic Republic of the Congo",
+    "a-propos.equipes-commerciales-et-techniques": "Sales and technical teams",
+    "a-propos.bureau": "Office",
+    "a-propos.cg": "CG",
+    "a-propos.republique-du-congo": "Republic of the Congo",
+    "a-propos.equipe-commerciale": "Sales team",
+    "a-propos.ci": "CI",
+    "a-propos.cote-divoire": "Côte d’Ivoire",
+    "a-propos.ke": "KE",
+    "a-propos.kenya": "Kenya",
+    "a-propos.equipe-commerciale-afrique-de": "Sales team · East Africa",
+    "a-propos.les-adresses-completes-figurent": "Full addresses are listed on the Contact page. A new country can be added through configuration.",
+    "confiance-et-infrastructure.confiance-et-infrastructure": "Trust and infrastructure",
+    "confiance-et-infrastructure.une-infrastructure-exploitee-par": "Infrastructure run by telecom engineers.",
+    "confiance-et-infrastructure.notre-infrastructure": "Our infrastructure",
+    "confiance-et-infrastructure.securite": "Security",
+    "confiance-et-infrastructure.acces-controles-chiffrement-des": "Controlled access, encrypted exchanges, isolated platforms.",
+    "confiance-et-infrastructure.redondance": "Redundancy",
+    "confiance-et-infrastructure.architecture-prevue-pour-la": "Architecture designed for service continuity — to be documented.",
+    "confiance-et-infrastructure.supervision": "Monitoring",
+    "confiance-et-infrastructure.suivi-des-routes-du": "Routes, traffic and incidents monitored by our teams.",
+    "confiance-et-infrastructure.performance": "Performance",
+    "confiance-et-infrastructure.routes-choisies-selon-la": "Routes chosen by measured quality, destination by destination.",
+    "confiance-et-infrastructure.assistance-technique": "Technical support",
+    "confiance-et-infrastructure.des-ingenieurs-joignables-pour": "Engineers you can reach for your interconnections.",
+    "confiance-et-infrastructure.qualite-de-service": "Quality of service",
+    "confiance-et-infrastructure.indicateurs-de-qualite-partages": "Quality indicators shared with our partners.",
+    "confiance-et-infrastructure.expertise-telecom": "Telecom expertise",
+    "confiance-et-infrastructure.smpp-sip-sbc-et": "SMPP, SIP, SBC and telecom billing.",
+    "confiance-et-infrastructure.conformite": "Compliance",
+    "confiance-et-infrastructure.cadre-reglementaire-et-licences": "Regulatory framework and licences shown once confirmed.",
+    "confiance-et-infrastructure.certifications-et-partenaires": "Certifications and partners",
+    "confiance-et-infrastructure.emplacement-apres-validation": "Placeholder · once confirmed",
+    "ressources.actualites-et-ressources": "News and resources",
+    "ressources.toutes-les-ressources": "All resources",
+    "ressources.guide-technique": "Technical guide",
+    "ressources.sujet-propose": "Proposed topic",
+    "ressources.connecter-votre-plateforme-a": "Connecting your platform to our hub over SMPP",
+    "ressources.date-de-publication": "[Publication date]",
+    "ressources.produit": "Product",
+    "ressources.dialo-les-nouveautes-de": "Dialo: what’s new in the agent console",
+    "ressources.mobilite": "Mobility",
+    "ressources.voyager-connecte-avec-esim": "Travelling connected with eSIM Zone",
+    "ressources.entreprise": "Company",
+    "ressources.dream-digital-de-lafrique": "Dream Digital, from Africa to the world",
+    "contact.dd": "DD",
+    "contact.contact-commercial": "Sales contact",
+    "contact.parlons-de-vos-besoins": "Let’s talk about your telecom needs.",
+    "contact.equipe-joignable": "Team available",
+    "contact.reponse-sous-delai-a": "Reply within [time to be confirmed]",
+    "contact.fr-en": "FR · EN",
+    "contact.votre-demande": "Your request",
+    "contact.aria-label-type-de-demande": "Request type",
+    "contact.un-ingenieur-commercial-etudie": "A sales engineer reviews your project and gets back to you.",
+    "contact.nous-appeler": "Call us",
+    "contact.continuer": "Continue:",
+    "chiffres-cles.aria-label": "Key figures",
+    "confiance-et-infrastructure.aria-label": "Trust and infrastructure",
+    "top.aria-label-aller-a-la-diapositive": "Go to slide",
+    "dialo.alt-capture-decran-dialo": "Dialo screenshot:"
+  }
+}

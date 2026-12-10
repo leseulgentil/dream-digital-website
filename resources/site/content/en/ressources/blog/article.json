@@ -1,0 +1,102 @@
+{
+ "cat": "Tips",
+ "title": "OTP: five best practices for codes that arrive",
+ "lead": "A verification code that arrives late is a customer who gives up. Here is what makes the difference.",
+ "author": "[Author to be confirmed]",
+ "date": "[date to be confirmed]",
+ "reading": 6,
+ "icon": "lock",
+ "color": "#2d7ad9",
+ "secs": [
+  [
+   "1. Choose a recognisable sender ID",
+   [
+    "Your brand name reassures customers and reduces spam reports."
+   ]
+  ],
+  [
+   "2. Write a short message",
+   [
+    "A code, how long it is valid and nothing else."
+   ],
+   [
+    "No link in an OTP SMS",
+    "No personal data",
+    "The code at the start of the message"
+   ]
+  ],
+  [
+   "3. Provide another channel",
+   [
+    "If the SMS doesn’t arrive, offer a voice call or WhatsApp."
+   ]
+  ],
+  [
+   "4. Limit validity",
+   [
+    "Five to ten minutes is enough in most cases."
+   ]
+  ],
+  [
+   "5. Track delivery receipts",
+   [
+    "DLRs show which destinations cause problems."
+   ]
+  ]
+ ],
+ "tags": [
+  "OTP",
+  "SMS",
+  "Security"
+ ],
+ "related": [
+  [
+   "Sending an SMS with the REST API",
+   "Technical guide",
+   "/ressources/guides/article"
+  ],
+  [
+   "Business SMS and OTP",
+   "Service",
+   "/services/sms"
+  ],
+  [
+   "Service status",
+   "Developers",
+   "/developpeurs/statut"
+  ]
+ ],
+ "band": {
+  "title": "Try the SMS API",
+  "text": "First send in the sandbox in minutes.",
+  "cta1": [
+   "Open the Quickstart",
+   "/developpeurs/quickstart"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Blog and news",
+   "/ressources/blog"
+  ],
+  [
+   "Article",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "title": "Article — Dream Digital"
+ }
+}

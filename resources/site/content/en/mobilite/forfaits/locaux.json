@@ -1,0 +1,116 @@
+{
+ "eyebrow": "Mobility · eSIM plans",
+ "title": "Local plans",
+ "lead": "One plan for a single country.",
+ "items": [
+  {
+   "cat": "Africa",
+   "title": "DRC",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "CD",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Africa",
+   "title": "Kenya",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "KE",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Africa",
+   "title": "Côte d’Ivoire",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "CI",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Europe",
+   "title": "France",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "FR",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Middle East",
+   "title": "United Arab Emirates",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "AE",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Americas",
+   "title": "United States",
+   "text": "[volume] · [duration]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "US",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  }
+ ],
+ "band": {
+  "title": "Ready to go?",
+  "text": "Prices and purchases are handled in the eSIM Zone app.",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Travellers",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Sample plans · volumes, durations and prices to be confirmed in the app.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Plans",
+   "/mobilite"
+  ],
+  [
+   "Local plans",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Local plans — Dream Digital"
+ }
+}

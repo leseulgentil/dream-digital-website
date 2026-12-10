@@ -1,0 +1,92 @@
+{
+ "eyebrow": "Mobility · eSIM plans",
+ "title": "Regional plans",
+ "lead": "One plan for several countries in the same region.",
+ "items": [
+  {
+   "cat": "Africa",
+   "title": "Africa",
+   "text": "[included countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "AF",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Europe",
+   "title": "Europe",
+   "text": "[included countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "EU",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Middle East",
+   "title": "Middle East",
+   "text": "[included countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "ME",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  },
+  {
+   "cat": "Asia",
+   "title": "Asia",
+   "text": "[included countries to be confirmed]",
+   "meta": "[price to be confirmed]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "AS",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "See in the app"
+  }
+ ],
+ "band": {
+  "title": "Ready to go?",
+  "text": "Prices and purchases are handled in the eSIM Zone app.",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Travellers",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Sample plans · volumes, durations and prices to be confirmed in the app.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Plans",
+   "/mobilite"
+  ],
+  [
+   "Regional plans",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Regional plans — Dream Digital"
+ }
+}

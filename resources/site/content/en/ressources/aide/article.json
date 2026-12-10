@@ -1,0 +1,84 @@
+{
+ "cat": "Help · SMS",
+ "title": "Why isn’t my SMS delivered?",
+ "lead": "The most common causes and how to check them.",
+ "author": "Dream Digital support",
+ "date": "[date to be confirmed]",
+ "reading": 4,
+ "icon": "help",
+ "color": "#2d7ad9",
+ "secs": [
+  [
+   "Check the status",
+   [
+    "The failed status comes with an error code in the webhook or the customer portal."
+   ]
+  ],
+  [
+   "Common causes",
+   [],
+   [
+    "Badly formatted number (international format expected)",
+    "Phone switched off or out of coverage",
+    "Sender ID not registered in the country",
+    "Recipient has unsubscribed (STOP)"
+   ]
+  ],
+  [
+   "Still stuck?",
+   [
+    "Open a ticket with the message ID."
+   ]
+  ]
+ ],
+ "tags": [
+  "SMS",
+  "Delivery"
+ ],
+ "related": [
+  [
+   "Service status",
+   "Developers",
+   "/developpeurs/statut"
+  ],
+  [
+   "Technical support",
+   "Contact",
+   "/contact/support"
+  ]
+ ],
+ "band": {
+  "title": "Open a ticket",
+  "text": "Support will reply.",
+  "cta1": [
+   "Technical support",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Help centre",
+   "/ressources/aide"
+  ],
+  [
+   "Help article",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "noindex": true,
+  "title": "Help article — Dream Digital"
+ }
+}

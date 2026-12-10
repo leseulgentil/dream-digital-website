@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Security and data protection",
+ "lead": "The measures we apply to protect our customers’ data and communications.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Hosting",
+   [
+    "Platforms hosted in the cloud, with separate test and production environments."
+   ]
+  ],
+  [
+   "Access",
+   [],
+   [
+    "Data access limited to authorised people",
+    "Strong authentication for administration · [to be confirmed]",
+    "Access logging"
+   ]
+  ],
+  [
+   "Encryption",
+   [
+    "HTTPS for websites and APIs; TLS available for SMPP and SIP; encryption of data at rest · [to be confirmed]."
+   ]
+  ],
+  [
+   "Incident management",
+   [
+    "Incident response procedure and notification of affected customers · [timeframes to be confirmed]."
+   ]
+  ],
+  [
+   "Report a vulnerability",
+   [
+    "security@dream-digital.info · security.txt file published on the website."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Security and data protection",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Security and data protection — Dream Digital"
+ }
+}

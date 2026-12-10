@@ -1,0 +1,96 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Terms of sale",
+ "lead": "The terms that apply to Dream Digital orders and contracts.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Orders",
+   [
+    "Every order is subject to a quote or a signed contract."
+   ]
+  ],
+  [
+   "Prices",
+   [
+    "Prices are quoted excluding tax in the currency shown on the quote · [to be confirmed]."
+   ]
+  ],
+  [
+   "Invoicing and payment",
+   [
+    "[Invoicing terms and payment deadlines to be confirmed.]"
+   ]
+  ],
+  [
+   "Service commitments",
+   [
+    "[Service levels to be confirmed.]"
+   ]
+  ],
+  [
+   "Termination",
+   [
+    "[Clause to be drafted.]"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Terms of sale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Terms of sale — Dream Digital"
+ }
+}

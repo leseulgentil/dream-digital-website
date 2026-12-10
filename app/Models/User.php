@@ -87,6 +87,41 @@ class User extends Authenticatable
             ->all();
     }
 
+    /**
+     * Anti-rejeu atomique : enregistre le pas TOTP seulement s'il est plus
+     * recent que le dernier utilise (deux requetes simultanees avec le meme
+     * code ne peuvent pas reussir toutes les deux).
+     */
+    public function claimTwoFactorStep(int $step): bool
+    {
+        $claimed = static::query()
+            ->whereKey($this->getKey())
+            ->where(fn ($query) => $query->whereNull('two_factor_last_step')->orWhere('two_factor_last_step', '<', $step))
+            ->update(['two_factor_last_step' => $step]) === 1;
+
+        if ($claimed) {
+            $this->forceFill(['two_factor_last_step' => $step])->syncOriginalAttribute('two_factor_last_step');
+        }
+
+        return $claimed;
+    }
+
+    /** Verifie un code TOTP (anti-rejeu) ou, a defaut, consomme un code de secours. */
+    public function verifyTwoFactorCode(string $code): bool
+    {
+        $code = trim($code);
+        if ($code === '' || ! $this->hasTwoFactorEnabled()) {
+            return false;
+        }
+
+        $step = \App\Support\Totp::verify((string) $this->two_factor_secret, $code, $this->two_factor_last_step);
+        if ($step !== null) {
+            return $this->claimTwoFactorStep($step);
+        }
+
+        return $this->useRecoveryCode($code);
+    }
+
     /** Consomme un code de secours ; renvoie true s'il etait valide. */
     public function useRecoveryCode(string $code): bool
     {

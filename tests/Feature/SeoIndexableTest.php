@@ -3,7 +3,9 @@
 namespace Tests\Feature;
 
 use Database\Seeders\BlogContentSeeder;
+use App\Models\Page;
 use Database\Seeders\CountrySeeder;
+use Database\Seeders\LegalPageSeeder;
 use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
@@ -82,15 +84,35 @@ class SeoIndexableTest extends TestCase
 
     public function test_sitemap_contains_legal_pages_both_locales(): void
     {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
+        $this->seed([CountrySeeder::class, ServiceSeeder::class, LegalPageSeeder::class]);
         config(['dream-digital.launch.public_indexable' => true]);
 
         $response = $this->get('/sitemap.xml');
         $response->assertOk();
-        foreach (['mentions', 'cgu', 'rgpd'] as $slug) {
+        // Chemins publics des pages historiques (config dream-digital.legal.public_slugs).
+        foreach (['mentions-legales', 'conditions-utilisation', 'confidentialite'] as $slug) {
             $response->assertSee("/fr/legal/{$slug}</loc>", false);
             $response->assertSee("/en/legal/{$slug}</loc>", false);
         }
+        // Plus de doublon avec l'ancienne liste codee en dur.
+        $response->assertDontSee('/fr/legal/mentions</loc>', false);
+    }
+
+    public function test_sitemap_skips_unpublished_legal_help_and_noindex_pages(): void
+    {
+        $this->seed([CountrySeeder::class, ServiceSeeder::class, LegalPageSeeder::class]);
+        config(['dream-digital.launch.public_indexable' => true]);
+
+        Page::where('section', 'legal')->where('slug', 'cgu')->where('locale', 'fr')->update(['is_published' => false]);
+        Page::where('section', 'legal')->where('slug', 'rgpd')->where('locale', 'fr')->first()
+            ->update(['content_blocks' => ['noindex' => true]]);
+        Page::create(['slug' => 'faq-interne', 'section' => 'help', 'locale' => 'fr', 'title' => 'FAQ', 'content_blocks' => [], 'is_published' => true, 'published_at' => now()]);
+
+        $response = $this->get('/sitemap.xml')->assertOk();
+        $response->assertDontSee('/fr/legal/conditions-utilisation</loc>', false);
+        $response->assertDontSee('/fr/legal/confidentialite</loc>', false);
+        $response->assertDontSee('faq-interne', false);
+        $response->assertSee('/en/legal/conditions-utilisation</loc>', false);
     }
 
     public function test_sitemap_contains_active_service_product_pages(): void

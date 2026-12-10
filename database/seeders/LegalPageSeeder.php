@@ -9,8 +9,9 @@ class LegalPageSeeder extends Seeder
 {
     /**
      * Peuple la table `pages` (section='legal') a partir du config
-     * dream-digital.legal.pages. Idempotent via updateOrCreate sur la
-     * cle composite (slug, section, country_id, locale).
+     * dream-digital.legal.pages. Creation seulement si absente (firstOrCreate
+     * sur la cle composite slug, section, country_id, locale) : relance a
+     * chaque deploiement sans toucher aux pages existantes.
      */
     public function run(): void
     {
@@ -38,25 +39,16 @@ class LegalPageSeeder extends Seeder
                     continue;
                 }
 
-                if (!empty($cfg['seed_once'])) {
-                    // Texte de base publie une seule fois : les modifications faites
-                    // ensuite dans l'admin ne sont jamais ecrasees par le seeder.
-                    Page::firstOrCreate($keys, $this->attributes($cfg, $locale, $title) + [
-                        'is_published' => true,
-                        'published_at' => now(),
-                        'editorial_status' => Page::STATUS_PUBLISHED,
-                        'review_notes' => 'Texte de base (10/12/2026) à adapter si besoin.',
-                    ]);
-                    continue;
-                }
-
-                Page::updateOrCreate(
-                    $keys,
-                    $this->attributes($cfg, $locale, $title) + [
-                        'is_published' => true,
-                        'published_at' => now(),
-                    ],
-                );
+                // Texte de base publie une seule fois (creation si absente) : le
+                // seeder tourne a chaque deploiement, il ne doit jamais ecraser un
+                // texte modifie ni republier une page depubliee dans l'admin.
+                Page::firstOrCreate($keys, $this->attributes($cfg, $locale, $title) + [
+                    'is_published' => true,
+                    'published_at' => now(),
+                ] + (!empty($cfg['seed_once']) ? [
+                    'editorial_status' => Page::STATUS_PUBLISHED,
+                    'review_notes' => 'Texte de base (10/12/2026) à adapter si besoin.',
+                ] : []));
             }
         }
 

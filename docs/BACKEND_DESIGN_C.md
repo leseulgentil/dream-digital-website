@@ -82,3 +82,20 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
   Forme lue par le front : section `legal`, `content_blocks` = `eyebrow`, `lead`, `last_updated`, `sections[{heading, body (HTML)}]`.
 - Pour le front : `SiteSettings::get('seo.title_suffix')`, `SiteSettings::get('seo.default_og_image')` et les codes de vérification
   sont à injecter dans le `<head>` du nouveau layout.
+
+## 4. Double authentification et journal d'activité (PR feat/back-security)
+
+- **Double authentification (TOTP, RFC 6238, sans dépendance)** : `App\Support\Totp` (HMAC-SHA1, 30 s, 6 chiffres, ±1 pas, rejeu refusé via `users.two_factor_last_step`).
+  Secret et 8 codes de secours chiffrés en base (`encrypted`, `encrypted:array`).
+  - Écran **Admin > Sécurité du compte** (`admin.security.two-factor.show`), ouvert à tout utilisateur : activation (mot de passe exigé, refusée si la 2FA est déjà active), clé à saisir + lien `otpauth://`,
+    confirmation par code, codes de secours affichés une seule fois, régénération et désactivation (mot de passe **et** code TOTP ou code de secours exigés ; la désactivation invalide le jeton « Se souvenir de moi »).
+  - Connexion : si la 2FA est active, `login` redirige vers `two-factor.challenge` (code ou code de secours, 10 min, 10 essais/min par IP et 5 codes faux par compte sur 15 min, après quoi la demande est oubliée).
+    Anti-rejeu atomique : `two_factor_last_step` est mis à jour par un UPDATE conditionnel (`User::claimTwoFactorStep`).
+  - Utilisateurs : `admin.users.reset-two-factor` pour un collègue qui a perdu son téléphone (invalide aussi son jeton « Se souvenir de moi »).
+  - Pas de QR code : il faudrait une bibliothèque (ex. `qrcode` côté navigateur). La saisie de la clé fonctionne avec toutes les applications.
+- **Journal d'activité** (`activity_logs`, écran `admin.activity-log.index`, permission `activity_log.view` : propriétaire, admin) :
+  connexions, échecs, déconnexions, événements de sécurité, et créations/modifications/suppressions faites par un utilisateur connecté
+  (trait `App\Models\Concerns\LogsActivity` sur Page, Redirect, MediaAsset, SiteImage, AiProvider, SiteSetting, User, RoleProfile,
+  NavigationItem, CompanyProfile, ServiceStatus, ServiceIncident, ServicePrice). Seuls les **noms** des champs modifiés sont gardés.
+  Conservation : `DD_ACTIVITY_LOG_RETENTION_DAYS` (365 j), purge quotidienne planifiée (`model:prune` sur `ActivityLog`, `routes/console.php`).
+  Échec de connexion : l'identifiant saisi n'est gardé que s'il est un e-mail valide.

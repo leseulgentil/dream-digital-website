@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 
 class RoleProfile extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Profil d\'accès';
+
     public const PERMISSION_ADMIN_ACCESS = 'admin.access';
 
     public const PERMISSION_DASHBOARD_VIEW = 'dashboard.view';
@@ -44,6 +49,8 @@ class RoleProfile extends Model
     public const PERMISSION_AI_PROVIDERS_MANAGE = 'ai_providers.manage';
 
     public const PERMISSION_SEO_MANAGE = 'seo.manage';
+
+    public const PERMISSION_ACTIVITY_LOG_VIEW = 'activity_log.view';
 
     public const PERMISSION_USERS_MANAGE = 'users.manage';
 
@@ -85,6 +92,7 @@ class RoleProfile extends Model
             self::PERMISSION_AI_KNOWLEDGE_MANAGE => 'Base IA - edition',
             self::PERMISSION_AI_PROVIDERS_MANAGE => 'Fournisseurs IA et clés',
             self::PERMISSION_SEO_MANAGE => 'SEO : réglages et redirections',
+            self::PERMISSION_ACTIVITY_LOG_VIEW => 'Journal d\'activité',
             self::PERMISSION_USERS_MANAGE => 'Utilisateurs',
             self::PERMISSION_PROFILES_MANAGE => 'Profils & acces',
         ];
@@ -114,6 +122,7 @@ class RoleProfile extends Model
                 self::PERMISSION_AI_KNOWLEDGE_MANAGE,
                 self::PERMISSION_AI_PROVIDERS_MANAGE,
                 self::PERMISSION_SEO_MANAGE,
+                self::PERMISSION_ACTIVITY_LOG_VIEW,
                 self::PERMISSION_USERS_MANAGE,
             ],
             User::ROLE_EDITOR => [

@@ -108,6 +108,20 @@
       "permission": "ai_providers.manage"
     },
     {
+      "url": "admin/activity-log",
+      "name": "Journal d’activité",
+      "icon": "dd-menu-icon icon-base bx bx-history",
+      "slug": "admin.activity-log",
+      "permission": "activity_log.view"
+    },
+    {
+      "url": "admin/security/two-factor",
+      "name": "Sécurité du compte",
+      "icon": "dd-menu-icon icon-base bx bx-lock-alt",
+      "slug": "admin.security",
+      "permission": "admin.access"
+    },
+    {
       "url": "admin/users",
       "name": "Utilisateurs",
       "icon": "dd-menu-icon icon-base bx bx-user",

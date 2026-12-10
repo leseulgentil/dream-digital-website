@@ -4,8 +4,10 @@ namespace Tests\Feature\Admin;
 
 use App\Models\ContactLead;
 use App\Models\DataDeletionRequest;
+use App\Models\RoleProfile;
 use App\Models\User;
 use App\Notifications\NewInboxItemNotification;
+use App\Services\Inbox\Inbox;
 use App\Support\SiteSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Notifications\AnonymousNotifiable;
@@ -118,7 +120,13 @@ class InboxTest extends TestCase
         Notification::assertSentTo(new AnonymousNotifiable, NewInboxItemNotification::class, function (NewInboxItemNotification $notification, array $channels, AnonymousNotifiable $notifiable) {
             $mail = $notification->toMail($notifiable);
             $this->assertSame(['sales@example.test', 'ops@example.test'], $notifiable->routes['mail']);
-            $this->assertStringNotContainsString('confidentiel', implode(' ', $mail->introLines));
+            $intro = implode(' ', $mail->introLines);
+            $this->assertStringNotContainsString('confidentiel', $intro);
+            // Ni nom ni entreprise (saisies publiques interpretees en Markdown dans le mail).
+            $this->assertStringNotContainsString('Grace Mbala', $intro);
+            $this->assertStringNotContainsString('Acme Fintech', $intro);
+            $this->assertStringNotContainsString('Grace Mbala', (string) $mail->subject);
+            $this->assertSame('Ouvrir la demande', $mail->actionText);
 
             return true;
         });
@@ -147,5 +155,62 @@ class InboxTest extends TestCase
         $this->put(route('admin.inbox.settings.update'), ['alert_emails' => 'a@example.test; b@example.test', 'alert_enabled' => '1'])
             ->assertSessionHas('status');
         $this->assertSame('a@example.test, b@example.test', SiteSettings::get('inbox.alert_emails'));
+    }
+
+    public function test_counts_only_include_what_the_user_may_see(): void
+    {
+        $this->lead();
+        $this->deletion(['due_at' => now()->subDay()]);
+
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
+        $counts = app(Inbox::class)->counts($editor);
+        $this->assertSame(1, $counts['open_leads']);
+        $this->assertSame(1, $counts['unassigned']);
+        $this->assertSame(0, $counts['open_deletions']);
+        $this->assertSame(0, $counts['overdue_deletions']);
+
+        $viewer = User::factory()->create(['role' => User::ROLE_VIEWER]);
+        $this->assertSame([0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts($viewer)));
+        $this->assertSame([0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts()));
+
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $this->assertSame(1, app(Inbox::class)->counts($admin)['overdue_deletions']);
+    }
+
+    public function test_assignment_list_requires_manage_permission(): void
+    {
+        RoleProfile::query()->updateOrCreate(['role' => User::ROLE_EDITOR], [
+            'label' => 'Editeur',
+            'permissions' => [RoleProfile::PERMISSION_ADMIN_ACCESS, RoleProfile::PERMISSION_CONTACT_LEADS_VIEW],
+        ]);
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
+        $lead = $this->lead();
+
+        $this->actingAs($editor)->get(route('admin.inbox.index'))
+            ->assertOk()
+            ->assertSee('Grace Mbala')
+            ->assertDontSee('name="assigned_to"', false);
+        $this->put(route('admin.inbox.assign', ['lead', $lead->id]), ['assigned_to' => $editor->id])->assertForbidden();
+    }
+
+    public function test_assignee_must_be_active_and_allowed_to_see_the_request(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $inactive = User::factory()->create(['role' => User::ROLE_ADMIN, 'is_active' => false, 'name' => 'Compte Inactif']);
+        $viewer = User::factory()->create(['role' => User::ROLE_VIEWER, 'name' => 'Simple Lecteur']);
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
+        $lead = $this->lead();
+        $deletion = $this->deletion();
+
+        $this->actingAs($admin)->put(route('admin.inbox.assign', ['lead', $lead->id]), ['assigned_to' => $inactive->id])->assertSessionHasErrors('assigned_to');
+        $this->put(route('admin.inbox.assign', ['lead', $lead->id]), ['assigned_to' => $viewer->id])->assertSessionHasErrors('assigned_to');
+        // Un editeur voit les demandes mais pas les suppressions des donnees.
+        $this->put(route('admin.inbox.assign', ['deletion', $deletion->id]), ['assigned_to' => $editor->id])->assertSessionHasErrors('assigned_to');
+        $this->put(route('admin.inbox.assign', ['lead', $lead->id]), ['assigned_to' => $editor->id])->assertSessionHasNoErrors();
+
+        $this->assertSame($editor->id, $lead->fresh()->assigned_to);
+        $this->assertNull($deletion->fresh()->assigned_to);
+
+        $this->get(route('admin.inbox.index'))->assertDontSee('Compte Inactif')->assertDontSee('Simple Lecteur');
     }
 }

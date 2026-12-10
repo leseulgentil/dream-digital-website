@@ -44,7 +44,7 @@ class SeoController extends Controller
      *  - hubs marketing (products, developers, solutions, coverage, pricing,
      *    company, contact) x 2 locales
      *  - pages produit detail (services actifs) x 2 locales
-     *  - pages legales (mentions, cgu, rgpd) x 2 locales
+     *  - pages CMS publiees (produit, marketing, legal), hors noindex
      *
      * Renvoie un 410 Gone si DD_PUBLIC_INDEXABLE=false, pour aligner avec
      * la posture noindex (rien a indexer tant que le site n'est pas
@@ -61,7 +61,6 @@ class SeoController extends Controller
         $base = rtrim(config('app.url'), '/');
         $locales = ['fr', 'en'];
         $hubs = ['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact', 'blog'];
-        $legalSlugs = ['mentions', 'cgu', 'rgpd'];
         $serviceSlugs = collect(config('dream-digital.services.items', []))
             ->where('active', true)
             ->pluck('slug')
@@ -81,10 +80,6 @@ class SeoController extends Controller
 
             foreach ($serviceSlugs as $slug) {
                 $urls[] = ['loc' => "{$base}/{$locale}/products/{$slug}", 'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $today];
-            }
-
-            foreach ($legalSlugs as $slug) {
-                $urls[] = ['loc' => "{$base}/{$locale}/legal/{$slug}", 'priority' => '0.3', 'changefreq' => 'yearly', 'lastmod' => $this->lastmodForLegal($slug, $locale, $today)];
             }
         }
 
@@ -117,30 +112,14 @@ class SeoController extends Controller
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
 
-    /**
-     * Last-modified du Page DB si dispo, sinon date du jour.
-     */
-    private function lastmodForLegal(string $slug, string $locale, string $fallback): string
-    {
-        if (!Schema::hasTable('pages')) {
-            return $fallback;
-        }
-        $page = Page::published()
-            ->where('section', 'legal')
-            ->where('slug', $slug)
-            ->where('locale', $locale)
-            ->whereNull('country_id')
-            ->first();
-        return optional($page?->updated_at)->toDateString() ?? $fallback;
-    }
-
     private function isPublicIndexable(): bool
     {
         return filter_var(config('dream-digital.launch.public_indexable', false), FILTER_VALIDATE_BOOLEAN);
     }
 
     /**
-     * Pages CMS publiées (hors blog, déjà listé) : produit, marketing, aide, légal.
+     * Pages CMS publiées (hors blog, déjà listé) : produit, marketing, légal.
+     * Les pages « help » n'ont pas de route publique : jamais listées.
      */
     private function cmsPageUrls(string $base): array
     {
@@ -149,7 +128,7 @@ class SeoController extends Controller
         }
 
         return Page::published()
-            ->whereIn('section', ['product', 'marketing', 'help', 'legal'])
+            ->whereIn('section', ['product', 'marketing', 'legal'])
             ->whereNull('country_id')
             ->get()
             ->reject(fn (Page $page) => (bool) data_get($page->content_blocks, 'noindex', false))

@@ -71,7 +71,7 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 - **Redirections** (`admin.seo.redirects`) : 301, 302 ou 410, compteur de visites, import et export CSV (`,` ou `;`).
   Refus : accueil, `/admin`, doublon, boucle sur soi-même ou A↔B, cible ni `/…` ni `https://…`.
   Le middleware global `ApplyRedirects` les applique en GET/HEAD hors `/admin` et conserve la query string.
-- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, aide, légal, sauf noindex),
+- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, légal, sauf noindex ; les pages `help` n’ont pas de route publique),
   les chemins `config('dream-digital.sitemap.paths')` (pour les nouvelles vues du front) et `seo.sitemap_extra` ;
   retire les sources de redirection et `seo.sitemap_exclude`. **robots.txt** : `Disallow: /admin` + lignes validées de `seo.robots_extra`.
 - **Pages légales du design** (slugs du design) : `conditions-generales-de-vente`, `politique-utilisation-acceptable`,
@@ -87,28 +87,30 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 
 - **Double authentification (TOTP, RFC 6238, sans dépendance)** : `App\Support\Totp` (HMAC-SHA1, 30 s, 6 chiffres, ±1 pas, rejeu refusé via `users.two_factor_last_step`).
   Secret et 8 codes de secours chiffrés en base (`encrypted`, `encrypted:array`).
-  - Écran **Admin > Sécurité du compte** (`admin.security.two-factor.show`), ouvert à tout utilisateur : activation (mot de passe exigé), clé à saisir + lien `otpauth://`,
-    confirmation par code, codes de secours affichés une seule fois, régénération et désactivation (mot de passe exigé).
-  - Connexion : si la 2FA est active, `login` redirige vers `two-factor.challenge` (code ou code de secours, 10 min, 10 essais/min).
-  - Utilisateurs : `admin.users.reset-two-factor` pour un collègue qui a perdu son téléphone.
+  - Écran **Admin > Sécurité du compte** (`admin.security.two-factor.show`), ouvert à tout utilisateur : activation (mot de passe exigé, refusée si la 2FA est déjà active), clé à saisir + lien `otpauth://`,
+    confirmation par code, codes de secours affichés une seule fois, régénération et désactivation (mot de passe **et** code TOTP ou code de secours exigés ; la désactivation invalide le jeton « Se souvenir de moi »).
+  - Connexion : si la 2FA est active, `login` redirige vers `two-factor.challenge` (code ou code de secours, 10 min, 10 essais/min par IP et 5 codes faux par compte sur 15 min, après quoi la demande est oubliée).
+    Anti-rejeu atomique : `two_factor_last_step` est mis à jour par un UPDATE conditionnel (`User::claimTwoFactorStep`).
+  - Utilisateurs : `admin.users.reset-two-factor` pour un collègue qui a perdu son téléphone (invalide aussi son jeton « Se souvenir de moi »).
   - Pas de QR code : il faudrait une bibliothèque (ex. `qrcode` côté navigateur). La saisie de la clé fonctionne avec toutes les applications.
 - **Journal d'activité** (`activity_logs`, écran `admin.activity-log.index`, permission `activity_log.view` : propriétaire, admin) :
   connexions, échecs, déconnexions, événements de sécurité, et créations/modifications/suppressions faites par un utilisateur connecté
   (trait `App\Models\Concerns\LogsActivity` sur Page, Redirect, MediaAsset, SiteImage, AiProvider, SiteSetting, User, RoleProfile,
   NavigationItem, CompanyProfile, ServiceStatus, ServiceIncident, ServicePrice). Seuls les **noms** des champs modifiés sont gardés.
-  Conservation : `DD_ACTIVITY_LOG_RETENTION_DAYS` (365 j), purge par `php artisan model:prune`.
+  Conservation : `DD_ACTIVITY_LOG_RETENTION_DAYS` (365 j), purge quotidienne planifiée (`model:prune` sur `ActivityLog`, `routes/console.php`).
+  Échec de connexion : l'identifiant saisi n'est gardé que s'il est un e-mail valide.
 
 ## 5. Boîte de réception des demandes (PR feat/back-inbox)
 
 - **Admin > Boîte de réception** (`admin.inbox.index`) : formulaires (`contact_leads`) et suppressions des données (`data_deletion_requests`) dans une seule liste
   (`App\Services\Inbox\Inbox`, requête UNION). Filtres : type, état (à traiter / traitées / toutes), responsable (moi / personne), recherche.
   Chacun ne voit que ce que ses permissions autorisent (`contact_leads.view`, `data_deletion.manage`).
-- Attribution d'un responsable depuis la liste (`admin.inbox.assign`) ; nouvelle colonne `data_deletion_requests.assigned_to`, aussi sur la fiche suppression.
+- Attribution d'un responsable depuis la liste (`admin.inbox.assign`, liste affichée seulement si l'on peut gérer ce type ; responsable actif et autorisé à voir ce type) ; nouvelle colonne `data_deletion_requests.assigned_to`, aussi sur la fiche suppression.
 - Export CSV filtré (`admin.inbox.export`, `;`, BOM Excel, formules neutralisées).
 - **Alertes e-mail** à chaque nouvelle demande (événement `created` des modèles, envoi après la réponse) : destinataires et interrupteur dans l'écran
-  (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient pas le message du visiteur, seulement un lien vers la fiche. Pas d'alerte pour le spam.
+  (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient aucune saisie du visiteur (ni message, ni nom, ni entreprise), seulement le type de demande et un lien vers la fiche. Pas d'alerte pour le spam.
   Il faut un `MAIL_MAILER` réel en production (aujourd'hui `log`).
-- Pour le front (tableau de bord admin) : `app(Inbox::class)->counts()` donne `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.
+- Pour le front (tableau de bord admin) : `app(Inbox::class)->counts($user)` (défaut : utilisateur connecté) donne, limités à ce que l'utilisateur peut voir (0 sinon), `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.
 
 ## 6. Chat Dialo à la place de l'assistant IA local (PR feat/back-dialo)
 

@@ -47,7 +47,7 @@ class DataDeletionRequestController extends Controller
             'consent_at' => now(),
             'due_at' => now()->addDays((int) config('dream-digital.forms.data_deletion.due_days', 30)),
             'ip_hash' => $request->ip() ? hash('sha256', $request->ip()) : null,
-            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+            'user_agent' => mb_strcut((string) $request->userAgent(), 0, 500),
         ]);
 
         return $this->respond($request, $locale, $deletionRequest->reference, 201);

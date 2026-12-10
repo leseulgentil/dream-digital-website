@@ -12,6 +12,9 @@ use Throwable;
 
 class ArticleGeneratorService
 {
+    /** Délai de génération d'un article, quel que soit le fournisseur (secondes). */
+    public const TEXT_TIMEOUT = 120;
+
     public function generate(array $input): array
     {
         return $this->generateWithMetadata($input)['articles'];
@@ -91,7 +94,9 @@ class ArticleGeneratorService
             $this->userPrompt($input),
             'dream_digital_article_variants',
             $this->openAiSchema($input),
-            (int) config('services.openai.max_output_tokens', 9000),
+            // Claude (modèle par défaut) réfléchit avant de répondre : prévoir la place.
+            $client->driver === 'anthropic' ? 16000 : (int) config('services.openai.max_output_tokens', 9000),
+            self::TEXT_TIMEOUT,
         );
         $articles = $decoded['articles'] ?? [];
 

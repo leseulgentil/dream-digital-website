@@ -24,16 +24,28 @@ class InboxController extends Controller
 
     public function index(Request $request): View
     {
-        [$leads, $deletions] = $this->access($request->user(), RoleProfile::PERMISSION_CONTACT_LEADS_VIEW);
+        $user = $request->user();
+        [$leads, $deletions] = $this->access($user, RoleProfile::PERMISSION_CONTACT_LEADS_VIEW);
         $filters = $this->filters($request);
 
+        // Liste d'attribution : seulement pour qui peut gerer ce type, et seulement
+        // les comptes actifs qui ont le droit de voir ce type de demande.
+        $canAssign = collect(array_keys(Inbox::KINDS))
+            ->mapWithKeys(fn (string $kind) => [$kind => $user->hasPermission(Inbox::managePermission($kind))])
+            ->all();
+        $activeUsers = in_array(true, $canAssign, true)
+            ? User::query()->where('is_active', true)->orderBy('name')->get(['id', 'name', 'role', 'is_active'])
+            : collect();
+
         return view('admin.inbox.index', [
-            'items' => $this->inbox->paginate($filters, $request->user()->id, $leads, $deletions),
+            'items' => $this->inbox->paginate($filters, $user->id, $leads, $deletions),
             'filters' => $filters,
-            'counts' => $this->inbox->counts(),
+            'counts' => $this->inbox->counts($user),
             'kinds' => Inbox::KINDS,
-            'users' => User::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
-            'canManage' => $request->user()->hasPermission(RoleProfile::PERMISSION_CONTACT_LEADS_MANAGE),
+            'canAssign' => $canAssign,
+            'assignees' => $this->assignees($activeUsers),
+            'userNames' => User::query()->pluck('name', 'id'),
+            'canManage' => $user->hasPermission(RoleProfile::PERMISSION_CONTACT_LEADS_MANAGE),
             'alertEmails' => (string) (SiteSettings::get('inbox.alert_emails') ?: config('dream-digital.inbox.alert_emails', '')),
             'alertEnabled' => SiteSettings::bool('inbox.alert_enabled', true),
         ]);
@@ -41,13 +53,22 @@ class InboxController extends Controller
 
     public function assign(Request $request, string $kind, int $id): RedirectResponse
     {
-        $validated = $request->validate([
-            'assigned_to' => ['nullable', 'integer', Rule::exists('users', 'id')],
-        ]);
-
-        $permission = $kind === Inbox::KIND_DELETION ? RoleProfile::PERMISSION_DATA_DELETION_MANAGE : RoleProfile::PERMISSION_CONTACT_LEADS_MANAGE;
         abort_unless(in_array($kind, array_keys(Inbox::KINDS), true), 404);
-        abort_unless($request->user()->hasPermission($permission), 403);
+        abort_unless($request->user()->hasPermission(Inbox::managePermission($kind)), 403);
+
+        $validated = $request->validate([
+            'assigned_to' => [
+                'nullable',
+                'integer',
+                Rule::exists('users', 'id')->where('is_active', true),
+                function (string $attribute, mixed $value, \Closure $fail) use ($kind): void {
+                    $assignee = User::query()->find($value);
+                    if ($assignee === null || ! $assignee->hasPermission(Inbox::viewPermission($kind))) {
+                        $fail('Ce compte n’a pas accès à ce type de demande.');
+                    }
+                },
+            ],
+        ]);
 
         $model = $kind === Inbox::KIND_DELETION ? DataDeletionRequest::query()->findOrFail($id) : ContactLead::query()->findOrFail($id);
         $model->update(['assigned_to' => $validated['assigned_to'] ?? null]);
@@ -105,6 +126,26 @@ class InboxController extends Controller
         return back()->with('status', InboxAlert::enabled()
             ? 'Alertes envoyées à : ' . implode(', ', InboxAlert::recipients())
             : 'Alertes e-mail désactivées.');
+    }
+
+    /**
+     * Comptes proposables par type de demande (une verification par role, pas par compte).
+     *
+     * @return array<string, \Illuminate\Support\Collection<int, User>>
+     */
+    private function assignees(\Illuminate\Support\Collection $activeUsers): array
+    {
+        $memo = [];
+
+        return collect(array_keys(Inbox::KINDS))
+            ->mapWithKeys(fn (string $kind) => [$kind => $activeUsers
+                ->filter(function (User $candidate) use ($kind, &$memo): bool {
+                    $permission = Inbox::viewPermission($kind);
+
+                    return $memo[$candidate->role . '|' . $permission] ??= RoleProfile::roleHasPermission($candidate->role, $permission);
+                })
+                ->values()])
+            ->all();
     }
 
     /** @return array{0: bool, 1: bool} */

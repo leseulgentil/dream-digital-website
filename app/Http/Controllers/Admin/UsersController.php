@@ -96,7 +96,10 @@ class UsersController extends Controller
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
             'two_factor_last_step' => null,
-        ])->save();
+        ]);
+        // Invalide les sessions « Se souvenir de moi » du compte concerne.
+        $user->setRememberToken(Str::random(60));
+        $user->save();
 
         \App\Support\ActivityLogger::log('security.two_factor_reset', "Double authentification réinitialisée pour {$user->email}", $user);
 

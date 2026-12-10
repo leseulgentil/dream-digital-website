@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ActivityLog;
 use App\Models\Country;
 use App\Models\CompanyProfile;
 use App\Models\Page;
@@ -345,3 +346,6 @@ Artisan::command('dd:backup-db {--connection= : Database connection name} {--pat
 
     return 0;
 })->purpose('Create a timestamped database backup before deploy');
+
+// Journal d'activite : purge quotidienne des entrees au-dela de la duree de conservation.
+Schedule::command('model:prune', ['--model' => [ActivityLog::class]])->daily();

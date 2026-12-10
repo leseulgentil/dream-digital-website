@@ -8,6 +8,8 @@ use App\Support\ActivityLogger;
 use App\Support\Totp;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 
 /**
@@ -34,6 +36,13 @@ class SecurityController extends Controller
 
     public function enable(Request $request): RedirectResponse
     {
+        // Un nouvel « enable » remplacerait le secret actif : il desactiverait la
+        // double authentification sans code ni trace au journal.
+        if ($request->user()->hasTwoFactorEnabled()) {
+            return redirect()->route('admin.security.two-factor.show')
+                ->withErrors(['current_password' => 'La double authentification est déjà active : désactivez-la d\'abord pour en configurer une nouvelle.']);
+        }
+
         $request->validate(['current_password' => ['required', 'current_password']]);
 
         $request->user()->forceFill([
@@ -76,11 +85,15 @@ class SecurityController extends Controller
 
     public function regenerateRecoveryCodes(Request $request): RedirectResponse
     {
-        $request->validate(['current_password' => ['required', 'current_password']]);
+        $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'code' => ['required', 'string', 'max:40'],
+        ]);
 
         /** @var User $user */
         $user = $request->user();
         abort_unless($user->hasTwoFactorEnabled(), 409);
+        $this->ensureSecondFactor($user, (string) $request->input('code'));
 
         $codes = User::makeRecoveryCodes();
         $user->forceFill(['two_factor_recovery_codes' => $codes])->save();
@@ -94,18 +107,30 @@ class SecurityController extends Controller
 
     public function disable(Request $request): RedirectResponse
     {
-        $request->validate(['current_password' => ['required', 'current_password']]);
-
         /** @var User $user */
         $user = $request->user();
         $wasEnabled = $user->hasTwoFactorEnabled();
+
+        $request->validate([
+            'current_password' => ['required', 'current_password'],
+            'code' => [$wasEnabled ? 'required' : 'nullable', 'string', 'max:40'],
+        ]);
+
+        if ($wasEnabled) {
+            $this->ensureSecondFactor($user, (string) $request->input('code'));
+        }
 
         $user->forceFill([
             'two_factor_secret' => null,
             'two_factor_recovery_codes' => null,
             'two_factor_confirmed_at' => null,
             'two_factor_last_step' => null,
-        ])->save();
+        ]);
+        if ($wasEnabled) {
+            // Deconnecte les autres appareils restes connectes via « Se souvenir de moi ».
+            $user->setRememberToken(Str::random(60));
+        }
+        $user->save();
 
         if ($wasEnabled) {
             ActivityLogger::log('security.two_factor_disabled', 'Double authentification désactivée', $user);
@@ -113,5 +138,19 @@ class SecurityController extends Controller
 
         return redirect()->route('admin.security.two-factor.show')
             ->with('status', 'Double authentification désactivée.');
+    }
+
+    /**
+     * Exige, en plus du mot de passe, un code TOTP valide ou un code de secours.
+     */
+    private function ensureSecondFactor(User $user, string $code): void
+    {
+        if (! $user->verifyTwoFactorCode($code)) {
+            ActivityLogger::log('auth.two_factor_failed', 'Code de double authentification refusé (écran Sécurité)', $user);
+
+            throw ValidationException::withMessages([
+                'code' => 'Code invalide ou déjà utilisé : saisissez le code de votre application ou un code de secours.',
+            ]);
+        }
     }
 }

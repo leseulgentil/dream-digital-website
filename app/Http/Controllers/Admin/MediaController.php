@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\MediaUploadRequest;
 use App\Models\MediaAsset;
 use App\Services\Cms\MediaLibrary;
+use App\Support\SiteImages;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -33,17 +34,23 @@ class MediaController extends Controller
                 ->where('filename', 'like', "%{$search}%")
                 ->orWhere('alt_text', 'like', "%{$search}%")))
             ->orderByDesc('updated_at')
-            ->get()
-            ->map(function (MediaAsset $asset): array {
-                $usage = $this->library->usage($asset);
+            ->paginate(24)
+            ->withQueryString();
 
-                return [
-                    'asset' => $asset,
-                    'size_kb' => $asset->size_bytes ? round($asset->size_bytes / 1024, 1) : null,
-                    'usage' => $usage['pages'],
-                    'site_images' => $usage['site_images'],
-                ];
-            });
+        // Pages, images du site et profils chargés une seule fois pour toute la page de résultats.
+        $context = $this->library->usageContext($media->getCollection()->pluck('id')->all());
+
+        $media->through(function (MediaAsset $asset) use ($context): array {
+            $usage = $this->library->usage($asset, $context);
+
+            return [
+                'asset' => $asset,
+                'size_kb' => $asset->size_bytes ? round($asset->size_bytes / 1024, 1) : null,
+                'usage' => $usage['pages'],
+                'site_images' => $usage['site_images'],
+                'profiles' => $usage['profiles'],
+            ];
+        });
 
         return view('admin.media.index', [
             'media' => $media,
@@ -106,7 +113,7 @@ class MediaController extends Controller
     public function replace(Request $request, MediaAsset $media): JsonResponse|RedirectResponse
     {
         $request->validate([
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
+            'image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
         ]);
 
         $asset = $this->library->replace($media, $request->file('image'));
@@ -130,6 +137,8 @@ class MediaController extends Controller
         ]);
 
         $media->update($validated);
+        // Le texte alternatif sert de repli aux images du site : vider leur cache.
+        SiteImages::flush();
 
         return redirect()
             ->route('admin.media.index')
@@ -158,19 +167,17 @@ class MediaController extends Controller
         $directory = public_path(MediaLibrary::DIRECTORY);
         File::ensureDirectoryExists($directory);
 
+        // Un seul chargement des chemins connus, comparé en mémoire.
+        $known = MediaAsset::query()->pluck('path')->flip();
+
         collect(File::files($directory))
             ->filter(fn ($file) => in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp', 'gif', 'avif'], true))
+            ->reject(fn ($file) => $known->has(MediaLibrary::PUBLIC_PREFIX . $file->getFilename()))
             ->each(function ($file): void {
-                $path = MediaLibrary::PUBLIC_PREFIX . $file->getFilename();
-
-                if (MediaAsset::query()->where('path', $path)->exists()) {
-                    return;
-                }
-
                 $dimensions = @getimagesize($file->getPathname());
 
                 MediaAsset::create([
-                    'path' => $path,
+                    'path' => MediaLibrary::PUBLIC_PREFIX . $file->getFilename(),
                     'filename' => $file->getFilename(),
                     'mime_type' => $dimensions['mime'] ?? null,
                     'size_bytes' => $file->getSize(),

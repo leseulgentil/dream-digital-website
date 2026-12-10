@@ -118,6 +118,63 @@ class SeoModuleTest extends TestCase
         $this->assertStringContainsString('/fr/contact', $body);
     }
 
+    public function test_open_redirect_targets_and_sensitive_sources_are_refused(): void
+    {
+        $admin = User::factory()->create();
+
+        $cases = [
+            ['from_path' => '/p1', 'to_url' => '//evil.example', 'status_code' => 301],
+            ['from_path' => '/p2', 'to_url' => '/\\evil.example', 'status_code' => 302],
+            ['from_path' => '/login', 'to_url' => '/fr', 'status_code' => 301],
+            ['from_path' => '/logout', 'to_url' => '/fr', 'status_code' => 301],
+            ['from_path' => '/two-factor-challenge', 'to_url' => '/fr', 'status_code' => 301],
+            ['from_path' => '/up', 'to_url' => '/fr', 'status_code' => 410],
+            ['from_path' => '/sitemap.xml', 'to_url' => '/fr', 'status_code' => 301],
+            ['from_path' => '/robots.txt', 'to_url' => '/fr', 'status_code' => 301],
+            ['from_path' => '/livewire/update', 'to_url' => '/fr', 'status_code' => 301],
+        ];
+
+        foreach ($cases as $payload) {
+            $this->actingAs($admin)->post(route('admin.seo.redirects.store'), $payload)->assertSessionHasErrors();
+        }
+
+        $this->assertSame(0, Redirect::count());
+    }
+
+    public function test_middleware_ignores_sensitive_sources_and_protocol_relative_targets(): void
+    {
+        $now = now();
+        Redirect::query()->insert([
+            ['from_path' => '/login', 'to_url' => '/fr', 'status_code' => 301, 'is_active' => true, 'hits' => 0, 'created_at' => $now, 'updated_at' => $now],
+            ['from_path' => '/robots.txt', 'to_url' => '/fr', 'status_code' => 410, 'is_active' => true, 'hits' => 0, 'created_at' => $now, 'updated_at' => $now],
+            ['from_path' => '/piege', 'to_url' => '//evil.example', 'status_code' => 301, 'is_active' => true, 'hits' => 0, 'created_at' => $now, 'updated_at' => $now],
+        ]);
+        Redirects::flush();
+
+        $this->get('/login')->assertOk();
+        $this->get('/robots.txt')->assertOk();
+        $this->get('/piege')->assertNotFound();
+    }
+
+    public function test_csv_import_handles_bom_semicolons_410_and_export_neutralises_formulas(): void
+    {
+        $admin = User::factory()->create();
+        $csv = "\xEF\xBB\xBF/ancien-bom;/fr/contact;301\n/gone;/fr/ignore;410\n/login;/fr;301\n";
+        $file = UploadedFile::fake()->createWithContent('redirects.csv', $csv);
+
+        $this->actingAs($admin)->post(route('admin.seo.redirects.import'), ['file' => $file])->assertRedirect();
+
+        $this->assertSame('/fr/contact', Redirect::where('from_path', '/ancien-bom')->value('to_url'));
+        $this->assertSame('', Redirect::where('from_path', '/gone')->value('to_url'));
+        $this->assertFalse(Redirect::where('from_path', '/login')->exists());
+
+        Redirect::query()->insert(['from_path' => '/formule', 'to_url' => '=HYPERLINK("https://evil.example")', 'status_code' => 301, 'is_active' => false, 'hits' => 0, 'created_at' => now(), 'updated_at' => now()]);
+        $body = $this->actingAs($admin)->get(route('admin.seo.redirects.export'))->streamedContent();
+        $this->assertStringContainsString("'=HYPERLINK", $body);
+        $this->assertStringNotContainsString(',=HYPERLINK', $body);
+        $this->assertStringNotContainsString(',"=HYPERLINK', $body);
+    }
+
     public function test_settings_are_saved_and_used_by_robots_and_sitemap(): void
     {
         config(['dream-digital.launch.public_indexable' => true]);

@@ -437,7 +437,9 @@ class PagesController extends Controller
         $directory = public_path('img/cms/pages');
         File::ensureDirectoryExists($directory);
 
-        $extension = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'jpg');
+        // Extension déduite du contenu réel (jamais du nom fourni) : empêche un .svg ou .html déguisé.
+        $extension = strtolower((string) $file->extension());
+        $extension = in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true) ? $extension : 'jpg';
         $filename = now()->format('YmdHis').'-'.$validated['section'].'-'.$validated['slug'].'-'.$validated['locale'].'.'.$extension;
 
         $file->move($directory, $filename);

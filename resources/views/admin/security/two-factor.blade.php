@@ -48,6 +48,8 @@
                 @csrf
                 <label class="form-label" for="pwd-regen">Mot de passe actuel</label>
                 <input type="password" id="pwd-regen" name="current_password" class="form-control mb-2" autocomplete="current-password" required>
+                <label class="form-label" for="code-regen">Code de l’application ou code de secours</label>
+                <input type="text" id="code-regen" name="code" maxlength="40" autocomplete="one-time-code" class="form-control mb-2" placeholder="123 456" required>
                 <button type="submit" class="btn btn-outline-primary">Régénérer les codes de secours</button>
               </form>
               <form method="POST" action="{{ route('admin.security.two-factor.disable') }}" class="col-md-6" onsubmit="return confirm('Désactiver la double authentification ?');">
@@ -55,6 +57,8 @@
                 @method('DELETE')
                 <label class="form-label" for="pwd-disable">Mot de passe actuel</label>
                 <input type="password" id="pwd-disable" name="current_password" class="form-control mb-2" autocomplete="current-password" required>
+                <label class="form-label" for="code-disable">Code de l’application ou code de secours</label>
+                <input type="text" id="code-disable" name="code" maxlength="40" autocomplete="one-time-code" class="form-control mb-2" placeholder="123 456" required>
                 <button type="submit" class="btn btn-outline-danger">Désactiver</button>
               </form>
             </div>

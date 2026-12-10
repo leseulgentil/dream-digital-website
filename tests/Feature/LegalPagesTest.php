@@ -110,7 +110,7 @@ class LegalPagesTest extends TestCase
             ->assertSee('Editeur du site');
     }
 
-    public function test_unpublished_db_page_falls_back_to_config(): void
+    public function test_unpublished_db_page_is_not_found_and_never_falls_back_to_config(): void
     {
         Page::create([
             'slug' => 'cgu',
@@ -122,10 +122,7 @@ class LegalPagesTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->get('/fr/legal/cgu')
-            ->assertOk()
-            ->assertDontSee('CGU-DRAFT-NOT-PUBLISHED')
-            ->assertSee('Conditions generales');
+        $this->get('/fr/legal/cgu')->assertNotFound();
     }
 
     public function test_design_legal_pages_are_published_and_never_overwritten(): void
@@ -141,5 +138,18 @@ class LegalPagesTest extends TestCase
         Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);
         $this->seed(LegalPageSeeder::class);
         $this->assertSame('Securite (edite)', Page::where('slug', 'securite')->where('locale', 'fr')->value('title'));
+    }
+
+    public function test_seeder_never_rewrites_or_republishes_existing_core_legal_pages(): void
+    {
+        $this->seed(LegalPageSeeder::class);
+
+        Page::where('slug', 'mentions')->where('locale', 'fr')->update(['title' => 'Mentions (edite)', 'is_published' => false]);
+        $this->seed(LegalPageSeeder::class);
+
+        $page = Page::where('slug', 'mentions')->where('locale', 'fr')->first();
+        $this->assertSame('Mentions (edite)', $page->title);
+        $this->assertFalse((bool) $page->is_published);
+        $this->get('/fr/legal/mentions')->assertNotFound();
     }
 }

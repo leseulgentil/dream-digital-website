@@ -12,10 +12,10 @@ return new class extends Migration
      * @var list<string>
      */
     private array $aiPermissions = [
-        RoleProfile::PERMISSION_AI_CHAT_VIEW,
-        RoleProfile::PERMISSION_AI_CHAT_MANAGE,
-        RoleProfile::PERMISSION_AI_KNOWLEDGE_VIEW,
-        RoleProfile::PERMISSION_AI_KNOWLEDGE_MANAGE,
+        'ai_chat.view',
+        'ai_chat.manage',
+        'ai_knowledge.view',
+        'ai_knowledge.manage',
     ];
 
     public function up(): void
@@ -80,7 +80,7 @@ return new class extends Migration
             User::ROLE_ADMIN => $this->aiPermissions,
             User::ROLE_EDITOR => $this->aiPermissions,
             User::ROLE_VIEWER => [
-                RoleProfile::PERMISSION_AI_KNOWLEDGE_VIEW,
+                'ai_knowledge.view',
             ],
         ];
     }

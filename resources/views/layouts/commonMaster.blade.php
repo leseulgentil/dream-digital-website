@@ -192,28 +192,11 @@
   @yield('layoutContent')
   <!--/ Layout Content -->
 
-  @php
-    $ddAiChatSettings = rescue(
-        fn () => \Illuminate\Support\Facades\Schema::hasTable('ai_chat_settings')
-            ? \App\Models\AiChatSetting::current()
-            : null,
-        null,
-        false
-    );
-    $ddAiChatVisible = \App\Support\SiteChat::usesLocalAssistant() && $ddAiChatSettings
-        ? app(\App\Services\Ai\AiChatVisibility::class)->shouldRender($ddAiChatSettings, request())
-        : false;
-  @endphp
-
   @if($isFront === 'Front' && \App\Support\SiteChat::dialoEnabled())
     {{-- Chat du site Dialo (module « Chat du site », installation par script) --}}
     <script async src="{{ \App\Support\SiteChat::dialoScriptUrl() }}" data-site="{{ \App\Support\SiteChat::dialoSiteKey() }}"></script>
   @endif
 
-  @if($isFront === 'Front' && $ddAiChatVisible)
-    @include('front.components.ai-chat-widget', ['settings' => $ddAiChatSettings])
-    @vite(['resources/assets/css/dd-ai-chat-widget.css', 'resources/assets/js/dd-ai-chat-widget.js'])
-  @endif
 
   <!-- Include Scripts -->
   <!-- $isFront is used to append the front layout scripts only on the front layout otherwise the variable will be blank -->

@@ -94,18 +94,11 @@
       "permission": "service_status.manage"
     },
     {
-      "url": "admin/ai/conversations",
-      "name": "Assistant IA",
+      "url": "admin/site-chat",
+      "name": "Chat du site",
       "icon": "dd-menu-icon icon-base bx bx-message-rounded-dots",
-      "slug": "admin.ai",
-      "permission": "ai_chat.view"
-    },
-    {
-      "url": "admin/ai/knowledge",
-      "name": "Base IA",
-      "icon": "dd-menu-icon icon-base bx bx-brain",
-      "slug": "admin.ai.knowledge",
-      "permission": "ai_knowledge.view"
+      "slug": "admin.site-chat",
+      "permission": "site_chat.manage"
     },
     {
       "url": "admin/ai-providers",

@@ -2,7 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Models\AiChatSetting;
+use App\Models\User;
+use App\Support\SiteSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -28,7 +29,6 @@ class DialoSiteChatTest extends TestCase
     public function test_dialo_snippet_replaces_local_assistant_on_public_pages(): void
     {
         $this->configureDialo();
-        AiChatSetting::current()->update(['enabled' => true]);
 
         $this->get('/fr/contact')
             ->assertOk()
@@ -55,7 +55,6 @@ class DialoSiteChatTest extends TestCase
             'dream-digital.chat.dialo.script_url' => 'https://cdn.dialo.test/chat.js',
             'dream-digital.chat.dialo.site_key' => null,
         ]);
-        AiChatSetting::current()->update(['enabled' => true]);
 
         $response = $this->get('/fr/contact')->assertOk()
             ->assertDontSee('cdn.dialo.test', false)
@@ -76,16 +75,55 @@ class DialoSiteChatTest extends TestCase
         $this->get('/fr/contact')->assertOk()->assertDontSee('cdn.dialo.test', false);
     }
 
-    public function test_legacy_ai_chat_endpoints_return_404_with_dialo(): void
+    public function test_admin_settings_override_env_and_inject_dialo(): void
     {
-        $this->configureDialo();
-        AiChatSetting::current()->update(['enabled' => true]);
+        config(['dream-digital.chat.provider' => 'none', 'dream-digital.chat.dialo.script_url' => null, 'dream-digital.chat.dialo.site_key' => null]);
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
 
-        $this->postJson(route('front.ai-chat.message'), ['message' => 'Bonjour', 'locale' => 'fr'])
-            ->assertNotFound();
-        $this->postJson(route('front.ai-chat.lead'), ['locale' => 'fr', 'email' => 'exemple@exemple.test'])
-            ->assertNotFound();
+        $this->actingAs($admin)->put(route('admin.site-chat.update'), [
+            'provider' => 'dialo',
+            'script_url' => 'https://cdn.dialo.test/chat.js',
+            'site_key' => 'pk_live_42',
+            'csp' => ['connect-src' => 'https://chat.dialo.test, wss://chat.dialo.test', 'frame-src' => 'https://chat.dialo.test'],
+        ])->assertRedirect(route('admin.site-chat.edit'))->assertSessionHasNoErrors();
 
-        $this->assertDatabaseCount('ai_chat_sessions', 0);
+        $this->assertSame('pk_live_42', SiteSettings::get('chat.dialo.site_key'));
+        $this->actingAs($admin)->get(route('admin.site-chat.edit'))->assertOk()->assertSee('Actif');
+
+        auth()->logout();
+        $response = $this->get('/fr/contact')->assertOk()
+            ->assertSee('<script async src="https://cdn.dialo.test/chat.js" data-site="pk_live_42"></script>', false);
+        $csp = (string) ($response->headers->get('Content-Security-Policy') ?? $response->headers->get('Content-Security-Policy-Report-Only'));
+        $this->assertStringContainsString('wss://chat.dialo.test', $csp);
+
+        $this->actingAs($admin)->put(route('admin.site-chat.update'), ['provider' => 'none'])->assertSessionHasNoErrors();
+        auth()->logout();
+        $this->get('/fr/contact')->assertOk()->assertDontSee('cdn.dialo.test', false);
+    }
+
+    public function test_admin_settings_refuse_unsafe_values(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+
+        $this->actingAs($admin)->put(route('admin.site-chat.update'), [
+            'provider' => 'dialo', 'script_url' => 'http://cdn.dialo.test/chat.js', 'site_key' => 'pk',
+        ])->assertSessionHasErrors('script_url');
+
+        $this->put(route('admin.site-chat.update'), [
+            'provider' => 'dialo', 'script_url' => 'https://cdn.dialo.test/chat.js', 'site_key' => 'pk"><script>',
+        ])->assertSessionHasErrors('site_key');
+
+        $this->put(route('admin.site-chat.update'), [
+            'provider' => 'dialo', 'script_url' => 'https://cdn.dialo.test/chat.js', 'site_key' => 'pk',
+            'csp' => ['script-src' => "https://ok.test, 'unsafe-eval'"],
+        ])->assertSessionHasErrors('csp.script-src');
+
+        $this->assertNull(SiteSettings::get('chat.dialo.site_key'));
+    }
+
+    public function test_only_owner_and_admin_manage_the_chat(): void
+    {
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_EDITOR]))
+            ->get(route('admin.site-chat.edit'))->assertForbidden();
     }
 }

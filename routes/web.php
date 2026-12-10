@@ -27,7 +27,6 @@ use App\Http\Controllers\front_pages\Checkout;
 use App\Http\Controllers\front_pages\HelpCenter;
 use App\Http\Controllers\front_pages\HelpCenterArticle;
 use App\Http\Controllers\Front\BlogController;
-use App\Http\Controllers\Front\AiChatController;
 use App\Http\Controllers\Front\ContactLeadController;
 use App\Http\Controllers\Front\MarketingPageController;
 use App\Http\Controllers\Admin\CompanyProfileController as AdminCompanyProfileController;
@@ -37,14 +36,10 @@ use App\Http\Controllers\Admin\ServiceStatusController as AdminServiceStatusCont
 use App\Http\Controllers\Front\DataDeletionRequestController;
 use App\Http\Controllers\Front\FormSubmissionController;
 use App\Http\Controllers\Front\ServiceStatusController;
-use App\Http\Controllers\Admin\AiChatSettingsController as AdminAiChatSettingsController;
-use App\Http\Controllers\Admin\AiConversationsController as AdminAiConversationsController;
-use App\Http\Controllers\Admin\AiImportController as AdminAiImportController;
-use App\Http\Controllers\Admin\AiKnowledgeController as AdminAiKnowledgeController;
-use App\Http\Controllers\Admin\AiWebSourcesController as AdminAiWebSourcesController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
 use App\Http\Controllers\Admin\AiProvidersController as AdminAiProvidersController;
+use App\Http\Controllers\Admin\SiteChatController as AdminSiteChatController;
 use App\Http\Controllers\Admin\SeoAdminController as AdminSeoController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
@@ -197,12 +192,6 @@ Route::get('/healthz', HealthController::class)->name('healthz');
 Route::get('/readyz', [HealthController::class, 'ready'])->name('readyz');
 Route::get('/.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
 Route::get('/_reset-country', [GeoDetectController::class, 'resetToGlobal'])->name('reset-country');
-Route::post('/ai-chat/message', [AiChatController::class, 'message'])
-  ->middleware('throttle:12,1')
-  ->name('front.ai-chat.message');
-Route::post('/ai-chat/lead', [AiChatController::class, 'lead'])
-  ->middleware('throttle:10,1')
-  ->name('front.ai-chat.lead');
 Route::get('/{locale}', [Landing::class, 'index'])
   ->whereIn('locale', ['fr', 'en'])
   ->name('front.localized.home');
@@ -375,52 +364,6 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         });
     });
 
-    Route::prefix('admin/ai')
-        ->name('admin.ai.')
-        ->group(function () {
-            Route::get('/conversations', [AdminAiConversationsController::class, 'index'])
-                ->middleware('admin.permission:ai_chat.view')
-                ->name('conversations.index');
-            Route::get('/conversations/{session}', [AdminAiConversationsController::class, 'show'])
-                ->middleware('admin.permission:ai_chat.view')
-                ->name('conversations.show');
-            Route::get('/settings', [AdminAiChatSettingsController::class, 'edit'])
-                ->middleware('admin.permission:ai_chat.manage')
-                ->name('settings.edit');
-            Route::put('/settings', [AdminAiChatSettingsController::class, 'update'])
-                ->middleware('admin.permission:ai_chat.manage')
-                ->name('settings.update');
-            Route::get('/knowledge', [AdminAiKnowledgeController::class, 'index'])
-                ->middleware('admin.permission:ai_knowledge.view')
-                ->name('knowledge.index');
-            Route::post('/knowledge', [AdminAiKnowledgeController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.store');
-            Route::get('/knowledge/{chunk}/edit', [AdminAiKnowledgeController::class, 'edit'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.edit');
-            Route::put('/knowledge/{chunk}', [AdminAiKnowledgeController::class, 'update'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.update');
-            Route::delete('/knowledge/{chunk}', [AdminAiKnowledgeController::class, 'destroy'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.destroy');
-            Route::get('/import', [AdminAiImportController::class, 'create'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('import.create');
-            Route::post('/import', [AdminAiImportController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('import.store');
-            Route::post('/web-sources', [AdminAiWebSourcesController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.store');
-            Route::post('/web-sources/{webSource}/sync', [AdminAiWebSourcesController::class, 'sync'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.sync');
-            Route::delete('/web-sources/{webSource}', [AdminAiWebSourcesController::class, 'destroy'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.destroy');
-        });
 
     Route::prefix('admin/media')
         ->name('admin.media.')
@@ -443,6 +386,15 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::get('/', 'index')->name('index');
             Route::put('/{siteImage}', 'update')->name('update');
             Route::post('/{siteImage}/reset', 'reset')->name('reset');
+        });
+
+    Route::prefix('admin/site-chat')
+        ->name('admin.site-chat.')
+        ->controller(AdminSiteChatController::class)
+        ->middleware('admin.permission:site_chat.manage')
+        ->group(function () {
+            Route::get('/', 'edit')->name('edit');
+            Route::put('/', 'update')->name('update');
         });
 
     Route::prefix('admin/ai-providers')

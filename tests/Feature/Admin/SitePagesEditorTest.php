@@ -173,4 +173,17 @@ class SitePagesEditorTest extends TestCase
         $this->get(route('admin.pages.edit', $blog))->assertOk()->assertSee('/en/resources/blog/mon-article', false);
         $this->get(route('admin.pages.edit', $legal))->assertOk()->assertSee('/fr/legal/confidentialite', false);
     }
+
+    public function test_home_page_can_be_edited(): void
+    {
+        $home = SiteContent::fromFile('/', 'fr');
+        $this->assertNotNull($home, 'resources/site/content/fr/index.json attendu');
+        $home['slides'][0]['title'] = 'Accueil modifié depuis l’admin';
+
+        $this->actingAs($this->admin())->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/']))->assertOk();
+        $this->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/']), $this->payload($home))->assertSessionHasNoErrors();
+
+        auth()->logout();
+        $this->get('/fr')->assertOk()->assertSee('Accueil modifié depuis l’admin');
+    }
 }

@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'SEO -- Admin Dream Digital')
+@section('title', 'Référencement -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">
@@ -8,7 +8,7 @@
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>
-            <h1 class="h3 mb-2">SEO</h1>
+            <h1 class="h3 mb-2">Référencement</h1>
             <p class="mb-0 text-muted">
               Indexation : <strong>{{ $indexable ? 'ouverte' : 'fermée (noindex, sitemap désactivé)' }}</strong> ·
               {{ $publishedCount }} page(s) CMS publiée(s) · {{ $redirectCount }} redirection(s).

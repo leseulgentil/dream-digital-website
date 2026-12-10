@@ -19,10 +19,20 @@ class SiteSearch
         'contact' => 'soc', 'legal' => 'soc', 'a-propos' => 'soc',
     ];
 
+    private const CACHE_KEY = 'site-search-index:';
+
+    /** Vide l'index (après une modification des pages dans l'admin). */
+    public static function flush(): void
+    {
+        foreach (SiteRoutes::LOCALES as $locale) {
+            Cache::forget(self::CACHE_KEY.$locale);
+        }
+    }
+
     /** @return list<array{0: string, 1: string, 2: string, 3: string}> [titre, description, rubrique, chemin] */
     public static function index(string $locale): array
     {
-        return Cache::remember('site-search-index:'.$locale, now()->addMinutes(10), function () use ($locale) {
+        return Cache::remember(self::CACHE_KEY.$locale, now()->addMinutes(10), function () use ($locale) {
             $index = [];
             foreach (SiteRoutes::PAGES as $path) {
                 $rubric = self::RUBRICS[explode('/', trim($path, '/'))[0]] ?? null;

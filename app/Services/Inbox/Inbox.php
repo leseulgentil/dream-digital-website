@@ -6,6 +6,7 @@ use App\Models\ContactLead;
 use App\Models\DataDeletionRequest;
 use App\Models\RoleProfile;
 use App\Models\User;
+use App\Support\RequestMemo;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -122,18 +123,30 @@ class Inbox
      * Compteurs pour l'admin (menu, tableau de bord du nouveau design), limites
      * a ce que l'utilisateur a le droit de voir (0 sinon).
      *
-     * @return array{new_leads: int, open_leads: int, unassigned: int, open_deletions: int, overdue_deletions: int}
+     * Memorise par utilisateur pour la requete en cours : le menu, la barre du
+     * haut et le tableau de bord les affichent sur la meme page.
+     *
+     * pending = open_leads + open_deletions (cloche et pastille du menu).
+     *
+     * @return array{new_leads: int, open_leads: int, unassigned: int, open_deletions: int, overdue_deletions: int, pending: int}
      */
     public function counts(?User $user = null): array
     {
         $user ??= auth()->user();
+
+        return RequestMemo::remember('inbox-counts:' . ($user instanceof User ? $user->getKey() : 'guest'), fn () => $this->compute($user));
+    }
+
+    /** @return array{new_leads: int, open_leads: int, unassigned: int, open_deletions: int, overdue_deletions: int, pending: int} */
+    private function compute(?User $user): array
+    {
         $canSeeLeads = $user instanceof User && $user->hasPermission(RoleProfile::PERMISSION_CONTACT_LEADS_VIEW);
         $canSeeDeletions = $user instanceof User && $user->hasPermission(RoleProfile::PERMISSION_DATA_DELETION_MANAGE);
 
         $openLeads = ContactLead::query()->whereIn('status', self::OPEN_STATUSES);
         $openDeletions = DataDeletionRequest::query()->whereIn('status', [DataDeletionRequest::STATUS_RECEIVED, DataDeletionRequest::STATUS_IN_PROGRESS]);
 
-        return [
+        $counts = [
             'new_leads' => $canSeeLeads ? ContactLead::query()->where('status', ContactLead::STATUS_NEW)->count() : 0,
             'open_leads' => $canSeeLeads ? (clone $openLeads)->count() : 0,
             'unassigned' => ($canSeeLeads ? (clone $openLeads)->whereNull('assigned_to')->count() : 0)
@@ -141,6 +154,17 @@ class Inbox
             'open_deletions' => $canSeeDeletions ? (clone $openDeletions)->count() : 0,
             'overdue_deletions' => $canSeeDeletions ? (clone $openDeletions)->whereNotNull('due_at')->where('due_at', '<', now())->count() : 0,
         ];
+
+        return $counts + ['pending' => $counts['open_leads'] + $counts['open_deletions']];
+    }
+
+    /** L'utilisateur voit-il au moins un type de demande (boite de reception, cloche) ? */
+    public static function canAccess(?User $user): bool
+    {
+        return $user instanceof User && $user->hasAnyPermission([
+            RoleProfile::PERMISSION_CONTACT_LEADS_VIEW,
+            RoleProfile::PERMISSION_DATA_DELETION_MANAGE,
+        ]);
     }
 
     /** Permission qu'un responsable doit avoir pour voir ce type de demande. */

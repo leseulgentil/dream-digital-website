@@ -1,0 +1,315 @@
+/*
+ * Administration — habillage « Proposition C · style Dialo ».
+ * Reprend la maquette admin (AdminSidebar, AdminTopbar, gabarits Liste,
+ * Formulaire, Fiche, Tableau de bord) par-dessus la structure Sneat
+ * existante : aucune vue métier n'est réécrite, seules les couleurs,
+ * la typographie, les surfaces et les composants changent.
+ *
+ * Palette : #0B4847 (pétrole), #083433 (pétrole nuit), #BEEFCE (menthe),
+ * #2d2d2d (encre), #E2E9E9 (brume), #f4f4f4 (fond), #e6e6e6 (filets).
+ */
+
+:root,
+[data-bs-theme=light] {
+  --adm-petrol: #0B4847;
+  --adm-night: #083433;
+  --adm-mint: #BEEFCE;
+  --adm-ink: #2d2d2d;
+  --adm-mist: #E2E9E9;
+  --adm-bg: #f4f4f4;
+  --adm-line: #e6e6e6;
+  --adm-field: #d0d0d0;
+  --adm-muted: #6e6e6e;
+
+  --bs-primary: #0B4847;
+  --bs-primary-rgb: 11, 72, 71;
+  --bs-primary-bg-subtle: #E2E9E9;
+  --bs-primary-border-subtle: #b9cccc;
+  --bs-primary-text-emphasis: #083433;
+  --bs-link-color: #083433;
+  --bs-link-color-rgb: 8, 52, 51;
+  --bs-link-hover-color: #0B4847;
+  --bs-link-hover-color-rgb: 11, 72, 71;
+  --bs-body-font-family: 'Montserrat', system-ui, sans-serif;
+  --bs-font-sans-serif: 'Montserrat', system-ui, sans-serif;
+  --bs-font-monospace: 'JetBrains Mono', ui-monospace, monospace;
+  --bs-body-color: #2d2d2d;
+  --bs-heading-color: #2d2d2d;
+  --bs-body-bg: #f4f4f4;
+  --bs-border-color: #e6e6e6;
+  --bs-border-radius: 10px;
+  --bs-border-radius-lg: 14px;
+  --bs-focus-ring-color: rgba(11, 72, 71, .35);
+
+  /* Barre latérale pétrole nuit */
+  --bs-menu-bg: #083433;
+  --bs-menu-bg-rgb: 8, 52, 51;
+  --bs-menu-color: rgba(255, 255, 255, .88);
+  --bs-menu-color-rgb: 255, 255, 255;
+  --bs-menu-hover-bg: rgba(255, 255, 255, .08);
+  --bs-menu-hover-color: #FFFFFF;
+  --bs-menu-active-bg: #0B4847;
+  --bs-menu-active-color: #FFFFFF;
+  --bs-menu-header-color: rgba(255, 255, 255, .6);
+  --bs-menu-box-shadow: none;
+  --bs-menu-width: 15.5rem;
+
+  --bs-navbar-bg: #FFFFFF;
+}
+
+/* ---------- Typographie ---------- */
+html[data-template^="vertical"] body,
+html[data-template^="vertical"] .btn,
+html[data-template^="vertical"] .form-control,
+html[data-template^="vertical"] .form-select,
+html[data-template^="vertical"] .dropdown-menu,
+html[data-template^="vertical"] .table {
+  font-family: 'Montserrat', system-ui, sans-serif;
+}
+html[data-template^="vertical"] body {
+  font-size: 14px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+html[data-template^="vertical"] h1, html[data-template^="vertical"] h2, html[data-template^="vertical"] h3,
+html[data-template^="vertical"] h4, html[data-template^="vertical"] h5, html[data-template^="vertical"] .h4,
+html[data-template^="vertical"] .card-title {
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--bs-heading-color);
+}
+html[data-template^="vertical"] code, html[data-template^="vertical"] kbd, html[data-template^="vertical"] pre {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* ---------- Barre latérale ---------- */
+#dd-layout-menu.dd-layout-menu {
+  background: var(--adm-night) !important;
+  color: #FFFFFF;
+  box-shadow: none;
+  border-right: 0;
+}
+#dd-layout-menu .adm-brand {
+  min-height: 56px;
+  height: auto;
+  padding: 0 18px;
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+}
+#dd-layout-menu .adm-brand .dd-app-brand-link { display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none; }
+#dd-layout-menu .adm-brand-mark {
+  width: 32px; height: 32px; border-radius: 9px; background: #FFFFFF; color: var(--adm-petrol);
+  display: grid; place-items: center; font-weight: 800; font-size: 13px; flex-shrink: 0;
+}
+#dd-layout-menu .adm-brand-text { display: flex; flex-direction: column; line-height: 1.15; }
+#dd-layout-menu .adm-brand-text b { font-size: 14.5px; }
+#dd-layout-menu .adm-brand-text span { font-size: 11px; font-weight: 600; opacity: .75; letter-spacing: .08em; text-transform: uppercase; }
+#dd-layout-menu .dd-layout-menu-toggle { color: #FFFFFF; }
+#dd-layout-menu .dd-menu-inner-shadow { display: none !important; }
+#dd-layout-menu .dd-menu-inner { padding: 10px 10px 16px !important; }
+#dd-layout-menu .dd-menu-header {
+  margin: 10px 0 0 !important;
+  padding: 6px 10px 4px !important;
+}
+#dd-layout-menu .dd-menu-header::before { display: none; }
+#dd-layout-menu .dd-menu-header-text {
+  font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: rgba(255, 255, 255, .6);
+}
+#dd-layout-menu .dd-menu-item { margin: 1px 0 !important; }
+#dd-layout-menu .dd-menu-item > .dd-menu-link {
+  min-height: 38px;
+  margin: 0 !important;
+  padding: 0 10px !important;
+  gap: 10px;
+  border-radius: 8px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, .88);
+}
+#dd-layout-menu .dd-menu-item > .dd-menu-link:hover { background: rgba(255, 255, 255, .08); color: #FFFFFF; }
+#dd-layout-menu .dd-menu-item.active > .dd-menu-link {
+  background: var(--adm-petrol) !important;
+  color: #FFFFFF !important;
+  box-shadow: inset 3px 0 0 var(--adm-mint) !important;
+}
+#dd-layout-menu .dd-menu-item > .dd-menu-link > div { flex: 1; min-width: 0; }
+#dd-layout-menu .dd-menu-item > .dd-menu-link { padding-right: 12px !important; }
+#dd-layout-menu .adm-count { margin-left: 6px; margin-right: 6px; }
+#dd-layout-menu .adm-ico { flex-shrink: 0; }
+#dd-layout-menu .dd-menu-icon { color: inherit; margin-right: 0; }
+#dd-layout-menu .adm-count {
+  min-width: 22px; height: 20px; padding: 0 6px; border-radius: 999px; background: var(--adm-mint); color: var(--adm-night);
+  font-size: 11.5px; font-weight: 800; display: grid; place-items: center;
+}
+#dd-layout-menu .adm-side-foot {
+  padding: 12px 18px; border-top: 1px solid rgba(255, 255, 255, .12); font-size: 12px; color: rgba(255, 255, 255, .75);
+}
+#dd-layout-menu .adm-side-foot b { color: #FFFFFF; }
+#dd-layout-menu .dd-menu-link:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(190, 239, 206, .55) !important; }
+
+/* ---------- Barre du haut ---------- */
+#dd-layout-navbar.dd-layout-navbar {
+  min-height: 56px;
+  margin: 0 !important;
+  max-width: none !important;
+  width: auto !important;
+  right: 0 !important;
+  border-radius: 0 !important;
+  background: #FFFFFF !important;
+  border-bottom: 1px solid var(--adm-line);
+  box-shadow: none !important;
+  padding: 8px clamp(12px, 2vw, 24px) !important;
+  gap: 10px 14px;
+}
+.dd-layout-navbar .adm-crumbs {
+  flex: 1 1 260px; min-width: 0; display: flex; flex-wrap: nowrap; white-space: nowrap; overflow: hidden; align-items: center; gap: 6px; font-size: 13px; color: var(--adm-muted);
+}
+.dd-layout-navbar .adm-crumbs a { color: var(--adm-muted); }
+.dd-layout-navbar .adm-crumbs b { color: var(--adm-ink); }
+.adm-top-btn {
+  min-height: 40px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--adm-field);
+  border-radius: 8px; color: var(--adm-ink); font-weight: 700; font-size: 13px; text-decoration: none; background: #FFFFFF;
+}
+.adm-top-btn:hover { border-color: var(--adm-petrol); color: var(--adm-petrol); text-decoration: none; }
+.adm-top-bell {
+  position: relative; width: 40px; height: 40px; border: 1px solid var(--adm-field); border-radius: 8px; display: grid; place-items: center; color: var(--adm-ink);
+}
+.adm-top-bell span {
+  position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; padding: 0 5px; border-radius: 999px; background: var(--adm-petrol);
+  color: #FFFFFF; font-size: 11px; font-weight: 800; display: grid; place-items: center;
+}
+.adm-account {
+  min-height: 40px; padding: 0 10px 0 4px; border: 1px solid var(--adm-field); border-radius: 999px; background: #FFFFFF;
+  display: inline-flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px; color: var(--adm-ink);
+}
+.adm-avatar {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--adm-mist); color: var(--adm-night); display: grid; place-items: center; font-weight: 800; font-size: 12px;
+}
+.dd-layout-navbar .dropdown-menu { border: 1px solid var(--adm-line); border-radius: 12px; box-shadow: 0 16px 40px rgba(20, 20, 20, .16); padding: 6px; }
+.dd-layout-navbar .dropdown-item { border-radius: 8px; min-height: 40px; display: flex; align-items: center; }
+
+/* ---------- Page ---------- */
+html[data-template^="vertical"]:not([data-bs-theme=dark]) body,
+html[data-template^="vertical"]:not([data-bs-theme=dark]) .dd-layout-page,
+html[data-template^="vertical"]:not([data-bs-theme=dark]) .dd-content-wrapper { background: var(--adm-bg); }
+.dd-content-wrapper > .container-p-y { padding-top: clamp(16px, 2vw, 28px) !important; }
+.dd-content-wrapper h4:first-child, .dd-content-wrapper .h4:first-child { font-size: clamp(22px, 2vw, 28px); }
+
+/* ---------- Cartes ---------- */
+html[data-template^="vertical"] .card {
+  border: 1px solid var(--adm-line);
+  border-radius: 14px;
+  box-shadow: none;
+}
+html[data-template^="vertical"] .card-header { background: transparent; border-bottom: 1px solid var(--adm-line); padding: 16px 20px; }
+html[data-template^="vertical"] .card-body { padding: 20px; }
+html[data-template^="vertical"] .card-header + .card-body { padding-top: 16px; }
+
+/* ---------- Tableaux (gabarit Liste) ---------- */
+html[data-template^="vertical"] .table { font-size: 14px; margin-bottom: 0; }
+html[data-template^="vertical"] .table > thead > tr > th,
+html[data-template^="vertical"] .table > thead th {
+  font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--adm-muted);
+  background: #fafafa; padding: 10px 14px; border-bottom: 1px solid var(--adm-line);
+}
+html[data-template^="vertical"] .table > tbody > tr > td { padding: 12px 14px; border-bottom: 1px solid var(--adm-line); vertical-align: middle; }
+html[data-template^="vertical"] .table-hover > tbody > tr:hover > * { --bs-table-bg-state: #fafafa; }
+
+/* ---------- Boutons ---------- */
+html[data-template^="vertical"] .btn { min-height: 40px; border-radius: 8px; font-weight: 700; font-size: 13.5px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+html[data-template^="vertical"] .btn-sm { min-height: 32px; font-size: 12.5px; }
+html[data-template^="vertical"] .btn-primary {
+  --bs-btn-bg: #0B4847; --bs-btn-border-color: #0B4847; --bs-btn-hover-bg: #083433; --bs-btn-hover-border-color: #083433;
+  --bs-btn-active-bg: #083433; --bs-btn-active-border-color: #083433; --bs-btn-disabled-bg: #0B4847; --bs-btn-disabled-border-color: #0B4847;
+  background-color: var(--bs-btn-bg); border-color: var(--bs-btn-border-color); color: #FFFFFF; box-shadow: none;
+}
+html[data-template^="vertical"] .btn-primary:hover { background-color: #083433; border-color: #083433; color: #FFFFFF; }
+html[data-template^="vertical"] .btn-outline-primary,
+html[data-template^="vertical"] .btn-outline-secondary,
+html[data-template^="vertical"] .btn-label-secondary,
+html[data-template^="vertical"] .btn-label-primary {
+  background: #FFFFFF; border: 1px solid var(--adm-field); color: var(--adm-ink); box-shadow: none;
+}
+html[data-template^="vertical"] .btn-outline-primary:hover,
+html[data-template^="vertical"] .btn-outline-secondary:hover,
+html[data-template^="vertical"] .btn-label-secondary:hover,
+html[data-template^="vertical"] .btn-label-primary:hover { border-color: var(--adm-petrol); color: var(--adm-petrol); background: #FFFFFF; }
+html[data-template^="vertical"] .btn-danger, html[data-template^="vertical"] .btn-outline-danger:hover { background: #B42318; border-color: #B42318; color: #FFFFFF; }
+html[data-template^="vertical"] .btn-outline-danger { border-color: #e7b4ae; color: #B42318; background: #FFFFFF; }
+html[data-template^="vertical"] .btn:focus-visible { box-shadow: 0 0 0 3px rgba(11, 72, 71, .35) !important; }
+
+/* ---------- Champs (gabarit Formulaire) ---------- */
+html[data-template^="vertical"] .form-control,
+html[data-template^="vertical"] .form-select {
+  min-height: 44px; padding: 10px 12px; border: 1px solid var(--adm-field); border-radius: 10px; font-size: 14.5px; color: var(--adm-ink); background-color: #FFFFFF;
+}
+html[data-template^="vertical"] .form-select { padding-right: 36px; }
+html[data-template^="vertical"] textarea.form-control { min-height: 96px; }
+html[data-template^="vertical"] .form-control-sm, html[data-template^="vertical"] .form-select-sm { min-height: 36px; padding: 6px 10px; font-size: 13.5px; }
+html[data-template^="vertical"] .form-control:focus,
+html[data-template^="vertical"] .form-select:focus { border-color: var(--adm-petrol); box-shadow: 0 0 0 3px rgba(11, 72, 71, .2); }
+html[data-template^="vertical"] .form-label, html[data-template^="vertical"] .col-form-label { font-size: 13px; font-weight: 700; color: var(--adm-ink); text-transform: none; letter-spacing: 0; }
+html[data-template^="vertical"] .form-text { font-size: 12.5px; color: var(--adm-muted); }
+html[data-template^="vertical"] .form-check-input:checked { background-color: var(--adm-petrol); border-color: var(--adm-petrol); }
+html[data-template^="vertical"] .invalid-feedback { font-weight: 600; }
+
+/* ---------- Pastilles et alertes ---------- */
+html[data-template^="vertical"] .badge { border-radius: 999px; font-weight: 700; font-size: 11.5px; padding: 3px 9px; letter-spacing: 0; text-transform: none; }
+html[data-template^="vertical"] .bg-label-primary { background: var(--adm-mist) !important; color: var(--adm-night) !important; }
+html[data-template^="vertical"] .bg-label-success { background: #DDF5E5 !important; color: #0F5132 !important; }
+html[data-template^="vertical"] .bg-label-warning { background: #FFF1D6 !important; color: #7A4B00 !important; }
+html[data-template^="vertical"] .bg-label-danger { background: #FDE2DF !important; color: #8A1C12 !important; }
+html[data-template^="vertical"] .bg-label-secondary { background: #f0f0f0 !important; color: #444444 !important; }
+html[data-template^="vertical"] .bg-label-info { background: #E2EEF9 !important; color: #1E3A8A !important; }
+html[data-template^="vertical"] .bg-primary { background-color: var(--adm-petrol) !important; }
+html[data-template^="vertical"] .text-primary { color: var(--adm-petrol) !important; }
+html[data-template^="vertical"] .alert { border-radius: 12px; border: 1px solid transparent; font-weight: 600; }
+html[data-template^="vertical"] .alert-success { background: #DDF5E5; border-color: #b8e6c7; color: #0F5132; }
+html[data-template^="vertical"] .alert-danger { background: #FDE2DF; border-color: #f4bcb5; color: #8A1C12; }
+html[data-template^="vertical"] .alert-warning { background: #FFF1D6; border-color: #f2d59a; color: #7A4B00; }
+html[data-template^="vertical"] .alert-info { background: var(--adm-mist); border-color: #c9d8d8; color: var(--adm-night); }
+
+/* ---------- Onglets, pagination ---------- */
+html[data-template^="vertical"] .nav-pills .nav-link.active,
+html[data-template^="vertical"] .nav-tabs .nav-link.active { background: var(--adm-petrol); color: #FFFFFF; border-color: var(--adm-petrol); }
+html[data-template^="vertical"] .nav-tabs .nav-link { font-weight: 700; }
+html[data-template^="vertical"] .page-item.active .page-link,
+html[data-template^="vertical"] .pagination .active > .page-link { background: var(--adm-petrol); border-color: var(--adm-petrol); color: #FFFFFF; }
+html[data-template^="vertical"] .page-link { border-radius: 8px !important; margin: 0 2px; color: var(--adm-ink); }
+
+/* ---------- Pied de page ---------- */
+html[data-template^="vertical"] .content-footer, html[data-template^="vertical"] footer.footer { font-size: 12.5px; color: var(--adm-muted); }
+
+/* ---------- Gabarit « tableau de bord » ---------- */
+.adm-kpis { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+@media (max-width: 640px) { .adm-kpis { grid-template-columns: minmax(0, 1fr); } }
+.adm-kpi {
+  display: flex; flex-direction: column; gap: 6px; padding: 16px 18px; border-radius: 14px; background: #FFFFFF; border: 1px solid var(--adm-line);
+  color: var(--adm-ink); text-decoration: none; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+}
+a.adm-kpi:hover { transform: translateY(-2px); border-color: var(--adm-petrol); box-shadow: 0 6px 20px rgba(20, 20, 20, .08); text-decoration: none; color: var(--adm-ink); }
+.adm-kpi-label { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--adm-muted); }
+.adm-kpi-value { font-size: 30px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.adm-kpi-note { font-size: 12.5px; color: var(--adm-muted); }
+.adm-kpi.is-alert { border-color: #E9B4AE; background: #FFF6F5; }
+.adm-kpi.is-alert .adm-kpi-value { color: #B3261E; }
+.adm-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--adm-petrol); }
+.adm-page-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.adm-page-head h1, .adm-page-head h4 { margin: 0; font-size: clamp(22px, 2vw, 28px); font-weight: 800; letter-spacing: -0.02em; }
+.adm-page-head p { margin: 4px 0 0; color: var(--adm-muted); }
+
+@media (prefers-reduced-motion: reduce) {
+  .adm-kpi, #dd-layout-menu .dd-menu-link { transition: none !important; }
+}
+
+/* ---------- Connexion et double authentification ---------- */
+.adm-auth { background: #f4f4f4; }
+.adm-auth .card { border-radius: 16px; border: 1px solid #e6e6e6; box-shadow: 0 20px 60px rgba(8, 52, 51, .08); }
+.adm-auth .card-body { padding: 32px 28px; }
+.adm-auth-brand { display: inline-flex; align-items: center; gap: 10px; margin-bottom: 24px; color: var(--adm-ink, #141414); text-decoration: none; }
+.adm-auth-brand:hover { color: var(--adm-ink, #141414); text-decoration: none; }
+.adm-auth-mark { width: 36px; height: 36px; border-radius: 10px; background: #083433; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; font-size: 13px; }
+.adm-auth-name { display: flex; flex-direction: column; line-height: 1.15; }
+.adm-auth-name b { font-size: 15px; }
+.adm-auth-name span { font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: #6e6e6e; }
+.adm-auth .authentication-inner::before, .adm-auth .authentication-inner::after { display: none !important; }
+.adm-auth h1 { font-weight: 800; letter-spacing: -0.02em; }

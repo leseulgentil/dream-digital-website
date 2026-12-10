@@ -8,6 +8,10 @@ $initials = collect(explode(' ', trim((string) ($user?->name ?? 'Admin'))))
   ->take(2)
   ->implode('');
 $initials = $initials !== '' ? mb_strtoupper($initials) : 'DD';
+$admInbox = \App\Services\Inbox\Inbox::canAccess($user);
+$admPending = $admInbox ? rescue(fn () => app(\App\Services\Inbox\Inbox::class)->counts($user)['pending'], 0, false) : 0;
+$admTitle = trim(\Illuminate\Support\Facades\View::yieldContent('title'));
+$admTitle = trim(preg_split('/\s+(?:--|—|–|-|\|)\s+/u', $admTitle)[0] ?? '');
 @endphp
 
 @if (isset($navbarFull))
@@ -27,14 +31,29 @@ $initials = $initials !== '' ? mb_strtoupper($initials) : 'DD';
 </div>
 @endif
 
+<nav class="adm-crumbs" aria-label="Fil d’Ariane">
+  <a href="{{ route('admin.dashboard') }}">Administration</a>
+  @if ($admTitle !== '' && ! request()->routeIs('admin.dashboard'))
+  <span aria-hidden="true">›</span><b aria-current="page">{{ $admTitle }}</b>
+  @endif
+</nav>
+
 <div class="navbar-nav-right d-flex align-items-center justify-content-end" id="navbar-collapse">
-  <ul class="navbar-nav flex-row align-items-center ms-md-auto">
-    <li class="nav-item me-2 me-xl-3 d-none d-sm-flex">
-      <a class="btn btn-sm btn-outline-primary" href="{{ url('/fr') }}" target="_blank" rel="noopener">
-        <i class="icon-base bx bx-world me-1"></i>
+  <ul class="navbar-nav flex-row align-items-center ms-md-auto gap-2">
+    <li class="nav-item d-none d-sm-flex">
+      <a class="adm-top-btn" href="{{ url('/fr') }}" target="_blank" rel="noopener">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6"></path></svg>
         Voir le site
       </a>
     </li>
+    @if ($admInbox && \Illuminate\Support\Facades\Route::has('admin.inbox.index'))
+    <li class="nav-item d-none d-sm-flex">
+      <a class="adm-top-bell" href="{{ route('admin.inbox.index') }}" aria-label="Demandes en attente : {{ $admPending }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg>
+        @if ($admPending > 0)<span>{{ $admPending }}</span>@endif
+      </a>
+    </li>
+    @endif
 
     <li class="nav-item dropdown-style-switcher dropdown me-2 me-xl-0">
       <button type="button" class="nav-link dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-label="Theme" aria-expanded="false">
@@ -60,10 +79,10 @@ $initials = $initials !== '' ? mb_strtoupper($initials) : 'DD';
     </li>
 
     <li class="nav-item navbar-dropdown dropdown-user dropdown">
-      <button type="button" class="nav-link dropdown-toggle hide-arrow p-0 btn btn-link" data-bs-toggle="dropdown" aria-label="Menu utilisateur" aria-expanded="false">
-        <span class="avatar avatar-online">
-          <span class="avatar-initial rounded-circle bg-label-primary">{{ $initials }}</span>
-        </span>
+      <button type="button" class="adm-account dropdown-toggle hide-arrow" data-bs-toggle="dropdown" aria-label="Menu utilisateur" aria-expanded="false">
+        <span class="adm-avatar">{{ $initials }}</span>
+        <span class="d-none d-md-inline">{{ $user?->name ?? 'Admin' }}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
       <ul class="dropdown-menu dropdown-menu-end">
         <li>
@@ -95,7 +114,7 @@ $initials = $initials !== '' ? mb_strtoupper($initials) : 'DD';
         <li>
           <a class="dropdown-item" href="{{ route('logout') }}"
             onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
-            <i class="icon-base bx bx-power-off icon-md me-3"></i><span>Logout</span>
+            <i class="icon-base bx bx-power-off icon-md me-3"></i><span>Se déconnecter</span>
           </a>
         </li>
       </ul>

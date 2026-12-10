@@ -170,8 +170,8 @@ class InboxTest extends TestCase
         $this->assertSame(0, $counts['overdue_deletions']);
 
         $viewer = User::factory()->create(['role' => User::ROLE_VIEWER]);
-        $this->assertSame([0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts($viewer)));
-        $this->assertSame([0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts()));
+        $this->assertSame([0, 0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts($viewer)));
+        $this->assertSame([0, 0, 0, 0, 0, 0], array_values(app(Inbox::class)->counts()));
 
         $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
         $this->assertSame(1, app(Inbox::class)->counts($admin)['overdue_deletions']);

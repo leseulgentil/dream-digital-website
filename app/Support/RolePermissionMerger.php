@@ -37,6 +37,7 @@ class RolePermissionMerger
                 ]);
             }
         }
+        RequestMemo::forget(\App\Models\RoleProfile::MEMO_PREFIX);
     }
 
     /**
@@ -54,6 +55,7 @@ class RolePermissionMerger
                 'updated_at' => now(),
             ]);
         });
+        RequestMemo::forget(\App\Models\RoleProfile::MEMO_PREFIX);
     }
 
     /**

@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Pricing -- Admin Dream Digital')
+@section('title', 'Tarifs -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">
@@ -8,7 +8,7 @@
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>
-            <h1 class="h3 mb-2">Pricing</h1>
+            <h1 class="h3 mb-2">Tarifs</h1>
             <p class="mb-0 text-muted">CRUD service_prices : gerer les tarifs par service x pays (corridor). Bascule de publication, support double devise locale, audit `updated_by` automatique.</p>
           </div>
           @if(auth()->user()?->canManageContent())

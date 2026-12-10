@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Models\Concerns\LogsActivity;
+use App\Support\RequestMemo;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 
@@ -142,14 +143,29 @@ class RoleProfile extends Model
             return false;
         }
 
-        if (! Schema::hasTable('role_profiles')) {
-            return in_array($permission, self::defaultPermissionsFor($role), true);
-        }
+        // Memorise par role pour la requete en cours (menu, barre du haut et pages
+        // interrogent des dizaines de permissions) ; vide quand un profil change.
+        $permissions = RequestMemo::remember(self::MEMO_PREFIX.$role, function () use ($role): array {
+            if (! Schema::hasTable('role_profiles')) {
+                return self::defaultPermissionsFor($role);
+            }
 
-        $profile = self::query()->where('role', $role)->first();
-        $permissions = $profile ? ($profile->permissions ?? []) : self::defaultPermissionsFor($role);
+            $profile = self::query()->where('role', $role)->first();
+
+            return $profile ? ($profile->permissions ?? []) : self::defaultPermissionsFor($role);
+        });
 
         return in_array($permission, $permissions, true);
+    }
+
+    /** Prefixe des permissions memorisees (RequestMemo) : a oublier apres une mise a jour directe en base. */
+    public const MEMO_PREFIX = 'role-permissions:';
+
+    protected static function booted(): void
+    {
+        $forget = fn () => RequestMemo::forget(self::MEMO_PREFIX);
+        static::saved($forget);
+        static::deleted($forget);
     }
 
     public function hasPermission(string $permission): bool

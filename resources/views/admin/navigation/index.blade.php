@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Navigation -- Admin Dream Digital')
+@section('title', 'Menu du site -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">
@@ -15,6 +15,13 @@
             <i class="bx bx-plus me-1"></i> Nouveau lien
           </a>
         </div>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="alert alert-warning mb-0" role="alert">
+        Le nouveau site n’utilise plus ces liens : son méga-menu se modifie dans
+        <a href="{{ route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/_menu']) }}" class="alert-link">Pages du site &gt; Menu principal</a>.
       </div>
     </div>
 

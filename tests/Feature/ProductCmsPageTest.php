@@ -22,7 +22,7 @@ class ProductCmsPageTest extends TestCase
             ->assertSee('Page produit');
     }
 
-    public function test_admin_product_page_edit_view_links_to_public_product_url(): void
+    public function test_admin_product_page_edit_view_points_to_the_new_site_pages(): void
     {
         $this->actingAs(User::factory()->create(['role' => User::ROLE_EDITOR]));
 
@@ -39,8 +39,10 @@ class ProductCmsPageTest extends TestCase
 
         $this->get(route('admin.pages.edit', $page))
             ->assertOk()
-            ->assertSee('/en/products/voice', false)
-            ->assertSee('Voir page publique');
+            // Les anciennes pages produit ne sont plus affichees par le nouveau site.
+            ->assertSee('appartient à l’ancien site', false)
+            ->assertSee(route('admin.site-pages.index'), false)
+            ->assertDontSee('/en/products/voice', false);
     }
 
     public function test_admin_can_update_product_detail_json(): void

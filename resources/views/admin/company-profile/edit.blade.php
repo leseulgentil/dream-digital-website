@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Company Profile -- Admin Dream Digital')
+@section('title', 'Coordonnées par pays -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">
@@ -8,7 +8,7 @@
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>
-            <h1 class="h3 mb-2">Company Profile</h1>
+            <h1 class="h3 mb-2">Coordonnées par pays</h1>
             <p class="mb-0 text-muted">Entites Dream Digital par pays, donnees bilingues, contacts publics et coordonnees GPS pour les cartes.</p>
           </div>
           <a href="{{ route('admin.dashboard') }}" class="btn btn-outline-secondary align-self-start">

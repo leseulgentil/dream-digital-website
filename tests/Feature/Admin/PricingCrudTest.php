@@ -37,7 +37,7 @@ class PricingCrudTest extends TestCase
 
         $this->get(route('admin.pricing.index'))
             ->assertOk()
-            ->assertSee('Pricing');
+            ->assertSee('Tarifs');
 
         $this->get(route('admin.pricing.index', ['service_id' => $service->id]))
             ->assertOk();

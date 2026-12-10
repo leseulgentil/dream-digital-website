@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Business · Solutions",
+  "title": "Business messaging: SMS, WhatsApp and USSD",
+  "lead": "Talk to your customers on the channel they use: business SMS, OTP, WhatsApp Business and USSD, from a single API and a single contract.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "SMS",
+   "WhatsApp",
+   "USSD"
+  ],
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [
+   "Branded sender ID",
+   "Campaigns and notifications",
+   "Delivery reports"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "layers",
+   "Several channels, one API",
+   "Fall back from WhatsApp to SMS if the message is not read · [to be confirmed]"
+  ],
+  [
+   "eye",
+   "Reports by channel",
+   "Delivery, reads and replies in one place."
+  ],
+  [
+   "shield",
+   "Managed consent",
+   "Opt-in, unsubscribe and suppression lists."
+  ]
+ ],
+ "steps": [
+  [
+   "Choose your channels",
+   "SMS, WhatsApp, USSD depending on your customers."
+  ],
+  [
+   "Integrate",
+   "API, file or web platform."
+  ],
+  [
+   "Measure",
+   "Delivery and response reports."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "Verification",
+   "OTP codes by SMS or WhatsApp."
+  ],
+  [
+   "alert",
+   "Notifications",
+   "Account and service alerts."
+  ],
+  [
+   "news",
+   "Campaigns",
+   "Promotions to customers who have opted in."
+  ],
+  [
+   "ussd",
+   "Self-service",
+   "USSD menus without Internet."
+  ]
+ ],
+ "specs": [
+  [
+   "Channels",
+   "SMS, WhatsApp Business, USSD"
+  ],
+  [
+   "Integration",
+   "REST API, SMPP, files"
+  ],
+  [
+   "Reports",
+   "Webhooks, CSV export"
+  ]
+ ],
+ "faq": [
+  [
+   "Can I use several channels under one contract?",
+   "Yes, a single contract covers the channels you activate."
+  ]
+ ],
+ "band": {
+  "title": "Choose your channels",
+  "text": "An advisor builds the offer that fits your volumes.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "SMS",
+   "/services/sms"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Messaging",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "ent",
+  "title": "Messaging — Dream Digital"
+ }
+}

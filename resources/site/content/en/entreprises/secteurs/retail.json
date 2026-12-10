@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Business · Retail and e-commerce",
+  "title": "Retail and e-commerce: from order to delivery",
+  "lead": "Confirmations, delivery tracking, campaigns and customer service to sell more and reassure your buyers.",
+  "icon": "cart",
+  "color": "#0B4847",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "WhatsApp Business",
+   "Dialo"
+  ],
+  "pointsTitle": "Recommended services"
+ },
+ "issuesHead": [
+  "Challenges",
+  "What matters in your industry"
+ ],
+ "issues": [
+  [
+   "cart",
+   "Purchase journey",
+   "Keep customers informed at every step of the order."
+  ],
+  [
+   "news",
+   "Targeted campaigns",
+   "Promotions to customers who have opted in."
+  ],
+  [
+   "head",
+   "After-sales service",
+   "Answer questions quickly."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Recommended services"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Confirmations and promotions.",
+   "/services/sms"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Order tracking.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Omnichannel customer service.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "did",
+   "DID numbers",
+   "A local number for each market.",
+   "/services/numeros-did"
+  ]
+ ],
+ "scenHead": [
+  "Typical scenario",
+  "How it works"
+ ],
+ "scen": [
+  [
+   "Order confirmed",
+   "Automatic confirmation message."
+  ],
+  [
+   "Parcel shipped",
+   "Tracking link by WhatsApp or SMS."
+  ],
+  [
+   "Customer question",
+   "Answered by an agent in Dialo."
+  ]
+ ],
+ "faq": [
+  [
+   "Can I send promotions on WhatsApp?",
+   "Yes, with marketing templates approved by Meta and to customers who have opted in."
+  ]
+ ],
+ "band": {
+  "title": "Engage your customers",
+  "text": "An advisor builds your customer journey.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "WhatsApp Business",
+   "/services/whatsapp-business"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Industries",
+   "/entreprises"
+  ],
+  [
+   "Retail and e-commerce",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Retail and e-commerce — Dream Digital"
+ }
+}

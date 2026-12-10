@@ -1,0 +1,101 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Legal notice",
+ "lead": "Information about the website publisher.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Publisher",
+   [],
+   [
+    "Company name: Dream Digital SARL",
+    "Head office: [address to be confirmed]",
+    "RCCM: [to be confirmed] · Nat. ID: [to be confirmed] · Tax no.: [to be confirmed]",
+    "Phone: [to be confirmed]",
+    "Email: contact@dream-digital.info"
+   ]
+  ],
+  [
+   "Publication director",
+   [
+    "[Name to be confirmed]"
+   ]
+  ],
+  [
+   "Licence",
+   [
+    "ARPTC licence: [reference to be confirmed]"
+   ]
+  ],
+  [
+   "Hosting",
+   [
+    "Website and platforms hosted in the cloud · [hosting provider to be confirmed]."
+   ]
+  ],
+  [
+   "Offices",
+   [
+    "DRC, Congo, Côte d’Ivoire and Kenya · see the Contact page."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Legal notice",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Legal notice — Dream Digital"
+ }
+}

@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Wholesale",
+  "title": "Voice Wholesale: termination and transit",
+  "lead": "Terminate and transit your voice traffic over SIP, with quality monitoring per destination and CDRs for billing.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "CDR",
+   "ASR · ACD"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "See the corridors",
+   "/operateurs/corridors"
+  ],
+  "points": [
+   "SIP interconnection",
+   "ASR and ACD monitoring",
+   "CDRs and billing"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "gauge",
+   "Monitored quality",
+   "ASR, ACD, PDD and fraud rates monitored per destination."
+  ],
+  [
+   "route",
+   "Quality-based routing",
+   "Routes chosen by quality or cost, as the customer prefers."
+  ],
+  [
+   "doc",
+   "Detailed CDRs",
+   "For billing reconciliation between carriers."
+  ]
+ ],
+ "steps": [
+  [
+   "Commercial discussion",
+   "Destinations, volumes, expected quality."
+  ],
+  [
+   "SIP interconnection",
+   "IP addresses, codecs, numbering."
+  ],
+  [
+   "Testing and opening",
+   "Test calls, then ramp-up."
+  ]
+ ],
+ "cases": [
+  [
+   "globe",
+   "Africa termination",
+   "Destinations in Central, West and East Africa."
+  ],
+  [
+   "route",
+   "Transit",
+   "Routing to other carriers · [to be confirmed]"
+  ],
+  [
+   "refresh",
+   "Backup route",
+   "Overflow capacity."
+  ],
+  [
+   "phone",
+   "Inbound calls",
+   "Delivery to your DID numbers."
+  ]
+ ],
+ "specs": [
+  [
+   "Signalling",
+   "SIP"
+  ],
+  [
+   "Codecs",
+   "G.711, G.729 · [to be confirmed]"
+  ],
+  [
+   "Indicators",
+   "ASR, ACD, PDD, NER"
+  ],
+  [
+   "Billing",
+   "Daily CDRs and monthly statements"
+  ],
+  [
+   "Fraud prevention",
+   "Detection of abnormal calls · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "Do you offer CLI routes?",
+   "Depending on destinations. The quality of each route is stated in the offer."
+  ],
+  [
+   "How is reconciliation done?",
+   "Through exchanges of CDRs and monthly statements between our billing teams."
+  ],
+  [
+   "How long does interconnection take?",
+   "A few days once the technical settings have been exchanged. [time to be confirmed]"
+  ]
+ ],
+ "band": {
+  "title": "Let’s exchange voice traffic",
+  "text": "Our wholesale team reviews your destinations.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "Voice Wholesale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Voice Wholesale — Dream Digital"
+ }
+}

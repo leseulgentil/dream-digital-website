@@ -1,0 +1,147 @@
+{
+ "eyebrow": "Pricing · SMS",
+ "title": "SMS price list",
+ "lead": "Price per SMS sent to each destination, excluding tax. Large volumes get a dedicated price list.",
+ "download": "Download the price list (CSV)",
+ "searchPh": "Search for a country",
+ "demo": "Demo data: prices will be loaded from the Pricing administration once confirmed.",
+ "rows": [
+  [
+   "DRC",
+   "+243",
+   "Central Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Congo",
+   "+242",
+   "Central Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Cameroon",
+   "+237",
+   "Central Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "On quote",
+   "q"
+  ],
+  [
+   "Côte d’Ivoire",
+   "+225",
+   "West Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Senegal",
+   "+221",
+   "West Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Nigeria",
+   "+234",
+   "West Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "On quote",
+   "q"
+  ],
+  [
+   "Kenya",
+   "+254",
+   "East Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Uganda",
+   "+256",
+   "East Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "On quote",
+   "q"
+  ],
+  [
+   "South Africa",
+   "+27",
+   "Southern Africa",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "France",
+   "+33",
+   "Europe",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "Belgium",
+   "+32",
+   "Europe",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ],
+  [
+   "United Arab Emirates",
+   "+971",
+   "Middle East",
+   "SMS",
+   "[price to be confirmed]",
+   "On quote",
+   "q"
+  ],
+  [
+   "United States",
+   "+1",
+   "Americas",
+   "SMS",
+   "[price to be confirmed]",
+   "Published",
+   "ok"
+  ]
+ ],
+ "note": "Indicative, non-contractual prices · [to be confirmed]. Billed per SMS sent; a long message counts as several SMS.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Pricing",
+   "/tarifs"
+  ],
+  [
+   "SMS price list",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplGrille",
+  "menu": "tarifs",
+  "title": "SMS price list — Dream Digital"
+ }
+}

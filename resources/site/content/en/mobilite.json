@@ -1,0 +1,74 @@
+{
+ "menu": "mob",
+ "hero": {
+  "eyebrow": "Mobility · eSIM Zone",
+  "title": "Mobile data wherever you go",
+  "lead": "eSIM Zone offers local, regional and global data plans for travellers, businesses and reseller partners.",
+  "icon": "mob",
+  "color": "#0B4847",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Become a partner",
+   "/mobilite/partenaires"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "eSIM Zone",
+  "Why choose eSIM Zone",
+  "A simple app and plans suited to every trip."
+ ],
+ "proofs": [
+  [
+   "qr",
+   "QR code",
+   "Installation in minutes."
+  ],
+  [
+   "pay",
+   "Local payment",
+   "Card or Mobile Money · [to be confirmed]"
+  ],
+  [
+   "globe",
+   "Destinations",
+   "Over 200 destinations · [to be confirmed]"
+  ],
+  [
+   "sync",
+   "Top-up",
+   "From the app."
+  ]
+ ],
+ "band": {
+  "title": "Ready to go?",
+  "text": "Download the app and choose your plan.",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "eSIM API",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "mob",
+  "title": "Mobility — Dream Digital"
+ }
+}

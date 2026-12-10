@@ -1,0 +1,131 @@
+{
+ "hero": {
+  "eyebrow": "Mobility · eSIM Zone",
+  "title": "eSIM for businesses",
+  "lead": "Equip your travelling staff: data plans managed from a business account, usage tracking and a single invoice.",
+  "icon": "layers",
+  "color": "#0E9F6E",
+  "badges": [
+   "Fleets",
+   "Single invoice"
+  ],
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "points": [
+   "Equip your staff",
+   "Usage tracking",
+   "Centralised billing"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "users",
+   "Business account",
+   "Assign plans to your staff."
+  ],
+  [
+   "chart",
+   "Follow-up",
+   "Usage per person and per trip."
+  ],
+  [
+   "doc",
+   "One invoice",
+   "Centralised monthly billing · [to be confirmed]"
+  ]
+ ],
+ "steps": [
+  [
+   "Open a business account",
+   "With your account manager."
+  ],
+  [
+   "Add your staff",
+   "QR codes sent by email."
+  ],
+  [
+   "Track and top up",
+   "From the business portal."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Business trips",
+   "Travelling teams."
+  ],
+  [
+   "brief",
+   "Trade shows",
+   "Data for the whole delegation."
+  ],
+  [
+   "truck",
+   "Logistics",
+   "Cross-border drivers · [to be confirmed]"
+  ],
+  [
+   "users",
+   "NGOs",
+   "Field teams."
+  ]
+ ],
+ "specs": [
+  [
+   "Management",
+   "Business portal · [to be confirmed]"
+  ],
+  [
+   "Billing",
+   "Monthly"
+  ],
+  [
+   "Support",
+   "Dedicated advisor"
+  ]
+ ],
+ "faq": [
+  [
+   "Can I limit usage?",
+   "Yes, by choosing the plan assigned to each staff member."
+  ]
+ ],
+ "band": {
+  "title": "Equip your teams",
+  "text": "An advisor sets up your business account.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Business",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Business — Dream Digital"
+ }
+}

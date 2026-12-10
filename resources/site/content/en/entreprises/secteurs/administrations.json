@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Business · Public sector",
+  "title": "Public sector: keeping citizens informed",
+  "lead": "Alerts, information campaigns and services available without Internet to reach every citizen.",
+  "icon": "gov",
+  "color": "#0B4847",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "USSD",
+   "Dialo"
+  ],
+  "pointsTitle": "Recommended services"
+ },
+ "issuesHead": [
+  "Challenges",
+  "What matters in your industry"
+ ],
+ "issues": [
+  [
+   "users",
+   "Reaching everyone",
+   "Including people without a smartphone."
+  ],
+  [
+   "alert",
+   "Alertes",
+   "Inform quickly in an emergency."
+  ],
+  [
+   "shield",
+   "Trust",
+   "Identifiable and secure messages."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Recommended services"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Information campaigns.",
+   "/services/sms"
+  ],
+  [
+   "ussd",
+   "USSD",
+   "Public services without Internet.",
+   "/services/ussd",
+   "#6366f1"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Citizen call centre.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "voice",
+   "Voice",
+   "Voice messages.",
+   "/services/voix"
+  ]
+ ],
+ "scenHead": [
+  "Typical scenario",
+  "How it works"
+ ],
+ "scen": [
+  [
+   "Preparation",
+   "Message approved by the department."
+  ],
+  [
+   "Broadcast",
+   "SMS sent to the people concerned."
+  ],
+  [
+   "Follow-up",
+   "Questions handled by the call centre."
+  ]
+ ],
+ "faq": [
+  [
+   "Can you broadcast in several languages?",
+   "Yes, each message can be written in several languages."
+  ]
+ ],
+ "band": {
+  "title": "Keep citizens informed",
+  "text": "Let’s talk about your programme.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "USSD",
+   "/services/ussd"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Industries",
+   "/entreprises"
+  ],
+  [
+   "Public sector",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Public sector — Dream Digital"
+ }
+}

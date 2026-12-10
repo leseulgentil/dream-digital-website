@@ -1,0 +1,156 @@
+{
+ "eyebrow": "Contact · Support",
+ "title": "Technical support",
+ "lead": "You are a Dream Digital customer: describe the incident and support will open a ticket.",
+ "icon": "tool",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Full name",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "email",
+   "label": "Email",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "account_id",
+   "label": "Account ID",
+   "ph": "[format to be confirmed]"
+  },
+  {
+   "id": "service_interest",
+   "label": "Service concerned",
+   "type": "select",
+   "opts": [
+    [
+     "",
+     "Choose a service"
+    ],
+    [
+     "sms",
+     "SMS"
+    ],
+    [
+     "voice",
+     "Voice"
+    ],
+    [
+     "did",
+     "DID numbers"
+    ],
+    [
+     "sip",
+     "SIP Trunking"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp Business"
+    ],
+    [
+     "ussd",
+     "USSD"
+    ],
+    [
+     "dialo",
+     "Dialo"
+    ],
+    [
+     "esim",
+     "eSIM Zone"
+    ]
+   ]
+  },
+  {
+   "id": "urgency",
+   "label": "Urgency",
+   "type": "select",
+   "opts": [
+    [
+     "normal",
+     "Normal"
+    ],
+    [
+     "high",
+     "High"
+    ],
+    [
+     "outage",
+     "Service down"
+    ]
+   ]
+  },
+  {
+   "id": "reference",
+   "label": "Reference (message ID, call ID…)",
+   "ph": "msg_…"
+  },
+  {
+   "id": "message",
+   "label": "Incident description",
+   "type": "area",
+   "req": true
+  }
+ ],
+ "submit": "Open a ticket",
+ "conf": "you receive a ticket number by email.",
+ "nextTitle": "What happens next",
+ "next": [
+  [
+   "Acknowledgement",
+   "An email confirms your request."
+  ],
+  [
+   "Review",
+   "An advisor analyses your needs."
+  ],
+  [
+   "Reply",
+   "You receive a proposal or a meeting · [time to be confirmed]"
+  ]
+ ],
+ "alts": [
+  [
+   "pulse",
+   "Service status",
+   "Ongoing incidents",
+   "/developpeurs/statut"
+  ],
+  [
+   "help",
+   "Help centre",
+   "Frequent answers",
+   "/ressources/aide"
+  ],
+  [
+   "phone",
+   "Urgency",
+   "[number to be confirmed]",
+   "tel:"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Contact",
+   "/contact"
+  ],
+  [
+   "Technical support",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "contact",
+  "title": "Technical support — Dream Digital"
+ },
+ "form": "support"
+}

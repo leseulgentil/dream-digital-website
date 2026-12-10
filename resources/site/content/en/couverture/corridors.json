@@ -1,0 +1,417 @@
+{
+ "hero": {
+  "eyebrow": "Coverage",
+  "title": "International corridors",
+  "lead": "The SMS and voice traffic routes between Africa and the rest of the world.",
+  "icon": "route",
+  "color": "#0B4847",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [],
+  "badges": [
+   "SMS",
+   "Voice",
+   "DID",
+   "eSIM"
+  ]
+ },
+ "focus": "corridors",
+ "demo": "Illustrative: the map, countries and corridors will be confirmed by the network team before publication.",
+ "mapImg": "img/site/world-dots.svg",
+ "mapHead": [
+  "Map",
+  "Presence and destinations",
+  "Dream Digital teams are in Africa; the platforms are hosted in the cloud."
+ ],
+ "regions": [
+  [
+   "Central Africa",
+   "Teams in the DRC and the Republic of the Congo",
+   true
+  ],
+  [
+   "West Africa",
+   "Team in Côte d’Ivoire",
+   true
+  ],
+  [
+   "East Africa",
+   "Team in Kenya",
+   true
+  ],
+  [
+   "Southern Africa",
+   "Reachable destinations · illustrative",
+   false
+  ],
+  [
+   "Europe",
+   "Reachable destinations · illustrative",
+   false
+  ],
+  [
+   "Middle East",
+   "Reachable destinations · illustrative",
+   false
+  ],
+  [
+   "Asia",
+   "Reachable destinations · illustrative",
+   false
+  ],
+  [
+   "Americas",
+   "Reachable destinations · illustrative",
+   false
+  ]
+ ],
+ "countryHead": [
+  "Search",
+  "Availability by country",
+  "Filter by service or search for a country."
+ ],
+ "searchPh": "Search for a country or region",
+ "chips": [
+  [
+   "all",
+   "All"
+  ],
+  [
+   "sms",
+   "SMS"
+  ],
+  [
+   "voice",
+   "Voice"
+  ],
+  [
+   "did",
+   "DID"
+  ],
+  [
+   "esim",
+   "eSIM"
+  ]
+ ],
+ "svcNames": {
+  "sms": "SMS",
+  "voice": "Voice",
+  "did": "DID",
+  "esim": "eSIM"
+ },
+ "countries": [
+  [
+   "DRC",
+   "Central Africa",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Congo",
+   "Central Africa",
+   [
+    "sms",
+    "voice",
+    "did"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Cameroon",
+   "Central Africa",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Gabon",
+   "Central Africa",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Côte d’Ivoire",
+   "West Africa",
+   [
+    "sms",
+    "voice",
+    "did"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Senegal",
+   "West Africa",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Nigeria",
+   "West Africa",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Ghana",
+   "West Africa",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Kenya",
+   "East Africa",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Uganda",
+   "East Africa",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Tanzania",
+   "East Africa",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "South Africa",
+   "Southern Africa",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "France",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Belgium",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "United Kingdom",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "United Arab Emirates",
+   "Middle East",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "India",
+   "Asia",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "China",
+   "Asia",
+   [
+    "sms",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "United States",
+   "Americas",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Canada",
+   "Americas",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Brazil",
+   "Americas",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustrative · to be confirmed"
+  ]
+ ],
+ "corrHead": [
+  "Corridors",
+  "International corridors",
+  "The main traffic routes monitored by our team."
+ ],
+ "corridors": [
+  [
+   "Central Africa",
+   "Europe",
+   "Diaspora, businesses and money transfers.",
+   [
+    "SMS",
+    "Voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "West Africa",
+   "Europe",
+   "Notifications and international calls.",
+   [
+    "SMS",
+    "Voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "East Africa",
+   "Middle East",
+   "Business traffic and travellers.",
+   [
+    "SMS",
+    "Voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Central Africa",
+   "East Africa",
+   "Intra-African exchanges.",
+   [
+    "SMS",
+    "Voice"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Europe",
+   "Southern Africa",
+   "Business notifications.",
+   [
+    "SMS"
+   ],
+   "Illustrative · to be confirmed"
+  ],
+  [
+   "Asia",
+   "Africa",
+   "App OTPs and commerce.",
+   [
+    "SMS"
+   ],
+   "Illustrative · to be confirmed"
+  ]
+ ],
+ "band": {
+  "title": "Missing a destination?",
+  "text": "Ask us for up-to-date availability.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Coverage",
+   "/couverture"
+  ],
+  [
+   "International corridors",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCouverture",
+  "menu": "svc",
+  "title": "International corridors — Dream Digital"
+ }
+}

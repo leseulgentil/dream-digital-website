@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Wholesale",
+  "title": "A2P SMS Wholesale",
+  "lead": "Terminate your A2P traffic to Africa and worldwide over SMPP, with monitored routes and reliable delivery receipts.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "SMPP 3.4",
+   "DLR",
+   "A2P"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "SMPP settings",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "Dedicated SMPP interconnection",
+   "Route monitoring",
+   "Volume pricing"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "route",
+   "Direct and premium routes",
+   "Routes chosen per destination · [list to be confirmed]"
+  ],
+  [
+   "eye",
+   "Continuous monitoring",
+   "Delivery rates and latency monitored by our telecom team."
+  ],
+  [
+   "doc",
+   "Clear reports",
+   "Reliable DLRs and traffic statements for reconciliation."
+  ]
+ ],
+ "steps": [
+  [
+   "Interconnection request",
+   "Destinations, volumes, traffic type."
+  ],
+  [
+   "Bind configuration",
+   "Exchange of IP addresses and SMPP credentials."
+  ],
+  [
+   "Testing and production",
+   "Delivery tests, DLR validation, traffic opening."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "OTP",
+   "Verification traffic from apps and banks."
+  ],
+  [
+   "news",
+   "Notifications",
+   "Alerts and transactional messages."
+  ],
+  [
+   "layers",
+   "Aggregation",
+   "Resale of traffic to other providers."
+  ],
+  [
+   "globe",
+   "International",
+   "Termination outside Africa · [to be confirmed]"
+  ]
+ ],
+ "specs": [
+  [
+   "Protocol",
+   "SMPP 3.4 (transceiver, transmitter, receiver)"
+  ],
+  [
+   "Security",
+   "IP address whitelisting, VPN on request"
+  ],
+  [
+   "Delivery receipts",
+   "deliver_sm with final status"
+  ],
+  [
+   "Throughput",
+   "[TPS per bind to be confirmed]"
+  ],
+  [
+   "Billing",
+   "Monthly, per message · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "What types of traffic do you accept?",
+   "Legitimate A2P traffic: OTPs, notifications, alerts. Unsolicited and grey-route traffic is prohibited."
+  ],
+  [
+   "How are DLRs handled?",
+   "Delivery receipts come back over the same SMPP bind with the message’s final status."
+  ],
+  [
+   "Do you offer tests?",
+   "Yes, a test volume is provided before production traffic is opened."
+  ]
+ ],
+ "band": {
+  "title": "Terminate your SMS traffic with us",
+  "text": "Send us your destinations and volumes and an engineer will get back to you.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "See coverage",
+   "/couverture"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "SMS Wholesale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "SMS Wholesale — Dream Digital"
+ }
+}

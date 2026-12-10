@@ -1,0 +1,74 @@
+{
+ "menu": "ent",
+ "hero": {
+  "eyebrow": "Business",
+  "title": "Reliable communications for your customers",
+  "lead": "Messaging, telephony and contact centre: ready-to-use solutions for banks, retail, travel, healthcare, public administrations and SaaS vendors.",
+  "icon": "ent",
+  "color": "#0B4847",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Discover Dialo",
+   "/plateformes/dialo"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "For businesses",
+  "Everything you need to talk to your customers",
+  "One contract, one support team, tools that work together."
+ ],
+ "proofs": [
+  [
+   "layers",
+   "A complete offering",
+   "From OTP to contact centre."
+  ],
+  [
+   "shield",
+   "Compliance",
+   "Consent and data protection."
+  ],
+  [
+   "chart",
+   "Reports",
+   "Delivery, calls, conversations."
+  ],
+  [
+   "head",
+   "Support",
+   "A dedicated advisor for your account."
+  ]
+ ],
+ "band": {
+  "title": "Let’s talk about your project",
+  "text": "An advisor replies with a tailored proposal.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "ent",
+  "title": "Business — Dream Digital"
+ }
+}

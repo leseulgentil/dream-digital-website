@@ -1,0 +1,108 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Terms of use",
+ "lead": "The rules for using Dream Digital’s websites, apps and APIs.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Purpose",
+   [
+    "These terms govern access to the websites and services of Dream Digital SARL, [head office address to be confirmed], RCCM [to be confirmed], Nat. ID [to be confirmed]."
+   ]
+  ],
+  [
+   "Access to the services",
+   [
+    "Some services require an account and a contract. You are responsible for keeping your credentials and API keys confidential."
+   ]
+  ],
+  [
+   "Permitted use",
+   [
+    "You agree to comply with the Acceptable Use Policy, in particular the ban on spam and unlawful content."
+   ]
+  ],
+  [
+   "Intellectual property",
+   [
+    "Trademarks, logos, texts and software remain the property of Dream Digital or their respective owners."
+   ]
+  ],
+  [
+   "Liability",
+   [
+    "[Clause to be drafted by the lawyer.]"
+   ]
+  ],
+  [
+   "Suspension and termination",
+   [
+    "We may suspend access if these terms are breached, in particular if unsolicited messages are sent."
+   ]
+  ],
+  [
+   "Governing law",
+   [
+    "[Governing law and competent jurisdiction to be confirmed.]"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Terms of use",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Terms of use — Dream Digital"
+ }
+}

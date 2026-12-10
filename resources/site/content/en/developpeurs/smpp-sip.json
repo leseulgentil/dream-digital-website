@@ -1,0 +1,145 @@
+{
+ "eyebrow": "Developers · Protocols",
+ "title": "SMPP and SIP settings",
+ "lead": "Interconnection settings for carriers, aggregators and businesses connecting over SMPP or SIP. Exact values are provided with your contract.",
+ "badges": [
+  "SMPP 3.4",
+  "SIP",
+  "TLS"
+ ],
+ "secs": [
+  {
+   "id": "smpp",
+   "title": "SMPP",
+   "table": [
+    [
+     "Setting",
+     "Value"
+    ],
+    [
+     "Version",
+     "3.4"
+    ],
+    [
+     "Host",
+     "[smpp.example · to be provided]"
+    ],
+    [
+     "Port",
+     "[to be provided] · TLS on request"
+    ],
+    [
+     "Bind types",
+     "TRX, TX, RX"
+    ],
+    [
+     "Encoding",
+     "GSM 7-bit (data_coding 0), UCS-2 (8)"
+    ],
+    [
+     "Enquire link",
+     "Every 30 s · [to be confirmed]"
+    ]
+   ]
+  },
+  {
+   "id": "sip",
+   "title": "SIP",
+   "table": [
+    [
+     "Setting",
+     "Value"
+    ],
+    [
+     "Transport",
+     "UDP, TCP, TLS"
+    ],
+    [
+     "Authentication",
+     "IP address or registration"
+    ],
+    [
+     "Codecs",
+     "G.711a, G.711u, G.729 · [to be confirmed]"
+    ],
+    [
+     "DTMF",
+     "RFC 2833"
+    ],
+    [
+     "Number format",
+     "E.164"
+    ]
+   ]
+  },
+  {
+   "id": "securite",
+   "title": "Security",
+   "paras": [
+    "Connections are filtered by IP address. An IPsec VPN can be set up for large volumes."
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Interoperability tests",
+   "bul": [
+    "Bind or trunk opened in a test environment",
+    "Test messages or calls sent and received",
+    "Delivery receipts and CDRs validated"
+   ]
+  }
+ ],
+ "docs": [
+  [
+   "API and documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox and Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP and SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "eSIM API",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Service status",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Test in the sandbox",
+  "text": "Test key, fictitious numbers, no message is actually sent or billed.",
+  "cta": "Open the Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#4338ca",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Developers",
+   "/developpeurs/api"
+  ],
+  [
+   "SMPP and SIP",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "svc",
+  "title": "SMPP and SIP — Dream Digital"
+ }
+}

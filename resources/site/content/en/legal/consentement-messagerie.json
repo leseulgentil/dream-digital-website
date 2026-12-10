@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Messaging consent and opt-in",
+ "lead": "How we collect consent before sending messages by SMS or WhatsApp, and how to unsubscribe.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "secs": [
+  [
+   "Principle",
+   [
+    "Our customers may only send messages to people who have given their consent, in line with the WhatsApp Business Messaging Policy and local rules."
+   ]
+  ],
+  [
+   "Collecting consent",
+   [],
+   [
+    "An unticked checkbox on a form",
+    "A message initiated by the person themselves",
+    "A clear mention of the channel (SMS, WhatsApp) and the type of messages"
+   ]
+  ],
+  [
+   "Unsubscribing",
+   [
+    "Reply STOP to any marketing message. Unsubscribe requests are processed within [time to be confirmed]."
+   ]
+  ],
+  [
+   "Service messages",
+   [
+    "Messages linked to a requested service (OTP code, order confirmation) keep being sent while the service is in use."
+   ]
+  ],
+  [
+   "Our customers’ obligations",
+   [
+    "Our customers keep proof of consent and honour unsubscribe lists."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of use",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Messaging consent and opt-in",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Messaging consent and opt-in — Dream Digital"
+ }
+}

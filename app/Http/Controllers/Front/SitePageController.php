@@ -32,7 +32,8 @@ class SitePageController extends Controller
     {
         $locale = $this->useLocale($request, $locale);
         $found = SiteContent::find('/', $locale);
-        $data = $found['data'] ?? [];
+        // Les textes de la maquette (FR) servent de valeurs par défaut aux clés absentes.
+        $data = self::withDefaults($found['data'] ?? [], SiteContent::fromFile('/', 'fr') ?? []);
         $meta = $data['_meta'] ?? [];
 
         $seo = [
@@ -42,6 +43,8 @@ class SitePageController extends Controller
             'description' => $meta['description'] ?? null,
             'image' => SiteView::media($meta['image'] ?? null),
             'canonical' => SiteRoutes::url('/', $locale),
+            'noindex' => ! empty($meta['noindex']),
+            'keywords' => ! empty($meta['keywords']) ? implode(', ', (array) $meta['keywords']) : null,
         ];
 
         return response()->view('site.home', [
@@ -50,8 +53,36 @@ class SitePageController extends Controller
             'seo' => $seo,
             'altHref' => SiteRoutes::alternate('/', $locale),
             'home' => $data,
+            'contentLang' => $found['locale'] ?? 'fr',
             'jsonLd' => [SiteSeo::organization($locale)],
         ]);
+    }
+
+    /**
+     * Complète $data avec les clés associatives absentes de $defaults, sans
+     * fusionner les listes par indice : une liste enregistrée (diapositives,
+     * cartes…) est reprise telle quelle, pour qu'un élément retiré dans
+     * l'admin ne réapparaisse pas depuis la maquette.
+     *
+     * @param  array<array-key, mixed>  $data
+     * @param  array<array-key, mixed>  $defaults
+     * @return array<array-key, mixed>
+     */
+    public static function withDefaults(array $data, array $defaults): array
+    {
+        if (array_is_list($data) && $data !== []) {
+            return $data;
+        }
+
+        foreach ($defaults as $key => $default) {
+            if (! array_key_exists($key, $data)) {
+                $data[$key] = $default;
+            } elseif (is_array($data[$key]) && is_array($default) && $data[$key] !== [] && ! array_is_list($data[$key])) {
+                $data[$key] = self::withDefaults($data[$key], $default);
+            }
+        }
+
+        return $data;
     }
 
     public function show(Request $request, string $locale, string $path): Response|\Illuminate\Http\RedirectResponse

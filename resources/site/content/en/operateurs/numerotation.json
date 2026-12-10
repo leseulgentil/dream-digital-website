@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Wholesale",
+  "title": "DID numbering for carriers",
+  "lead": "Access number ranges in several countries for your own customers, with SIP routing and centralised management.",
+  "icon": "did",
+  "color": "#0B4847",
+  "badges": [
+   "DID",
+   "E.164",
+   "SIP"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Business DID numbers",
+   "/services/numeros-did"
+  ],
+  "points": [
+   "Number ranges",
+   "SIP routing",
+   "Centralised management"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "list",
+   "Ranges by country",
+   "Geographic and mobile numbers depending on the country · [to be confirmed]"
+  ],
+  [
+   "route",
+   "Routing to your network",
+   "Calls delivered to your SIP core network."
+  ],
+  [
+   "doc",
+   "Compliance",
+   "Local supporting documents collected as required by regulations."
+  ]
+ ],
+ "steps": [
+  [
+   "Choice of countries and quantities",
+   "We confirm availability."
+  ],
+  [
+   "Connection",
+   "SIP routing to your network."
+  ],
+  [
+   "Activation",
+   "Active numbers and shared inventory."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "VoIP carriers",
+   "Resell local numbers to your customers."
+  ],
+  [
+   "cloud",
+   "PBX vendors",
+   "Include numbers in your offers."
+  ],
+  [
+   "head",
+   "Contact centres",
+   "Inbound numbers in each market."
+  ],
+  [
+   "layers",
+   "Aggregators",
+   "Complete your catalogue."
+  ]
+ ],
+ "specs": [
+  [
+   "Format",
+   "E.164"
+  ],
+  [
+   "Delivery",
+   "SIP"
+  ],
+  [
+   "Portability",
+   "Depending on the country · [to be confirmed]"
+  ],
+  [
+   "Ordering",
+   "By email or API · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "Which countries are available?",
+   "The list changes; check availability by country or ask us for the current list."
+  ],
+  [
+   "Are the numbers in my name?",
+   "Depending on regulations, they are assigned to Dream Digital or to your end customer."
+  ]
+ ],
+ "band": {
+  "title": "Numbers for your customers",
+  "text": "Tell us the countries and quantities you need.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Availability by country",
+   "/couverture/pays"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "DID numbering",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "DID numbering — Dream Digital"
+ }
+}

@@ -68,11 +68,11 @@ class SeoManagementTest extends TestCase
             'noindex' => true,
         ]);
 
-        $this->get('/fr/blog/otp-rdc')
+        $this->get('/fr/ressources/blog/otp-rdc')
             ->assertOk()
-            ->assertSee('<meta name="keywords" content="otp sms rdc, api sms" />', false)
-            ->assertSee('<link rel="canonical" href="https://dream-digital.info/fr/blog/otp" />', false)
-            ->assertSee('<meta name="robots" content="noindex, follow" />', false);
+            ->assertSee('<meta name="keywords" content="otp sms rdc, api sms">', false)
+            ->assertSee('<link rel="canonical" href="https://dream-digital.info/fr/blog/otp">', false)
+            ->assertSee('<meta name="robots" content="noindex, follow">', false);
     }
 
     public function test_sitemap_excludes_noindex_articles(): void

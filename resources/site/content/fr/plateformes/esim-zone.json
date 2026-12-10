@@ -1,0 +1,165 @@
+{
+ "hero": {
+  "eyebrow": "Plateforme · Connectivité mobile",
+  "title": "eSIM Zone : Internet partout où vous voyagez",
+  "lead": "Des forfaits data locaux, régionaux et globaux, activés en quelques minutes par QR code, payables par carte ou Mobile Money.",
+  "icon": "mob",
+  "color": "#0E9F6E",
+  "brand": "esim",
+  "badges": [
+   "eSIM",
+   "iOS",
+   "Android"
+  ],
+  "cta1": [
+   "Voir les forfaits",
+   "/mobilite/forfaits/locaux"
+  ],
+  "cta2": [
+   "Devenir partenaire",
+   "/mobilite/partenaires"
+  ],
+  "points": [
+   "Plus de 200 destinations · à valider",
+   "Paiement par carte ou Mobile Money",
+   "Installation par QR code en quelques minutes"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "phone": true,
+ "shotsHead": [
+  "L’application",
+  "eSIM Zone en images"
+ ],
+ "shotsNote": "Écrans de l’application",
+ "shots": [
+  [
+   "Destinations",
+   "Recherchez votre destination parmi les pays disponibles.",
+   "img/site/esim-destinations.webp"
+  ],
+  [
+   "Forfaits",
+   "Comparez les forfaits par volume et durée.",
+   "img/site/esim-forfaits.webp"
+  ],
+  [
+   "Paiement",
+   "Payez par carte ou Mobile Money.",
+   "img/site/esim-paiement.webp"
+  ],
+  [
+   "Installation",
+   "Installez l’eSIM en scannant le QR code.",
+   "img/site/esim-installation.webp"
+  ],
+  [
+   "Mes eSIM",
+   "Retrouvez vos eSIM et votre consommation.",
+   "img/site/esim-suivi.webp"
+  ]
+ ],
+ "featHead": [
+  "Pour qui",
+  "Une offre pour chaque besoin"
+ ],
+ "feats": [
+  {
+   "i": "plane",
+   "t": "Voyageurs",
+   "d": "Un forfait par voyage.",
+   "k": [
+    "Achat avant le départ",
+    "Activation à l’arrivée",
+    "Recharge en un clic"
+   ]
+  },
+  {
+   "i": "layers",
+   "t": "Entreprises",
+   "d": "Gérez les forfaits de vos équipes.",
+   "k": [
+    "Compte entreprise",
+    "Suivi de consommation",
+    "Facture unique"
+   ]
+  },
+  {
+   "i": "cart",
+   "t": "Partenaires",
+   "d": "Revendez des eSIM à vos clients.",
+   "k": [
+    "Programme de revente",
+    "Outils de distribution",
+    "API eSIM"
+   ]
+  }
+ ],
+ "cases": [
+  [
+   "plane",
+   "Voyage d’affaires",
+   "Connecté dès l’aéroport."
+  ],
+  [
+   "user",
+   "Vacances",
+   "Sans frais d’itinérance surprise."
+  ],
+  [
+   "brief",
+   "Flottes",
+   "Équipes en mission."
+  ],
+  [
+   "cart",
+   "Agences",
+   "Vendre la data avec le voyage."
+  ]
+ ],
+ "faq": [
+  [
+   "Mon téléphone est-il compatible ?",
+   "L’application vérifie la compatibilité avant l’achat."
+  ],
+  [
+   "Où sont affichés les prix ?",
+   "Dans l’application eSIM Zone, par destination."
+  ],
+  [
+   "Puis-je garder mon numéro ?",
+   "Oui, l’eSIM ajoute la data sans remplacer votre carte SIM."
+  ]
+ ],
+ "band": {
+  "title": "Téléchargez eSIM Zone",
+  "text": "Disponible sur iOS et Android · [liens des stores à fournir]",
+  "cta1": [
+   "Voir les forfaits",
+   "/mobilite/forfaits/locaux"
+  ],
+  "cta2": [
+   "API eSIM",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Plateformes",
+   "/services"
+  ],
+  [
+   "eSIM Zone",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplPlateforme",
+  "menu": "svc",
+  "title": "eSIM Zone — Dream Digital"
+ }
+}

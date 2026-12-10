@@ -1,0 +1,145 @@
+{
+ "eyebrow": "Développeurs · Protocoles",
+ "title": "Paramètres SMPP et SIP",
+ "lead": "Les paramètres d’interconnexion pour les opérateurs, agrégateurs et entreprises qui se raccordent par SMPP ou SIP. Les valeurs exactes sont transmises avec votre contrat.",
+ "badges": [
+  "SMPP 3.4",
+  "SIP",
+  "TLS"
+ ],
+ "secs": [
+  {
+   "id": "smpp",
+   "title": "SMPP",
+   "table": [
+    [
+     "Paramètre",
+     "Valeur"
+    ],
+    [
+     "Version",
+     "3.4"
+    ],
+    [
+     "Hôte",
+     "[smpp.exemple · à fournir]"
+    ],
+    [
+     "Port",
+     "[à fournir] · TLS sur demande"
+    ],
+    [
+     "Types de bind",
+     "TRX, TX, RX"
+    ],
+    [
+     "Encodage",
+     "GSM 7 bits (data_coding 0), UCS-2 (8)"
+    ],
+    [
+     "Enquire link",
+     "Toutes les 30 s · [à valider]"
+    ]
+   ]
+  },
+  {
+   "id": "sip",
+   "title": "SIP",
+   "table": [
+    [
+     "Paramètre",
+     "Valeur"
+    ],
+    [
+     "Transport",
+     "UDP, TCP, TLS"
+    ],
+    [
+     "Authentification",
+     "Adresse IP ou enregistrement"
+    ],
+    [
+     "Codecs",
+     "G.711a, G.711u, G.729 · [à valider]"
+    ],
+    [
+     "DTMF",
+     "RFC 2833"
+    ],
+    [
+     "Format des numéros",
+     "E.164"
+    ]
+   ]
+  },
+  {
+   "id": "securite",
+   "title": "Sécurité",
+   "paras": [
+    "Les connexions sont filtrées par adresse IP. Un VPN IPsec peut être mis en place pour les volumes importants."
+   ]
+  },
+  {
+   "id": "tests",
+   "title": "Tests d’interopérabilité",
+   "bul": [
+    "Ouverture du bind ou du trunk en environnement de test",
+    "Envoi et réception de messages ou d’appels de test",
+    "Validation des accusés de réception et des CDR"
+   ]
+  }
+ ],
+ "docs": [
+  [
+   "API et documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox et Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP et SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "API eSIM",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Statut des services",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Testez dans la sandbox",
+  "text": "Clé de test, numéros fictifs, aucun message réellement envoyé ni facturé.",
+  "cta": "Ouvrir le Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#4338ca",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Développeurs",
+   "/developpeurs/api"
+  ],
+  [
+   "SMPP et SIP",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "svc",
+  "title": "SMPP et SIP — Dream Digital"
+ }
+}

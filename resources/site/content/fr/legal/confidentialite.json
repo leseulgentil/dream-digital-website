@@ -1,0 +1,153 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Politique de confidentialité",
+ "lead": "Comment Dream Digital collecte, utilise et protège les données personnelles de ses clients, des visiteurs de ses sites et des utilisateurs de ses services.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Qui sommes-nous",
+   [
+    "Le responsable du traitement est Dream Digital SARL, [adresse du siège à valider], RCCM [à valider], Id. nat. [à valider]. Contact pour les questions de données : privacy@dream-digital.info · [adresse à valider]."
+   ]
+  ],
+  [
+   "Données que nous collectons",
+   [
+    "Nous collectons uniquement les données nécessaires à nos services."
+   ],
+   [
+    "Données d’identification et de contact : nom, entreprise, e-mail, téléphone",
+    "Données de compte et de facturation",
+    "Données techniques : adresse IP, journaux de connexion, statuts de livraison",
+    "Contenu des messages transmis pour le compte de nos clients, conservé le temps nécessaire à leur acheminement · [durée à valider]"
+   ]
+  ],
+  [
+   "Pourquoi nous les utilisons",
+   [],
+   [
+    "Fournir et facturer nos services",
+    "Répondre à vos demandes",
+    "Assurer la sécurité et prévenir la fraude",
+    "Respecter nos obligations légales et réglementaires"
+   ]
+  ],
+  [
+   "Données reçues des plateformes Meta",
+   [
+    "Lorsque vous utilisez nos services WhatsApp Business, nous traitons les données transmises par Meta (numéro, nom de profil, messages) uniquement pour acheminer les conversations de nos clients. Nous ne les vendons pas et ne les utilisons pas à des fins publicitaires."
+   ]
+  ],
+  [
+   "Destinataires",
+   [
+    "Nos équipes habilitées, nos sous-traitants techniques (hébergement cloud, opérateurs de télécommunications) et les autorités lorsque la loi l’exige."
+   ]
+  ],
+  [
+   "Durées de conservation",
+   [],
+   null,
+   [
+    [
+     "Catégorie",
+     "Durée"
+    ],
+    [
+     "Données de compte",
+     "Durée du contrat puis [à valider]"
+    ],
+    [
+     "Journaux techniques et CDR",
+     "[durée à valider]"
+    ],
+    [
+     "Demandes de contact",
+     "[durée à valider]"
+    ]
+   ]
+  ],
+  [
+   "Vos droits",
+   [
+    "Vous pouvez demander l’accès, la rectification, la suppression ou la portabilité de vos données, et vous opposer à certains traitements."
+   ]
+  ],
+  [
+   "Comment demander la suppression de vos données",
+   [
+    "Utilisez le formulaire de la page Suppression des données ou écrivez à privacy@dream-digital.info. Nous répondons dans un délai de [délai à valider]."
+   ]
+  ],
+  [
+   "Transferts hors de votre pays",
+   [
+    "Nos plateformes sont hébergées dans le cloud ; certaines données peuvent être traitées hors de votre pays avec des garanties appropriées · [à valider]."
+   ]
+  ],
+  [
+   "Contact et réclamation",
+   [
+    "Pour toute question : privacy@dream-digital.info. Vous pouvez aussi saisir l’autorité de protection des données de votre pays."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Politique de confidentialité",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Politique de confidentialité — Dream Digital"
+ }
+}

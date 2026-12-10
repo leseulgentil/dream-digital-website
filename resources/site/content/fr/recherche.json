@@ -1,0 +1,457 @@
+{
+ "title": "Rechercher sur le site",
+ "ph": "Un service, une question, un pays…",
+ "btn": "Rechercher",
+ "q": "SMS",
+ "rubrics": [
+  [
+   "svc",
+   "Services"
+  ],
+  [
+   "op",
+   "Opérateurs"
+  ],
+  [
+   "ent",
+   "Entreprises"
+  ],
+  [
+   "mob",
+   "Mobilité"
+  ],
+  [
+   "res",
+   "Ressources et développeurs"
+  ],
+  [
+   "soc",
+   "Société et légal"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Recherche",
+   null
+  ]
+ ],
+ "index": [
+  [
+   "Tous nos services télécoms",
+   "Messagerie, voix, numéros, centre de contact, connectivité mobile et outils pour développeurs : choisissez le service dont vous avez besoin.",
+   "svc",
+   "/services"
+  ],
+  [
+   "SMS professionnels, OTP et campagnes",
+   "Envoyez des SMS à votre marque vers les mobiles d’Afrique et du monde : codes de vérification, alertes, rappels et campagnes, avec un rapport de livraison pour ",
+   "svc",
+   "/services/sms"
+  ],
+  [
+   "Voix : terminaison internationale et téléphonie cloud",
+   "Passez vos appels vers l’international et équipez vos équipes d’une téléphonie hébergée dans le cloud, avec un suivi de la qualité de chaque route.",
+   "svc",
+   "/services/voix"
+  ],
+  [
+   "Numéros DID locaux et internationaux",
+   "Obtenez des numéros de téléphone dans les pays où vous servez vos clients et recevez les appels sur votre standard, votre centre de contact ou Dialo.",
+   "svc",
+   "/services/numeros-did"
+  ],
+  [
+   "SIP Trunking pour votre IPBX",
+   "Raccordez votre IPBX ou votre standard cloud à notre réseau pour passer vos appels nationaux et internationaux et recevoir les appels sur vos numéros.",
+   "svc",
+   "/services/sip-trunking"
+  ],
+  [
+   "WhatsApp Business : conversations à grande échelle",
+   "Parlez à vos clients sur WhatsApp avec l’API officielle de Meta : notifications, service client et chatbots, reliés à Dialo pour vos agents.",
+   "svc",
+   "/services/whatsapp-business"
+  ],
+  [
+   "USSD : des services accessibles sans Internet",
+   "Proposez des menus interactifs sur tous les téléphones, même sans smartphone ni connexion Internet : solde, inscription, paiement, sondage.",
+   "svc",
+   "/services/ussd"
+  ],
+  [
+   "Dialo : vos appels et vos messages dans une seule console",
+   "Dialo réunit la voix, WhatsApp, Messenger, l’e-mail, le SMS et le chat du site pour vos agents et vos superviseurs, sans matériel à installer.",
+   "svc",
+   "/plateformes/dialo"
+  ],
+  [
+   "eSIM Zone : Internet partout où vous voyagez",
+   "Des forfaits data locaux, régionaux et globaux, activés en quelques minutes par QR code, payables par carte ou Mobile Money.",
+   "svc",
+   "/plateformes/esim-zone"
+  ],
+  [
+   "API REST Dream Digital",
+   "Envoyez des SMS, recevez les accusés de réception et suivez vos envois depuis votre application. L’URL et les exemples sont fournis pour la maquette · [à valide",
+   "res",
+   "/developpeurs/api"
+  ],
+  [
+   "Envoyez votre premier SMS en quelques minutes",
+   "Ce guide utilise la sandbox : aucun message n’est réellement envoyé et rien n’est facturé.",
+   "res",
+   "/developpeurs/quickstart"
+  ],
+  [
+   "Paramètres SMPP et SIP",
+   "Les paramètres d’interconnexion pour les opérateurs, agrégateurs et entreprises qui se raccordent par SMPP ou SIP. Les valeurs exactes sont transmises avec votr",
+   "res",
+   "/developpeurs/smpp-sip"
+  ],
+  [
+   "API eSIM Zone",
+   "Proposez des forfaits eSIM dans votre site ou votre application : catalogue, commande, QR code d’installation et suivi de consommation.",
+   "res",
+   "/developpeurs/api-esim"
+  ],
+  [
+   "Statut des services",
+   "L’état de nos plateformes et l’historique des incidents des 30 derniers jours.",
+   "res",
+   "/developpeurs/statut"
+  ],
+  [
+   "Couverture mondiale",
+   "Une vue d’ensemble des destinations accessibles par service, depuis nos plateformes cloud.",
+   "res",
+   "/couverture"
+  ],
+  [
+   "Corridors internationaux",
+   "Les axes de trafic SMS et voix entre l’Afrique et le reste du monde.",
+   "res",
+   "/couverture/corridors"
+  ],
+  [
+   "Disponibilité par pays",
+   "Cherchez un pays et voyez les services disponibles.",
+   "res",
+   "/couverture/pays"
+  ],
+  [
+   "Blog et actualités",
+   "Nouveautés produits, annonces et regards sur les télécoms en Afrique.",
+   "res",
+   "/ressources/blog"
+  ],
+  [
+   "Article",
+   "Un code de vérification qui arrive en retard, c’est un client qui abandonne. Voici ce qui fait la différence.",
+   "res",
+   "/ressources/blog/article"
+  ],
+  [
+   "Guides techniques",
+   "Des intégrations pas à pas, testées par nos ingénieurs.",
+   "res",
+   "/ressources/guides"
+  ],
+  [
+   "Guide",
+   "De la clé de test au premier accusé de réception, en quatre étapes.",
+   "res",
+   "/ressources/guides/article"
+  ],
+  [
+   "Études de cas",
+   "Des projets menés avec nos clients. Chaque étude est publiée avec l’accord du client.",
+   "res",
+   "/ressources/etudes-de-cas"
+  ],
+  [
+   "Étude de cas",
+   "Modèle d’étude de cas. Le contenu sera rédigé avec le client et publié uniquement avec son accord.",
+   "res",
+   "/ressources/etudes-de-cas/article"
+  ],
+  [
+   "Centre d’aide et FAQ",
+   "Réponses aux questions fréquentes et procédures pas à pas.",
+   "res",
+   "/ressources/aide"
+  ],
+  [
+   "Article d’aide",
+   "Les causes les plus fréquentes et comment les vérifier.",
+   "res",
+   "/ressources/aide/article"
+  ],
+  [
+   "L’infrastructure télécom qui connecte l’Afrique au monde",
+   "SMS A2P, terminaison voix, numérotation et interconnexion SMPP et SIP, opérés sur des plateformes cloud et suivis par une équipe télécom.",
+   "op",
+   "/operateurs"
+  ],
+  [
+   "SMS Wholesale A2P",
+   "Terminez votre trafic A2P vers l’Afrique et l’international par SMPP, avec des routes supervisées et des accusés de réception fiables.",
+   "op",
+   "/operateurs/sms-wholesale"
+  ],
+  [
+   "Voice Wholesale : terminaison et transit",
+   "Terminez et faites transiter votre trafic voix par SIP, avec une supervision de la qualité par destination et des CDR pour la facturation.",
+   "op",
+   "/operateurs/voice-wholesale"
+  ],
+  [
+   "Numérotation DID pour opérateurs",
+   "Accédez à des plages de numéros dans plusieurs pays pour vos propres clients, avec un routage SIP et une gestion centralisée.",
+   "op",
+   "/operateurs/numerotation"
+  ],
+  [
+   "Interconnexion SMPP et SIP",
+   "Reliez votre plateforme à la nôtre par des binds SMPP et des trunks SIP dédiés, testés avec vous avant la mise en production.",
+   "op",
+   "/operateurs/interconnexion"
+  ],
+  [
+   "Corridors internationaux",
+   "Acheminez SMS et voix entre l’Afrique et le reste du monde par des corridors suivis par notre équipe : Afrique centrale, de l’Ouest et de l’Est, Europe, Moyen-O",
+   "op",
+   "/operateurs/corridors"
+  ],
+  [
+   "Offres pour agrégateurs",
+   "Vous revendez du SMS ou de la voix : accédez à nos routes avec une tarification au volume, des routes dédiées et un accompagnement technique.",
+   "op",
+   "/operateurs/agregateurs"
+  ],
+  [
+   "Des communications fiables pour vos clients",
+   "Messagerie, téléphonie et centre de contact : des solutions prêtes à l’emploi pour les banques, le commerce, le voyage, la santé, les administrations et les édi",
+   "ent",
+   "/entreprises"
+  ],
+  [
+   "Messagerie d’entreprise : SMS, WhatsApp et USSD",
+   "Parlez à vos clients sur le canal qu’ils utilisent : SMS professionnels, OTP, WhatsApp Business et USSD, depuis une seule API et un seul contrat.",
+   "ent",
+   "/entreprises/messagerie"
+  ],
+  [
+   "Téléphonie d’entreprise",
+   "Lignes SIP, numéros virtuels et standard dans le cloud : une téléphonie pour tous vos sites, sans matériel à gérer.",
+   "ent",
+   "/entreprises/telephonie"
+  ],
+  [
+   "Banques et fintechs : sécuriser et informer vos clients",
+   "Codes OTP, alertes de transaction et centre de contact pour accompagner vos clients en toute sécurité.",
+   "ent",
+   "/entreprises/secteurs/finance"
+  ],
+  [
+   "Retail et e-commerce : de la commande à la livraison",
+   "Confirmations, suivi de livraison, campagnes et service client pour vendre plus et rassurer vos acheteurs.",
+   "ent",
+   "/entreprises/secteurs/retail"
+  ],
+  [
+   "Tourisme et transport : des voyageurs informés et connectés",
+   "Confirmations de réservation, alertes de retard, assistance et eSIM pour vos voyageurs.",
+   "ent",
+   "/entreprises/secteurs/tourisme-transport"
+  ],
+  [
+   "Santé et assurances : rappels et assistance",
+   "Rappels de rendez-vous, suivi de dossiers et assistance joignable, dans le respect de la confidentialité.",
+   "ent",
+   "/entreprises/secteurs/sante-assurances"
+  ],
+  [
+   "Administrations : informer les citoyens",
+   "Alertes, campagnes d’information et services accessibles sans Internet pour toucher tous les citoyens.",
+   "ent",
+   "/entreprises/secteurs/administrations"
+  ],
+  [
+   "Plateformes SaaS : des communications dans votre produit",
+   "Intégrez SMS, voix, WhatsApp et eSIM à votre plateforme grâce à nos API.",
+   "ent",
+   "/entreprises/secteurs/saas"
+  ],
+  [
+   "La data mobile partout où vous allez",
+   "eSIM Zone propose des forfaits data locaux, régionaux et globaux pour les voyageurs, les entreprises et les partenaires revendeurs.",
+   "mob",
+   "/mobilite"
+  ],
+  [
+   "eSIM pour les voyageurs",
+   "Achetez un forfait data pour votre destination avant de partir, installez-le en scannant un QR code et connectez-vous dès l’arrivée.",
+   "mob",
+   "/mobilite/voyageurs"
+  ],
+  [
+   "eSIM pour les entreprises",
+   "Équipez vos collaborateurs qui voyagent : forfaits data gérés depuis un compte entreprise, suivi de consommation et facture unique.",
+   "mob",
+   "/mobilite/entreprises"
+  ],
+  [
+   "Devenez partenaire eSIM Zone",
+   "Agences de voyage, opérateurs, distributeurs : vendez des forfaits eSIM à vos clients avec nos outils de distribution ou par API.",
+   "mob",
+   "/mobilite/partenaires"
+  ],
+  [
+   "Forfaits locaux",
+   "Un forfait pour un seul pays.",
+   "mob",
+   "/mobilite/forfaits/locaux"
+  ],
+  [
+   "Forfaits régionaux",
+   "Un forfait pour plusieurs pays d’une même région.",
+   "mob",
+   "/mobilite/forfaits/regionaux"
+  ],
+  [
+   "Forfaits globaux",
+   "Un forfait pour voyager sur plusieurs continents.",
+   "mob",
+   "/mobilite/forfaits/globaux"
+  ],
+  [
+   "Pour quel service souhaitez-vous un tarif ?",
+   "Choisissez un service : vous accédez à la grille tarifaire quand elle est publiée, sinon à un formulaire de demande pré-rempli.",
+   "svc",
+   "/tarifs"
+  ],
+  [
+   "Grille tarifaire SMS",
+   "Prix par SMS envoyé vers chaque destination, hors taxes. Les volumes importants bénéficient d’une grille dédiée.",
+   "svc",
+   "/tarifs/sms"
+  ],
+  [
+   "Demander un tarif",
+   "Le service choisi sur la page Tarifs est pré-sélectionné. Précisez vos destinations et vos volumes.",
+   "svc",
+   "/tarifs/demande"
+  ],
+  [
+   "Contactez Dream Digital",
+   "Nos plateformes sont dans le cloud ; nos équipes sont en RDC, au Congo, en Côte d’Ivoire et au Kenya. Écrivez-nous ou passez nous voir.",
+   "soc",
+   "/contact"
+  ],
+  [
+   "Parlons de votre projet",
+   "Devis, partenariat ou grand compte : décrivez votre besoin, un conseiller vous répond.",
+   "soc",
+   "/contact/commercial"
+  ],
+  [
+   "Demande d’interconnexion",
+   "Pour les opérateurs et agrégateurs : ces informations techniques nous permettent de préparer l’interconnexion.",
+   "soc",
+   "/contact/interconnexion"
+  ],
+  [
+   "Support technique",
+   "Vous êtes client Dream Digital : décrivez l’incident, le support ouvre un ticket.",
+   "soc",
+   "/contact/support"
+  ],
+  [
+   "Politique de confidentialité",
+   "Comment Dream Digital collecte, utilise et protège les données personnelles de ses clients, des visiteurs de ses sites et des utilisateurs de ses services.",
+   "soc",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "Les règles d’utilisation des sites, applications et API de Dream Digital.",
+   "soc",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "Comment demander la suppression de vos données personnelles, y compris celles reçues via WhatsApp, Facebook ou Instagram.",
+   "soc",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement et opt-in messagerie",
+   "Comment nous recueillons le consentement avant d’envoyer des messages par SMS ou WhatsApp, et comment vous désabonner.",
+   "soc",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Politique d’utilisation acceptable",
+   "Ce qui est interdit sur nos réseaux et plateformes de messagerie et de voix.",
+   "soc",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "Informations sur l’éditeur du site.",
+   "soc",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Politique cookies",
+   "Les cookies utilisés sur nos sites et comment les gérer.",
+   "soc",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité et protection des données",
+   "Les mesures que nous appliquons pour protéger les données et les communications de nos clients.",
+   "soc",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "Les conditions qui s’appliquent aux commandes et contrats Dream Digital.",
+   "soc",
+   "/legal/conditions-generales-de-vente"
+  ],
+  [
+   "À propos de Dream Digital",
+   "Dream Digital est un opérateur de télécommunications et de services digitaux créé en 2019. Nos plateformes sont dans le cloud ; nos équipes sont en Afrique.",
+   "soc",
+   "/a-propos"
+  ],
+  [
+   "Notre infrastructure",
+   "Des plateformes télécoms hébergées dans le cloud, supervisées par une équipe technique.",
+   "soc",
+   "/a-propos/infrastructure"
+  ],
+  [
+   "Partenariats",
+   "Nous travaillons avec des opérateurs, des éditeurs et des revendeurs. Les partenariats affichés sont à valider avant publication.",
+   "soc",
+   "/a-propos/partenariats"
+  ],
+  [
+   "Carrières",
+   "Rejoignez une équipe télécom en Afrique. Les offres publiées ici sont des exemples tant qu’elles n’ont pas été validées.",
+   "soc",
+   "/a-propos/carrieres"
+  ]
+ ],
+ "_meta": {
+  "template": "TplRecherche",
+  "menu": "",
+  "title": "Recherche — Dream Digital"
+ }
+}

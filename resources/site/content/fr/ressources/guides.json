@@ -1,0 +1,102 @@
+{
+ "eyebrow": "Ressources",
+ "title": "Guides techniques",
+ "lead": "Des intégrations pas à pas, testées par nos ingénieurs.",
+ "items": [
+  {
+   "cat": "API",
+   "title": "Envoyer un SMS avec l’API REST",
+   "text": "De la clé de test au premier accusé de réception.",
+   "meta": "15 min",
+   "href": "/ressources/guides/article",
+   "icon": "code",
+   "big": "",
+   "badge": "",
+   "color": "#6366f1"
+  },
+  {
+   "cat": "SMPP",
+   "title": "Ouvrir un bind SMPP",
+   "text": "Paramètres, tests et bonnes pratiques.",
+   "meta": "20 min",
+   "href": "/ressources/guides/article",
+   "icon": "plug",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "SIP",
+   "title": "Configurer un trunk SIP sur Asterisk",
+   "text": "Exemple de configuration et tests d’appels.",
+   "meta": "25 min",
+   "href": "/ressources/guides/article",
+   "icon": "sip",
+   "big": "",
+   "badge": "",
+   "color": "#2d7ad9"
+  },
+  {
+   "cat": "WhatsApp",
+   "title": "Faire valider un modèle WhatsApp",
+   "text": "Catégories, variables et motifs de refus fréquents.",
+   "meta": "10 min",
+   "href": "/ressources/guides/article",
+   "icon": "wa",
+   "big": "",
+   "badge": "",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "eSIM",
+   "title": "Intégrer l’API eSIM",
+   "text": "Catalogue, commande et QR code.",
+   "meta": "20 min",
+   "href": "/ressources/guides/article",
+   "icon": "mob",
+   "big": "",
+   "badge": "",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Dialo",
+   "title": "Relier vos numéros à Dialo",
+   "text": "Files d’attente et serveur vocal.",
+   "meta": "15 min",
+   "href": "/ressources/guides/article",
+   "icon": "head",
+   "big": "",
+   "badge": "",
+   "color": "#1E3A8A"
+  }
+ ],
+ "band": {
+  "title": "Un guide manque ?",
+  "text": "Dites-nous ce que vous voulez intégrer.",
+  "cta1": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "accent": "#6366f1",
+ "note": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Guides techniques",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Guides techniques — Dream Digital"
+ }
+}

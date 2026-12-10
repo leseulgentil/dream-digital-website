@@ -1,0 +1,86 @@
+{
+ "cat": "Guide · API",
+ "title": "Envoyer un SMS avec l’API REST",
+ "lead": "De la clé de test au premier accusé de réception, en quatre étapes.",
+ "author": "Équipe technique Dream Digital",
+ "date": "[date à valider]",
+ "reading": 15,
+ "icon": "code",
+ "color": "#6366f1",
+ "secs": [
+  [
+   "Prérequis",
+   [
+    "Une clé de test et un serveur capable de recevoir un webhook HTTPS."
+   ]
+  ],
+  [
+   "Étape 1 : la requête",
+   [
+    "Envoyez POST /v1/sms avec l’expéditeur, le destinataire et le texte."
+   ]
+  ],
+  [
+   "Étape 2 : le webhook",
+   [
+    "Recevez le statut delivered ou failed sur votre callback_url."
+   ]
+  ],
+  [
+   "Étape 3 : la production",
+   [
+    "Votre conseiller active la clé de production."
+   ]
+  ]
+ ],
+ "tags": [
+  "API",
+  "SMS",
+  "Webhooks"
+ ],
+ "related": [
+  [
+   "API et documentation",
+   "Référence",
+   "/developpeurs/api"
+  ],
+  [
+   "Sandbox et Quickstart",
+   "Démarrage",
+   "/developpeurs/quickstart"
+  ]
+ ],
+ "band": {
+  "title": "Besoin d’aide ?",
+  "text": "Notre support répond aux développeurs.",
+  "cta1": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Guides techniques",
+   "/ressources/guides"
+  ],
+  [
+   "Guide",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "title": "Guide — Dream Digital"
+ }
+}

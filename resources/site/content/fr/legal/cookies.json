@@ -1,0 +1,105 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Politique cookies",
+ "lead": "Les cookies utilisés sur nos sites et comment les gérer.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Qu’est-ce qu’un cookie",
+   [
+    "Un petit fichier enregistré par votre navigateur."
+   ]
+  ],
+  [
+   "Cookies utilisés",
+   [],
+   null,
+   [
+    [
+     "Type",
+     "Usage",
+     "Durée"
+    ],
+    [
+     "Nécessaires",
+     "Langue, session, sécurité",
+     "[à valider]"
+    ],
+    [
+     "Mesure d’audience",
+     "Statistiques anonymisées",
+     "[à valider]"
+    ],
+    [
+     "Marketing",
+     "Non utilisés · [à valider]",
+     "—"
+    ]
+   ]
+  ],
+  [
+   "Votre choix",
+   [
+    "Seuls les cookies nécessaires sont déposés sans votre accord. Vous pouvez modifier vos choix à tout moment depuis le bandeau cookies."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Politique cookies",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Politique cookies — Dream Digital"
+ }
+}

@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Mobilité · eSIM Zone",
+  "title": "Devenez partenaire eSIM Zone",
+  "lead": "Agences de voyage, opérateurs, distributeurs : vendez des forfaits eSIM à vos clients avec nos outils de distribution ou par API.",
+  "icon": "cart",
+  "color": "#0E9F6E",
+  "badges": [
+   "Revente",
+   "API",
+   "Distribution"
+  ],
+  "cta1": [
+   "Devenir partenaire",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "API eSIM",
+   "/developpeurs/api-esim"
+  ],
+  "points": [
+   "Programme de revente",
+   "Outils de distribution",
+   "Intégration API"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "cart",
+   "Revente simple",
+   "Vendez sans stock : les eSIM sont livrées par QR code."
+  ],
+  [
+   "code",
+   "API",
+   "Intégrez le catalogue à votre site ou votre application."
+  ],
+  [
+   "chart",
+   "Suivi des ventes",
+   "Tableau de bord partenaire · [à valider]"
+  ]
+ ],
+ "steps": [
+  [
+   "Candidature",
+   "Présentez votre activité."
+  ],
+  [
+   "Contrat et accès",
+   "Conditions commerciales et clés API."
+  ],
+  [
+   "Vente",
+   "Lien de vente, outil de distribution ou API."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Agences de voyage",
+   "Proposer la data avec le billet."
+  ],
+  [
+   "brief",
+   "Opérateurs",
+   "Compléter une offre itinérance."
+  ],
+  [
+   "cart",
+   "E-commerce",
+   "Vendre en ligne."
+  ],
+  [
+   "users",
+   "Hôtels",
+   "Offrir la data à vos clients."
+  ]
+ ],
+ "specs": [
+  [
+   "Intégration",
+   "API REST eSIM Zone"
+  ],
+  [
+   "Commission",
+   "[conditions à valider]"
+  ],
+  [
+   "Support",
+   "Équipe partenaires"
+  ]
+ ],
+ "faq": [
+  [
+   "Faut-il acheter un stock ?",
+   "Non, chaque eSIM est commandée au moment de la vente."
+  ]
+ ],
+ "band": {
+  "title": "Rejoignez le programme",
+  "text": "Parlez-nous de vos clients.",
+  "cta1": [
+   "Devenir partenaire",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "API eSIM",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Partenaires",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Partenaires — Dream Digital"
+ }
+}

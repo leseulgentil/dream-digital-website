@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "Numéros DID locaux et internationaux",
+  "lead": "Obtenez des numéros de téléphone dans les pays où vous servez vos clients et recevez les appels sur votre standard, votre centre de contact ou Dialo.",
+  "icon": "did",
+  "color": "#0B4847",
+  "badges": [
+   "DID",
+   "SIP",
+   "E.164"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Couverture par pays",
+   "/couverture/pays"
+  ],
+  "points": [
+   "Numéros locaux dans plusieurs pays · [liste à valider]",
+   "Routage vers votre trunk SIP ou vers Dialo",
+   "Gestion centralisée de vos numéros"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "globe",
+   "Présence locale",
+   "Vos clients appellent un numéro de leur pays."
+  ],
+  [
+   "route",
+   "Routage souple",
+   "Vers un trunk SIP, un IPBX ou une file Dialo, avec renvoi en cas d’indisponibilité."
+  ],
+  [
+   "list",
+   "Un seul inventaire",
+   "Tous vos numéros, leurs pays et leurs destinations au même endroit."
+  ]
+ ],
+ "steps": [
+  [
+   "Choisissez les pays",
+   "Nous vérifions la disponibilité et les justificatifs demandés par chaque pays."
+  ],
+  [
+   "Fournissez les documents",
+   "Certains pays exigent une adresse locale ou une pièce d’identité de l’entreprise."
+  ],
+  [
+   "Recevez vos appels",
+   "Les numéros sont routés vers la destination de votre choix."
+  ]
+ ],
+ "cases": [
+  [
+   "head",
+   "Service client",
+   "Un numéro local par pays vers un même centre de contact."
+  ],
+  [
+   "cart",
+   "E-commerce",
+   "Numéro de commande par téléphone dans chaque marché."
+  ],
+  [
+   "ivr",
+   "Serveur vocal",
+   "Numéro d’accueil vers un menu interactif."
+  ],
+  [
+   "plane",
+   "Voyage",
+   "Assistance joignable depuis la destination."
+  ]
+ ],
+ "specs": [
+  [
+   "Format",
+   "Numéros E.164"
+  ],
+  [
+   "Livraison des appels",
+   "SIP vers votre adresse IP ou votre domaine, ou vers Dialo"
+  ],
+  [
+   "Délais d’activation",
+   "Variables selon les pays · [à valider]"
+  ],
+  [
+   "Justificatifs",
+   "Selon la réglementation locale"
+  ],
+  [
+   "SMS entrants",
+   "Sur certains numéros · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Combien de temps faut-il pour obtenir un numéro ?",
+   "Cela dépend du pays : de quelques heures à plusieurs semaines quand un justificatif local est demandé. [délais à valider]"
+  ],
+  [
+   "Puis-je recevoir des SMS sur ces numéros ?",
+   "Sur certains numéros et dans certains pays seulement. Précisez ce besoin dans votre demande."
+  ],
+  [
+   "Les numéros fonctionnent-ils avec Dialo ?",
+   "Oui, chaque numéro peut être relié à une file d’attente ou à un serveur vocal Dialo."
+  ]
+ ],
+ "band": {
+  "title": "Des numéros dans vos marchés",
+  "text": "Dites-nous dans quels pays vous voulez être joignable.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Découvrir Dialo",
+   "/plateformes/dialo"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "Numéros DID",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "Numéros DID — Dream Digital"
+ }
+}

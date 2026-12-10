@@ -1,0 +1,101 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Mentions légales",
+ "lead": "Informations sur l’éditeur du site.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Éditeur",
+   [],
+   [
+    "Raison sociale : Dream Digital SARL",
+    "Siège : [adresse à valider]",
+    "RCCM : [à valider] · Id. nat. : [à valider] · N° impôt : [à valider]",
+    "Téléphone : [à valider]",
+    "E-mail : contact@dream-digital.info"
+   ]
+  ],
+  [
+   "Directeur de la publication",
+   [
+    "[Nom à valider]"
+   ]
+  ],
+  [
+   "Licence",
+   [
+    "Licence ARPTC : [référence à valider]"
+   ]
+  ],
+  [
+   "Hébergement",
+   [
+    "Site et plateformes hébergés dans le cloud · [hébergeur à valider]."
+   ]
+  ],
+  [
+   "Bureaux",
+   [
+    "RDC, Congo, Côte d’Ivoire et Kenya · voir la page Contact."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Mentions légales",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Mentions légales — Dream Digital"
+ }
+}

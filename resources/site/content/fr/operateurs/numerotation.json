@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Wholesale",
+  "title": "Numérotation DID pour opérateurs",
+  "lead": "Accédez à des plages de numéros dans plusieurs pays pour vos propres clients, avec un routage SIP et une gestion centralisée.",
+  "icon": "did",
+  "color": "#0B4847",
+  "badges": [
+   "DID",
+   "E.164",
+   "SIP"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Numéros DID entreprises",
+   "/services/numeros-did"
+  ],
+  "points": [
+   "Plages de numéros",
+   "Routage SIP",
+   "Gestion centralisée"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "list",
+   "Plages par pays",
+   "Numéros géographiques et mobiles selon les pays · [à valider]"
+  ],
+  [
+   "route",
+   "Routage vers votre réseau",
+   "Livraison des appels sur votre cœur de réseau SIP."
+  ],
+  [
+   "doc",
+   "Conformité",
+   "Justificatifs locaux collectés selon la réglementation."
+  ]
+ ],
+ "steps": [
+  [
+   "Choix des pays et quantités",
+   "Nous confirmons la disponibilité."
+  ],
+  [
+   "Raccordement",
+   "Routage SIP vers votre réseau."
+  ],
+  [
+   "Activation",
+   "Numéros actifs et inventaire partagé."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "Opérateurs VoIP",
+   "Revendre des numéros locaux à vos clients."
+  ],
+  [
+   "cloud",
+   "Éditeurs de standards",
+   "Proposer des numéros dans vos offres."
+  ],
+  [
+   "head",
+   "Centres de contact",
+   "Numéros d’accueil dans chaque marché."
+  ],
+  [
+   "layers",
+   "Agrégateurs",
+   "Compléter votre catalogue."
+  ]
+ ],
+ "specs": [
+  [
+   "Format",
+   "E.164"
+  ],
+  [
+   "Livraison",
+   "SIP"
+  ],
+  [
+   "Portabilité",
+   "Selon les pays · [à valider]"
+  ],
+  [
+   "Commande",
+   "Par e-mail ou API · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Quels pays sont disponibles ?",
+   "La liste évolue ; consultez la disponibilité par pays ou demandez-nous la liste à jour."
+  ],
+  [
+   "Les numéros sont-ils à mon nom ?",
+   "Selon la réglementation, ils sont attribués à Dream Digital ou à votre client final."
+  ]
+ ],
+ "band": {
+  "title": "Des numéros pour vos clients",
+  "text": "Indiquez les pays et quantités souhaités.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Disponibilité par pays",
+   "/couverture/pays"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "Numérotation DID",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Numérotation DID — Dream Digital"
+ }
+}

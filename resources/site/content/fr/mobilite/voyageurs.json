@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Mobilité · eSIM Zone",
+  "title": "eSIM pour les voyageurs",
+  "lead": "Achetez un forfait data pour votre destination avant de partir, installez-le en scannant un QR code et connectez-vous dès l’arrivée.",
+  "icon": "plane",
+  "color": "#0E9F6E",
+  "badges": [
+   "Local",
+   "Régional",
+   "Global"
+  ],
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Forfaits locaux",
+   "/mobilite/forfaits/locaux"
+  ],
+  "points": [
+   "Plus de 200 destinations · à valider",
+   "Paiement par carte ou Mobile Money",
+   "Installation par QR code"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "qr",
+   "Installation en minutes",
+   "Scannez le QR code reçu ; l’eSIM s’ajoute à votre téléphone."
+  ],
+  [
+   "pay",
+   "Paiement local",
+   "Carte bancaire ou Mobile Money · [moyens à valider]"
+  ],
+  [
+   "globe",
+   "Sans changer de puce",
+   "Gardez votre numéro habituel sur votre carte SIM."
+  ]
+ ],
+ "steps": [
+  [
+   "Choisissez la destination",
+   "Un pays, une région ou le monde."
+  ],
+  [
+   "Payez et recevez le QR code",
+   "Dans l’application ou par e-mail."
+  ],
+  [
+   "Activez à l’arrivée",
+   "La data fonctionne dès que vous atterrissez."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Voyage d’affaires",
+   "Connecté dès l’aéroport."
+  ],
+  [
+   "user",
+   "Vacances",
+   "Sans frais d’itinérance surprise."
+  ],
+  [
+   "map",
+   "Tour de plusieurs pays",
+   "Un forfait régional."
+  ],
+  [
+   "users",
+   "Étudiants",
+   "Data à l’étranger dès l’arrivée."
+  ]
+ ],
+ "specs": [
+  [
+   "Compatibilité",
+   "Téléphones compatibles eSIM · [liste dans l’application]"
+  ],
+  [
+   "Validité",
+   "Selon le forfait"
+  ],
+  [
+   "Recharge",
+   "Depuis l’application"
+  ],
+  [
+   "Prix",
+   "Affichés dans l’application eSIM Zone"
+  ]
+ ],
+ "faq": [
+  [
+   "Mon téléphone est-il compatible ?",
+   "La plupart des téléphones récents le sont. L’application vérifie la compatibilité avant l’achat."
+  ],
+  [
+   "Puis-je garder mon numéro ?",
+   "Oui : l’eSIM ajoute la data, votre carte SIM habituelle reste active pour les appels et SMS."
+  ]
+ ],
+ "band": {
+  "title": "Partez connecté",
+  "text": "Téléchargez eSIM Zone et choisissez votre forfait.",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Forfaits globaux",
+   "/mobilite/forfaits/globaux"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Voyageurs",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Voyageurs — Dream Digital"
+ }
+}

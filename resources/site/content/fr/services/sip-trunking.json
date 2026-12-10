@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "SIP Trunking pour votre IPBX",
+  "lead": "Raccordez votre IPBX ou votre standard cloud à notre réseau pour passer vos appels nationaux et internationaux et recevoir les appels sur vos numéros.",
+  "icon": "sip",
+  "color": "#2d7ad9",
+  "badges": [
+   "SIP",
+   "IPBX",
+   "TLS"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Paramètres SMPP et SIP",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "Lignes SIP pour votre IPBX",
+   "Appels nationaux et internationaux",
+   "Support technique en français et en anglais"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "plug",
+   "Compatible avec votre IPBX",
+   "Asterisk, FreePBX, 3CX, Cisco et les IPBX qui respectent la norme SIP · [liste à valider]"
+  ],
+  [
+   "lock",
+   "Chiffrement possible",
+   "SIP sur TLS et SRTP pour protéger la voix."
+  ],
+  [
+   "tool",
+   "Mise en service accompagnée",
+   "Un ingénieur vous aide à configurer et à tester le trunk."
+  ]
+ ],
+ "steps": [
+  [
+   "Échange technique",
+   "Adresse IP ou enregistrement, codecs, nombre d’appels simultanés."
+  ],
+  [
+   "Configuration",
+   "Nous créons le trunk ; vous configurez votre IPBX avec nos paramètres."
+  ],
+  [
+   "Tests et mise en service",
+   "Appels de test entrants et sortants, puis passage en production."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "PME",
+   "Remplacer les lignes classiques par des lignes SIP."
+  ],
+  [
+   "users",
+   "Centre d’appels",
+   "Beaucoup d’appels simultanés et des numéros dans plusieurs pays."
+  ],
+  [
+   "refresh",
+   "Secours",
+   "Un second trunk pour continuer à appeler en cas de panne."
+  ],
+  [
+   "cloud",
+   "Standard cloud",
+   "Raccorder un standard hébergé chez un éditeur."
+  ]
+ ],
+ "specs": [
+  [
+   "Authentification",
+   "Par adresse IP ou par enregistrement (identifiant et mot de passe)"
+  ],
+  [
+   "Transport",
+   "UDP, TCP, TLS"
+  ],
+  [
+   "Codecs",
+   "G.711, G.729 · [à valider]"
+  ],
+  [
+   "Appels simultanés",
+   "Selon votre contrat · [à valider]"
+  ],
+  [
+   "Numéros",
+   "DID locaux et internationaux en option"
+  ]
+ ],
+ "faq": [
+  [
+   "Mon IPBX est-il compatible ?",
+   "S’il gère le SIP standard, oui. Envoyez-nous la marque et la version ; nous vous transmettons un guide de configuration."
+  ],
+  [
+   "Combien d’appels simultanés puis-je passer ?",
+   "Le nombre de canaux est fixé dans votre contrat et peut être augmenté à la demande."
+  ],
+  [
+   "Que se passe-t-il si ma connexion Internet tombe ?",
+   "Les appels entrants peuvent être renvoyés vers un numéro de secours ou vers Dialo."
+  ]
+ ],
+ "band": {
+  "title": "Raccordez votre IPBX",
+  "text": "Un ingénieur vous accompagne de la configuration aux premiers appels.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Support technique",
+   "/contact/support"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "SIP Trunking",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "SIP Trunking — Dream Digital"
+ }
+}

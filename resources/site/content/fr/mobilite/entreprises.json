@@ -1,0 +1,131 @@
+{
+ "hero": {
+  "eyebrow": "Mobilité · eSIM Zone",
+  "title": "eSIM pour les entreprises",
+  "lead": "Équipez vos collaborateurs qui voyagent : forfaits data gérés depuis un compte entreprise, suivi de consommation et facture unique.",
+  "icon": "layers",
+  "color": "#0E9F6E",
+  "badges": [
+   "Flottes",
+   "Facture unique"
+  ],
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "points": [
+   "Équipez vos collaborateurs",
+   "Suivi de consommation",
+   "Facturation centralisée"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "users",
+   "Compte entreprise",
+   "Attribuez les forfaits à vos collaborateurs."
+  ],
+  [
+   "chart",
+   "Suivi",
+   "Consommation par personne et par voyage."
+  ],
+  [
+   "doc",
+   "Une facture",
+   "Facturation mensuelle centralisée · [à valider]"
+  ]
+ ],
+ "steps": [
+  [
+   "Ouvrez un compte entreprise",
+   "Avec votre conseiller."
+  ],
+  [
+   "Ajoutez vos collaborateurs",
+   "Envoi des QR codes par e-mail."
+  ],
+  [
+   "Suivez et rechargez",
+   "Depuis l’espace entreprise."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Missions",
+   "Équipes en déplacement."
+  ],
+  [
+   "brief",
+   "Salons",
+   "Data pour toute la délégation."
+  ],
+  [
+   "truck",
+   "Logistique",
+   "Chauffeurs transfrontaliers · [à valider]"
+  ],
+  [
+   "users",
+   "ONG",
+   "Équipes de terrain."
+  ]
+ ],
+ "specs": [
+  [
+   "Gestion",
+   "Espace entreprise · [à valider]"
+  ],
+  [
+   "Facturation",
+   "Mensuelle"
+  ],
+  [
+   "Support",
+   "Conseiller dédié"
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je limiter la consommation ?",
+   "Oui, en choisissant le forfait attribué à chaque collaborateur."
+  ]
+ ],
+ "band": {
+  "title": "Équipez vos équipes",
+  "text": "Un conseiller prépare votre compte entreprise.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Entreprises",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Entreprises — Dream Digital"
+ }
+}

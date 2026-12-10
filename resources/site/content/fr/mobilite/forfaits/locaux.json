@@ -1,0 +1,116 @@
+{
+ "eyebrow": "Mobilité · Forfaits eSIM",
+ "title": "Forfaits locaux",
+ "lead": "Un forfait pour un seul pays.",
+ "items": [
+  {
+   "cat": "Afrique",
+   "title": "RDC",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "CD",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Afrique",
+   "title": "Kenya",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "KE",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Afrique",
+   "title": "Côte d’Ivoire",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "CI",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Europe",
+   "title": "France",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "FR",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Moyen-Orient",
+   "title": "Émirats arabes unis",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "AE",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Amériques",
+   "title": "États-Unis",
+   "text": "[volume] · [durée]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "globe",
+   "big": "US",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  }
+ ],
+ "band": {
+  "title": "Prêt à partir ?",
+  "text": "Les prix et l’achat se font dans l’application eSIM Zone.",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Voyageurs",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Exemples de forfaits · volumes, durées et prix à valider dans l’application.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Forfaits",
+   "/mobilite"
+  ],
+  [
+   "Forfaits locaux",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Forfaits locaux — Dream Digital"
+ }
+}

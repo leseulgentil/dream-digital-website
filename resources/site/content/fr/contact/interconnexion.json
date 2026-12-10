@@ -1,0 +1,151 @@
+{
+ "eyebrow": "Contact · Opérateurs",
+ "title": "Demande d’interconnexion",
+ "lead": "Pour les opérateurs et agrégateurs : ces informations techniques nous permettent de préparer l’interconnexion.",
+ "icon": "plug",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Nom et prénom",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "company_name",
+   "label": "Entreprise",
+   "req": true,
+   "ac": "organization"
+  },
+  {
+   "id": "email",
+   "label": "E-mail professionnel",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Téléphone",
+   "type": "tel",
+   "ac": "tel",
+   "ph": "+243 …"
+  },
+  {
+   "id": "traffic_types",
+   "label": "Type de trafic",
+   "type": "checks",
+   "opts": [
+    [
+     "sms_a2p",
+     "SMS A2P"
+    ],
+    [
+     "voice",
+     "Voix"
+    ],
+    [
+     "did",
+     "Numéros DID"
+    ]
+   ]
+  },
+  {
+   "id": "protocol",
+   "label": "Protocole",
+   "type": "select",
+   "opts": [
+    [
+     "smpp",
+     "SMPP 3.4"
+    ],
+    [
+     "sip",
+     "SIP"
+    ],
+    [
+     "smpp_sip",
+     "SMPP et SIP"
+    ]
+   ]
+  },
+  {
+   "id": "destinations",
+   "label": "Destinations visées",
+   "wide": true,
+   "ph": "Ex. RDC, Kenya, Côte d’Ivoire"
+  },
+  {
+   "id": "monthly_volume",
+   "label": "Volume mensuel estimé",
+   "ph": "Messages ou minutes par mois"
+  },
+  {
+   "id": "ip_addresses",
+   "label": "Adresses IP à autoriser",
+   "ph": "203.0.113.10, 203.0.113.11",
+   "hint": "Séparées par des virgules"
+  },
+  {
+   "id": "message",
+   "label": "Informations complémentaires",
+   "type": "area"
+  }
+ ],
+ "submit": "Envoyer la demande technique",
+ "conf": "un ingénieur télécom étudie la demande et vous envoie les paramètres de test.",
+ "nextTitle": "Ce qui se passe ensuite",
+ "next": [
+  [
+   "Accusé de réception",
+   "Un e-mail confirme votre demande."
+  ],
+  [
+   "Étude",
+   "Un conseiller analyse vos besoins."
+  ],
+  [
+   "Réponse",
+   "Vous recevez une proposition ou un rendez-vous · [délai à valider]"
+  ]
+ ],
+ "alts": [
+  [
+   "phone",
+   "Nous appeler",
+   "[numéro à valider]",
+   "tel:"
+  ],
+  [
+   "mail",
+   "Écrire",
+   "contact@dream-digital.info",
+   "mailto:contact@dream-digital.info"
+  ],
+  [
+   "pin",
+   "Nos bureaux",
+   "RDC, Congo, Côte d’Ivoire, Kenya",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Contact",
+   "/contact"
+  ],
+  [
+   "Demande d’interconnexion",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "contact",
+  "title": "Demande d’interconnexion — Dream Digital"
+ },
+ "form": "interconnexion"
+}

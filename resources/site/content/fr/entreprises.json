@@ -1,0 +1,74 @@
+{
+ "menu": "ent",
+ "hero": {
+  "eyebrow": "Entreprises",
+  "title": "Des communications fiables pour vos clients",
+  "lead": "Messagerie, téléphonie et centre de contact : des solutions prêtes à l’emploi pour les banques, le commerce, le voyage, la santé, les administrations et les éditeurs SaaS.",
+  "icon": "ent",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Découvrir Dialo",
+   "/plateformes/dialo"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "Pour les entreprises",
+  "Tout ce qu’il faut pour parler à vos clients",
+  "Un contrat, un support, des outils qui se parlent."
+ ],
+ "proofs": [
+  [
+   "layers",
+   "Une offre complète",
+   "De l’OTP au centre de contact."
+  ],
+  [
+   "shield",
+   "Conformité",
+   "Consentement et protection des données."
+  ],
+  [
+   "chart",
+   "Rapports",
+   "Livraison, appels, conversations."
+  ],
+  [
+   "head",
+   "Accompagnement",
+   "Un conseiller pour votre compte."
+  ]
+ ],
+ "band": {
+  "title": "Parlons de votre projet",
+  "text": "Un conseiller vous répond avec une proposition adaptée.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "ent",
+  "title": "Entreprises — Dream Digital"
+ }
+}

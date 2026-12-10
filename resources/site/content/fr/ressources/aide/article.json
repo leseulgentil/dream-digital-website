@@ -1,0 +1,83 @@
+{
+ "cat": "Aide · SMS",
+ "title": "Pourquoi mon SMS n’est-il pas livré ?",
+ "lead": "Les causes les plus fréquentes et comment les vérifier.",
+ "author": "Support Dream Digital",
+ "date": "[date à valider]",
+ "reading": 4,
+ "icon": "help",
+ "color": "#2d7ad9",
+ "secs": [
+  [
+   "Vérifiez le statut",
+   [
+    "Le statut failed est accompagné d’un code d’erreur dans le webhook ou l’espace client."
+   ]
+  ],
+  [
+   "Causes fréquentes",
+   [],
+   [
+    "Numéro mal formaté (format international attendu)",
+    "Téléphone éteint ou hors réseau",
+    "Expéditeur non enregistré dans le pays",
+    "Destinataire désabonné (STOP)"
+   ]
+  ],
+  [
+   "Toujours bloqué ?",
+   [
+    "Ouvrez un ticket avec l’identifiant du message."
+   ]
+  ]
+ ],
+ "tags": [
+  "SMS",
+  "Livraison"
+ ],
+ "related": [
+  [
+   "Statut des services",
+   "Développeurs",
+   "/developpeurs/statut"
+  ],
+  [
+   "Support technique",
+   "Contact",
+   "/contact/support"
+  ]
+ ],
+ "band": {
+  "title": "Ouvrir un ticket",
+  "text": "Le support vous répond.",
+  "cta1": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Centre d’aide",
+   "/ressources/aide"
+  ],
+  [
+   "Article d’aide",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "title": "Article d’aide — Dream Digital"
+ }
+}

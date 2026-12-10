@@ -48,7 +48,7 @@ class PageRichTextSecurityTest extends TestCase
             ],
         ]))->assertRedirect(route('admin.pages.index'));
 
-        $response = $this->get('/fr/blog/xss-rich')->assertOk();
+        $response = $this->get('/fr/ressources/blog/xss-rich')->assertOk();
 
         $response->assertSee('Contenu public <em>visible</em>', false);
         $response->assertDontSee('<iframe', false);

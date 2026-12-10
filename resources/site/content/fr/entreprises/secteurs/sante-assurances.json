@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Santé et assurances",
+  "title": "Santé et assurances : rappels et assistance",
+  "lead": "Rappels de rendez-vous, suivi de dossiers et assistance joignable, dans le respect de la confidentialité.",
+  "icon": "heart",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "Dialo",
+   "USSD"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "cal",
+   "Rendez-vous",
+   "Réduire les rendez-vous manqués."
+  ],
+  [
+   "lock",
+   "Confidentialité",
+   "Des messages sans données médicales sensibles."
+  ],
+  [
+   "head",
+   "Assistance",
+   "Une ligne d’assistance disponible."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Rappels de rendez-vous.",
+   "/services/sms"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Ligne d’assistance.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "ussd",
+   "USSD",
+   "Consultation de dossier sans Internet.",
+   "/services/ussd",
+   "#6366f1"
+  ],
+  [
+   "voice",
+   "Voix",
+   "Appels sortants.",
+   "/services/voix"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Prise de rendez-vous",
+   "Confirmation immédiate."
+  ],
+  [
+   "La veille",
+   "Rappel par SMS."
+  ],
+  [
+   "Question",
+   "L’assuré appelle la ligne d’assistance."
+  ]
+ ],
+ "faq": [
+  [
+   "Les messages contiennent-ils des données de santé ?",
+   "Nous recommandons de ne jamais en inclure ; les modèles sont conçus avec vous."
+  ]
+ ],
+ "band": {
+  "title": "Simplifiez le suivi",
+  "text": "Parlez à un expert.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Sécurité des données",
+   "/legal/securite"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Santé et assurances",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Santé et assurances — Dream Digital"
+ }
+}

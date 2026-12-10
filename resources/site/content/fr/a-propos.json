@@ -1,0 +1,125 @@
+{
+ "hero": {
+  "eyebrow": "Société",
+  "title": "À propos de Dream Digital",
+  "lead": "Dream Digital est un opérateur de télécommunications et de services digitaux créé en 2019. Nos plateformes sont dans le cloud ; nos équipes sont en Afrique.",
+  "icon": "ent",
+  "color": "#0B4847",
+  "cta1": [
+   "Contact commercial",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Nos bureaux",
+   "/contact"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Notre histoire",
+   "title": "Depuis 2019",
+   "paras": [
+    "Dream Digital SARL est née de la volonté de rendre les communications professionnelles simples et fiables pour les entreprises et les opérateurs d’Afrique.",
+    "[Historique détaillé à rédiger et valider.]"
+   ]
+  },
+  {
+   "eyebrow": "Ce que nous faisons",
+   "title": "Nos métiers",
+   "cards": [
+    [
+     "sms",
+     "Messagerie",
+     "SMS, WhatsApp Business, USSD."
+    ],
+    [
+     "voice",
+     "Voix et numéros",
+     "Terminaison, SIP Trunking, DID."
+    ],
+    [
+     "head",
+     "Dialo",
+     "Centre de contact cloud.",
+     null,
+     "#1E3A8A"
+    ],
+    [
+     "mob",
+     "eSIM Zone",
+     "Connectivité mobile internationale.",
+     null,
+     "#0E9F6E"
+    ],
+    [
+     "op",
+     "Wholesale",
+     "Interconnexion pour opérateurs."
+    ],
+    [
+     "code",
+     "API",
+     "Outils pour développeurs.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Où nous trouver",
+   "title": "Des équipes dans quatre pays",
+   "lead": "RDC, Congo, Côte d’Ivoire et Kenya. Les adresses sont sur la page Contact.",
+   "cards": [
+    [
+     "pin",
+     "RDC",
+     "Bureau Dream Digital."
+    ],
+    [
+     "pin",
+     "Congo",
+     "Bureau Dream Digital."
+    ],
+    [
+     "pin",
+     "Côte d’Ivoire",
+     "Bureau Dream Digital."
+    ],
+    [
+     "pin",
+     "Kenya",
+     "Bureau Dream Digital."
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Travaillons ensemble",
+  "text": "Un projet, un partenariat ? Écrivez-nous.",
+  "cta1": [
+   "Contact commercial",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Carrières",
+   "/a-propos/carrieres"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "À propos",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "À propos — Dream Digital"
+ }
+}

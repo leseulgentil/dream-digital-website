@@ -1,0 +1,114 @@
+{
+ "hero": {
+  "eyebrow": "Contact",
+  "title": "Contactez Dream Digital",
+  "lead": "Nos plateformes sont dans le cloud ; nos équipes sont en RDC, au Congo, en Côte d’Ivoire et au Kenya. Écrivez-nous ou passez nous voir.",
+  "icon": "pin",
+  "color": "#0B4847",
+  "cta1": [
+   "Contact commercial",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "points": [
+   "contact@dream-digital.info",
+   "[Téléphone à valider]",
+   "Réponse en français et en anglais"
+  ],
+  "pointsTitle": "Nous joindre"
+ },
+ "officesHead": [
+  "Bureaux",
+  "Nos bureaux",
+  "Adresses à valider avant publication."
+ ],
+ "lblAddr": "Adresse",
+ "lblTel": "Téléphone",
+ "lblMail": "E-mail",
+ "lblHours": "Horaires",
+ "offices": [
+  [
+   "rdc",
+   "CD",
+   "République démocratique du Congo",
+   "Kinshasa",
+   "[adresse à valider]",
+   "[à valider]",
+   "contact@dream-digital.info",
+   "[à valider]"
+  ],
+  [
+   "congo",
+   "CG",
+   "République du Congo",
+   "[ville à valider]",
+   "[adresse à valider]",
+   "[à valider]",
+   "contact@dream-digital.info",
+   "[à valider]"
+  ],
+  [
+   "cote-divoire",
+   "CI",
+   "Côte d’Ivoire",
+   "[ville à valider]",
+   "[adresse à valider]",
+   "[à valider]",
+   "contact@dream-digital.info",
+   "[à valider]"
+  ],
+  [
+   "kenya",
+   "KE",
+   "Kenya",
+   "[ville à valider]",
+   "[adresse à valider]",
+   "[à valider]",
+   "contact@dream-digital.info",
+   "[à valider]"
+  ]
+ ],
+ "formsHead": [
+  "Formulaires",
+  "Choisissez votre demande"
+ ],
+ "forms": [
+  [
+   "mail",
+   "Contact commercial",
+   "Devis, partenariats, grands comptes.",
+   "/contact/commercial"
+  ],
+  [
+   "plug",
+   "Demande d’interconnexion",
+   "Opérateurs et agrégateurs.",
+   "/contact/interconnexion"
+  ],
+  [
+   "tool",
+   "Support technique",
+   "Clients Dream Digital.",
+   "/contact/support",
+   "#2d7ad9"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Contact",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplContact",
+  "menu": "contact",
+  "title": "Contact — Dream Digital"
+ }
+}

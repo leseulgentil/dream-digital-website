@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Ressources",
+ "title": "Centre d’aide et FAQ",
+ "lead": "Réponses aux questions fréquentes et procédures pas à pas.",
+ "items": [
+  {
+   "cat": "Compte",
+   "title": "Comment obtenir une clé API ?",
+   "text": "Les étapes pour accéder à l’API.",
+   "meta": "Compte",
+   "href": "/ressources/aide/article",
+   "icon": "key",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "SMS",
+   "title": "Pourquoi mon SMS n’est-il pas livré ?",
+   "text": "Les causes fréquentes et comment les vérifier.",
+   "meta": "SMS",
+   "href": "/ressources/aide/article",
+   "icon": "sms",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "Facturation",
+   "title": "Comment lire ma facture ?",
+   "text": "Lignes, unités et périodes.",
+   "meta": "Facturation",
+   "href": "/ressources/aide/article",
+   "icon": "doc",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "eSIM",
+   "title": "Mon eSIM ne se connecte pas",
+   "text": "Vérifications à faire sur le téléphone.",
+   "meta": "eSIM",
+   "href": "/ressources/aide/article",
+   "icon": "mob",
+   "big": "",
+   "badge": "",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Données",
+   "title": "Comment demander la suppression de mes données ?",
+   "text": "La procédure et les délais.",
+   "meta": "Données",
+   "href": "/legal/suppression-des-donnees",
+   "icon": "trash",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "WhatsApp",
+   "title": "Comment se désabonner des messages ?",
+   "text": "Répondez STOP ou utilisez le formulaire.",
+   "meta": "Messagerie",
+   "href": "/legal/consentement-messagerie",
+   "icon": "stop",
+   "big": "",
+   "badge": "",
+   "color": "#0b8b6b"
+  }
+ ],
+ "band": {
+  "title": "Vous ne trouvez pas la réponse ?",
+  "text": "Ouvrez un ticket auprès du support.",
+  "cta1": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "accent": "#2d7ad9",
+ "note": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Centre d’aide et FAQ",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Centre d’aide et FAQ — Dream Digital"
+ }
+}

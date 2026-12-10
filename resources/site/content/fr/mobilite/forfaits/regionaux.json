@@ -1,0 +1,92 @@
+{
+ "eyebrow": "Mobilité · Forfaits eSIM",
+ "title": "Forfaits régionaux",
+ "lead": "Un forfait pour plusieurs pays d’une même région.",
+ "items": [
+  {
+   "cat": "Afrique",
+   "title": "Afrique",
+   "text": "[pays inclus à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "AF",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Europe",
+   "title": "Europe",
+   "text": "[pays inclus à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "EU",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Moyen-Orient",
+   "title": "Moyen-Orient",
+   "text": "[pays inclus à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "ME",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Asie",
+   "title": "Asie",
+   "text": "[pays inclus à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "map",
+   "big": "AS",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  }
+ ],
+ "band": {
+  "title": "Prêt à partir ?",
+  "text": "Les prix et l’achat se font dans l’application eSIM Zone.",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Voyageurs",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Exemples de forfaits · volumes, durées et prix à valider dans l’application.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Forfaits",
+   "/mobilite"
+  ],
+  [
+   "Forfaits régionaux",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Forfaits régionaux — Dream Digital"
+ }
+}

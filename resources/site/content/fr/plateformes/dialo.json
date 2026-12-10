@@ -1,0 +1,179 @@
+{
+ "hero": {
+  "eyebrow": "Plateforme · Centre de contact cloud",
+  "title": "Dialo : vos appels et vos messages dans une seule console",
+  "lead": "Dialo réunit la voix, WhatsApp, Messenger, l’e-mail, le SMS et le chat du site pour vos agents et vos superviseurs, sans matériel à installer.",
+  "icon": "head",
+  "color": "#1E3A8A",
+  "brand": "dialo",
+  "badges": [
+   "CCaaS",
+   "Omnicanal",
+   "Cloud"
+  ],
+  "cta1": [
+   "Demander une démonstration",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les offres",
+   "/tarifs"
+  ],
+  "points": [
+   "Canaux voix et digitaux dans un même espace agent",
+   "Supervision en temps réel et wallboard",
+   "IVR, files d’attente et campagnes"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "shotsHead": [
+  "Captures de la plateforme",
+  "Dialo en images"
+ ],
+ "shotsNote": "Écrans réels de Dialo · données fictives",
+ "shots": [
+  [
+   "Espace agent",
+   "Canaux voix et digitaux à gauche, conversation au centre, appels en cours à droite.",
+   "img/site/dialo-agent.webp"
+  ],
+  [
+   "Wallboard superviseur",
+   "Vue d’ensemble du centre en direct : agents, files d’attente et conversations par canal.",
+   "img/site/dialo-wallboard.webp"
+  ],
+  [
+   "Appel en cours",
+   "Script guidé, formulaire client et actions d’appel en un clic.",
+   "img/site/dialo-appel.webp"
+  ],
+  [
+   "Historique des appels",
+   "Tous les appels du centre, par canal, avec filtres, écoute et export.",
+   "img/site/dialo-historique.webp"
+  ]
+ ],
+ "featHead": [
+  "Fonctions",
+  "Ce que Dialo apporte à votre centre de contact"
+ ],
+ "feats": [
+  {
+   "i": "users",
+   "t": "Espace agent omnicanal",
+   "d": "Un seul écran pour traiter appels, WhatsApp, e-mails et chats.",
+   "k": [
+    "Fiche client et historique",
+    "Réponses types",
+    "Transfert entre agents"
+   ]
+  },
+  {
+   "i": "chart",
+   "t": "Supervision",
+   "d": "Suivez votre centre en temps réel.",
+   "k": [
+    "Wallboard en direct",
+    "Écoute et chuchotement",
+    "Alertes de file d’attente"
+   ]
+  },
+  {
+   "i": "ivr",
+   "t": "IVR et files d’attente",
+   "d": "Orientez chaque appel vers le bon agent.",
+   "k": [
+    "Serveur vocal interactif",
+    "Routage par compétence",
+    "Rappel automatique · [à valider]"
+   ]
+  },
+  {
+   "i": "news",
+   "t": "Campagnes",
+   "d": "Appels sortants et messages en masse.",
+   "k": [
+    "Numérotation automatique",
+    "Campagnes WhatsApp et SMS",
+    "Suivi des résultats"
+   ]
+  },
+  {
+   "i": "doc",
+   "t": "Historique et analytics",
+   "d": "Mesurez la qualité de service.",
+   "k": [
+    "Historique complet",
+    "Rapports exportables",
+    "Indicateurs par canal"
+   ]
+  }
+ ],
+ "cases": [
+  [
+   "head",
+   "Service client",
+   "Répondre sur tous les canaux."
+  ],
+  [
+   "bank",
+   "Recouvrement",
+   "Campagnes d’appels et de rappels."
+  ],
+  [
+   "tool",
+   "Support technique",
+   "Tickets et suivi."
+  ],
+  [
+   "cart",
+   "Vente",
+   "Prospection et relances."
+  ]
+ ],
+ "faq": [
+  [
+   "Faut-il installer un logiciel ?",
+   "Non, Dialo fonctionne dans le navigateur. Un casque suffit pour les agents."
+  ],
+  [
+   "Combien d’agents minimum ?",
+   "[à valider] Dialo s’adapte aux petites équipes comme aux grands centres."
+  ],
+  [
+   "Peut-on utiliser nos numéros ?",
+   "Oui, vos numéros DID ou votre trunk SIP peuvent être reliés à Dialo."
+  ]
+ ],
+ "band": {
+  "title": "Voir Dialo en action",
+  "text": "Réservez une démonstration avec un expert.",
+  "cta1": [
+   "Demander une démonstration",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "WhatsApp Business",
+   "/services/whatsapp-business"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Plateformes",
+   "/services"
+  ],
+  [
+   "Dialo",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplPlateforme",
+  "menu": "svc",
+  "title": "Dialo — Dream Digital"
+ }
+}

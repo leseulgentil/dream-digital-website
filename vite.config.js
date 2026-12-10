@@ -54,7 +54,9 @@ const publicFrontInputs = [
   'resources/assets/js/dd-cookie-consent.js',
   'resources/assets/css/dd-ai-chat-widget.css',
   'resources/assets/js/dd-ai-chat-widget.js',
-  'resources/assets/js/front-page-landing.js'
+  'resources/assets/js/front-page-landing.js',
+  'resources/css/site.css',
+  'resources/js/site.js'
 ];
 
 const productionInputs = [

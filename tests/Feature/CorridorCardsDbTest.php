@@ -2,110 +2,50 @@
 
 namespace Tests\Feature;
 
-use App\Models\Country;
-use App\Models\Service;
 use App\Models\ServicePrice;
 use Database\Seeders\CountrySeeder;
-use Database\Seeders\ServiceSeeder;
 use Database\Seeders\ServicePriceSeeder;
+use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Grille tarifaire publique (/tarifs/sms) alimentée par l'admin « Tarifs » (ServicePrice). */
 class CorridorCardsDbTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_pricing_page_renders_corridor_cards_from_db(): void
+    public function test_price_grid_renders_published_prices_from_db(): void
     {
         $this->seed([CountrySeeder::class, ServiceSeeder::class, ServicePriceSeeder::class]);
 
-        $response = $this->get('/fr/pricing');
-        $response->assertOk();
-        $response->assertSee('Route prioritaire'); // status_fr seedé
-        $response->assertSee('Corridor suivi');
-        $response->assertSee('Interconnexion active');
+        $this->get('/fr/tarifs/sms')->assertOk()
+            ->assertSee('Route prioritaire')
+            ->assertSee('Corridor suivi')
+            ->assertSee('SMS vers RDC')
+            ->assertDontSee('[prix à valider]');
     }
 
-    public function test_pricing_page_renders_localized_status_en(): void
+    public function test_price_grid_renders_localized_status_en(): void
     {
         $this->seed([CountrySeeder::class, ServiceSeeder::class, ServicePriceSeeder::class]);
 
-        $response = $this->get('/en/pricing');
-        $response->assertOk();
-        $response->assertSee('Priority route');
-        $response->assertSee('Monitored corridor');
-        $response->assertSee('Active interconnect');
+        $this->get('/en/pricing/sms')->assertOk()
+            ->assertSee('Priority route')
+            ->assertSee('Monitored corridor');
     }
 
-    public function test_coverage_page_renders_corridor_cards_from_db(): void
+    public function test_unpublished_price_is_not_rendered(): void
     {
         $this->seed([CountrySeeder::class, ServiceSeeder::class, ServicePriceSeeder::class]);
+        ServicePrice::query()->where('label_fr', 'SMS vers RDC')->update(['is_published' => false]);
 
-        $response = $this->get('/fr/coverage');
-        $response->assertOk();
-        $response->assertSee('Route prioritaire');
+        $this->get('/fr/tarifs/sms')->assertOk()->assertDontSee('SMS vers RDC');
     }
 
-    public function test_corridors_quality_renders_correct_stars(): void
+    public function test_grid_falls_back_to_design_rows_without_published_prices(): void
     {
         $this->seed([CountrySeeder::class, ServiceSeeder::class]);
 
-        $sms = Service::firstOrFail();
-        $country = Country::firstOrFail();
-        ServicePrice::create([
-            'service_id' => $sms->id,
-            'country_id' => $country->id,
-            'destination_country' => 'FR',
-            'label_fr' => 'Test corridor FR',
-            'label_en' => 'Test corridor EN',
-            'price_usd' => 0.005,
-            'unit' => 'sms',
-            'quality' => 5,
-            'status_fr' => 'TestStatusFR',
-            'status_en' => 'TestStatusEN',
-            'is_published' => true,
-        ]);
-
-        $this->get('/fr/pricing')
-            ->assertOk()
-            ->assertSee('TestStatusFR')
-            ->assertSee('Route quality 5 sur 5', false);
-    }
-
-    public function test_unpublished_service_price_not_rendered_as_corridor(): void
-    {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
-
-        $sms = Service::firstOrFail();
-        $country = Country::firstOrFail();
-        ServicePrice::create([
-            'service_id' => $sms->id,
-            'country_id' => $country->id,
-            'destination_country' => 'FR',
-            'label_fr' => 'Draft corridor',
-            'label_en' => 'Draft corridor EN',
-            'price_usd' => 0.005,
-            'unit' => 'sms',
-            'quality' => 5,
-            'status_fr' => 'DRAFT-CORRIDOR-FR',
-            'status_en' => 'DRAFT-CORRIDOR-EN',
-            'is_published' => false,
-        ]);
-
-        $this->get('/fr/pricing')
-            ->assertOk()
-            ->assertDontSee('DRAFT-CORRIDOR-FR');
-    }
-
-    public function test_corridors_fallback_to_config_when_no_db_published(): void
-    {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
-
-        // Aucune ServicePrice avec destination_country = fallback config
-        $this->assertSame(0, ServicePrice::published()->whereNotNull('destination_country')->count());
-
-        $this->get('/fr/pricing')
-            ->assertOk()
-            ->assertSee('France vers RDC'); // config corridor title
+        $this->get('/fr/tarifs/sms')->assertOk()->assertSee('Données de démonstration');
     }
 }

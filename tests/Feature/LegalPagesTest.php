@@ -13,9 +13,9 @@ class LegalPagesTest extends TestCase
     use RefreshDatabase;
 
     #[DataProvider('legalCombinations')]
-    public function test_legal_pages_render_in_both_locales(string $locale, string $slug, string $expectedTitle): void
+    public function test_legal_pages_render_in_both_locales(string $url, string $expectedTitle): void
     {
-        $this->get("/{$locale}/legal/{$slug}")
+        $this->get($url)
             ->assertOk()
             ->assertSee($expectedTitle)
             ->assertSeeText('Dream Digital');
@@ -24,13 +24,19 @@ class LegalPagesTest extends TestCase
     public static function legalCombinations(): array
     {
         return [
-            'fr mentions' => ['fr', 'mentions', 'Mentions legales'],
-            'fr cgu'      => ['fr', 'cgu', 'Conditions generales'],
-            'fr rgpd'     => ['fr', 'rgpd', 'confidentialite'],
-            'en mentions' => ['en', 'mentions', 'Legal notice'],
-            'en cgu'      => ['en', 'cgu', 'Terms of use'],
-            'en rgpd'     => ['en', 'rgpd', 'Privacy policy'],
+            'fr mentions' => ['/fr/legal/mentions-legales', 'Mentions légales'],
+            'fr cgu' => ['/fr/legal/conditions-utilisation', 'Conditions d’utilisation'],
+            'fr rgpd' => ['/fr/legal/confidentialite', 'Politique de confidentialité'],
+            'en rgpd' => ['/en/legal/privacy', 'Privacy policy'],
+            'fr cookies' => ['/fr/legal/cookies', 'cookies'],
         ];
+    }
+
+    public function test_historical_legal_urls_redirect_permanently(): void
+    {
+        $this->get('/fr/legal/mentions')->assertStatus(301)->assertRedirect('/fr/legal/mentions-legales');
+        $this->get('/fr/legal/cgu')->assertStatus(301)->assertRedirect('/fr/legal/conditions-utilisation');
+        $this->get('/en/legal/rgpd')->assertStatus(301)->assertRedirect('/en/legal/privacy');
     }
 
     public function test_unknown_legal_slug_returns_404(): void
@@ -40,16 +46,16 @@ class LegalPagesTest extends TestCase
 
     public function test_unknown_legal_locale_returns_404(): void
     {
-        $this->get('/de/legal/mentions')->assertNotFound();
+        $this->get('/de/legal/mentions-legales')->assertNotFound();
     }
 
     public function test_footer_contains_legal_links(): void
     {
-        $response = $this->get('/fr/company');
-        $response->assertOk();
-        $response->assertSee('/fr/legal/mentions', false);
-        $response->assertSee('/fr/legal/cgu', false);
-        $response->assertSee('/fr/legal/rgpd', false);
+        $this->get('/fr/a-propos')
+            ->assertOk()
+            ->assertSee('/fr/legal/mentions-legales', false)
+            ->assertSee('/fr/legal/conditions-utilisation', false)
+            ->assertSee('/fr/legal/confidentialite', false);
     }
 
     public function test_legal_seeder_populates_pages_table(): void
@@ -88,24 +94,23 @@ class LegalPagesTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $this->get('/fr/legal/mentions')
+        $this->get('/fr/legal/mentions-legales')
             ->assertOk()
             ->assertSee('DB-DRIVEN-MENTIONS')
             ->assertSee('DB-EYEBROW')
             ->assertSee('DB-HEADING')
             ->assertSee('DB-BODY paragraph 1.')
-            ->assertDontSee('Editeur du site'); // Section heading config absente quand DB sert
+            ->assertDontSee('Informations sur l’éditeur du site.'); // texte de la maquette absent quand la base sert
     }
 
-    public function test_legal_controller_falls_back_to_config_when_db_empty(): void
+    public function test_legal_controller_falls_back_to_design_text_when_db_empty(): void
     {
-        // DB vide pour section=legal => fallback config
         $this->assertSame(0, Page::where('section', 'legal')->count());
 
-        $this->get('/fr/legal/mentions')
+        $this->get('/fr/legal/mentions-legales')
             ->assertOk()
-            ->assertSee('Mentions legales')
-            ->assertSee('Editeur du site');
+            ->assertSee('Mentions légales')
+            ->assertSee('Informations sur l’éditeur du site.');
     }
 
     public function test_unpublished_db_page_falls_back_to_config(): void
@@ -120,9 +125,9 @@ class LegalPagesTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->get('/fr/legal/cgu')
+        $this->get('/fr/legal/conditions-utilisation')
             ->assertOk()
             ->assertDontSee('CGU-DRAFT-NOT-PUBLISHED')
-            ->assertSee('Conditions generales');
+            ->assertSee('Conditions d’utilisation');
     }
 }

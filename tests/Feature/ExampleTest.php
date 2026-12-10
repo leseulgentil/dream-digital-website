@@ -30,13 +30,13 @@ class ExampleTest extends TestCase
     {
         return [
             ['/fr'],
-            ['/fr/products'],
-            ['/fr/products/sms-a2p'],
-            ['/fr/developers'],
-            ['/fr/solutions'],
-            ['/fr/coverage'],
-            ['/fr/pricing'],
-            ['/fr/company'],
+            ['/fr/services'],
+            ['/fr/services/sms'],
+            ['/fr/developpeurs/api'],
+            ['/fr/entreprises'],
+            ['/fr/couverture'],
+            ['/fr/tarifs'],
+            ['/fr/a-propos'],
             ['/fr/contact'],
         ];
     }

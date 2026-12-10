@@ -1,0 +1,74 @@
+{
+ "menu": "op",
+ "hero": {
+  "eyebrow": "Opérateurs et agrégateurs",
+  "title": "L’infrastructure télécom qui connecte l’Afrique au monde",
+  "lead": "SMS A2P, terminaison voix, numérotation et interconnexion SMPP et SIP, opérés sur des plateformes cloud et suivis par une équipe télécom.",
+  "icon": "op",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Voir la couverture",
+   "/couverture"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "Pourquoi nous",
+  "Un partenaire wholesale en Afrique",
+  "Des routes supervisées et un interlocuteur technique dédié."
+ ],
+ "proofs": [
+  [
+   "plug",
+   "SMPP 3.4 et SIP",
+   "Protocoles standards d’opérateur."
+  ],
+  [
+   "gauge",
+   "Qualité suivie",
+   "ASR, ACD, taux de livraison."
+  ],
+  [
+   "users",
+   "Équipes locales",
+   "RDC, Congo, Côte d’Ivoire, Kenya."
+  ],
+  [
+   "doc",
+   "Facturation claire",
+   "CDR et relevés réguliers."
+  ]
+ ],
+ "band": {
+  "title": "Échangeons du trafic",
+  "text": "Remplissez le formulaire technique d’interconnexion.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Paramètres SMPP et SIP",
+   "/developpeurs/smpp-sip"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "op",
+  "title": "Opérateurs — Dream Digital"
+ }
+}

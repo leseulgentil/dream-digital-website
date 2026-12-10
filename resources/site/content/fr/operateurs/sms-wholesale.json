@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Wholesale",
+  "title": "SMS Wholesale A2P",
+  "lead": "Terminez votre trafic A2P vers l’Afrique et l’international par SMPP, avec des routes supervisées et des accusés de réception fiables.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "SMPP 3.4",
+   "DLR",
+   "A2P"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Paramètres SMPP",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "Interconnexion SMPP dédiée",
+   "Supervision des routes",
+   "Tarification au volume"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "route",
+   "Routes directes et premium",
+   "Des routes choisies par destination · [liste à valider]"
+  ],
+  [
+   "eye",
+   "Supervision continue",
+   "Taux de livraison et délais suivis par notre équipe télécom."
+  ],
+  [
+   "doc",
+   "Rapports clairs",
+   "DLR fiables et relevés de trafic pour le rapprochement."
+  ]
+ ],
+ "steps": [
+  [
+   "Demande d’interconnexion",
+   "Destinations, volumes, type de trafic."
+  ],
+  [
+   "Configuration des binds",
+   "Échange des adresses IP et des identifiants SMPP."
+  ],
+  [
+   "Tests et production",
+   "Tests de livraison, validation des DLR, ouverture du trafic."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "OTP",
+   "Trafic de vérification d’applications et de banques."
+  ],
+  [
+   "news",
+   "Notifications",
+   "Alertes et messages transactionnels."
+  ],
+  [
+   "layers",
+   "Agrégation",
+   "Revente de trafic à d’autres fournisseurs."
+  ],
+  [
+   "globe",
+   "International",
+   "Terminaison hors d’Afrique · [à valider]"
+  ]
+ ],
+ "specs": [
+  [
+   "Protocole",
+   "SMPP 3.4 (transceiver, transmitter, receiver)"
+  ],
+  [
+   "Sécurité",
+   "Liste blanche d’adresses IP, VPN sur demande"
+  ],
+  [
+   "Accusés de réception",
+   "deliver_sm avec statut final"
+  ],
+  [
+   "Débit",
+   "[TPS par bind à valider]"
+  ],
+  [
+   "Facturation",
+   "Mensuelle, au message · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Quels types de trafic acceptez-vous ?",
+   "Le trafic A2P légitime : OTP, notifications, alertes. Le trafic non sollicité et le trafic détourné sont interdits."
+  ],
+  [
+   "Comment sont gérés les DLR ?",
+   "Les accusés de réception remontent par le même bind SMPP avec le statut final du message."
+  ],
+  [
+   "Proposez-vous des tests ?",
+   "Oui, un volume de test est prévu avant l’ouverture du trafic de production."
+  ]
+ ],
+ "band": {
+  "title": "Terminez votre trafic SMS avec nous",
+  "text": "Envoyez vos destinations et vos volumes : un ingénieur vous recontacte.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Voir la couverture",
+   "/couverture"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "SMS Wholesale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "SMS Wholesale — Dream Digital"
+ }
+}

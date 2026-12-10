@@ -2,53 +2,37 @@
 
 namespace Tests\Feature;
 
-use App\Models\NavigationItem;
-use Database\Seeders\NavigationItemSeeder;
+use App\Models\Page;
+use App\Support\Site\SiteMenu;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/**
+ * Menu public du nouveau design (méga-menu MENU2) : contenu de la maquette par
+ * défaut, remplaçable par un menu publié depuis l'admin (section « site », slug « /_menu »).
+ */
 class FrontNavigationTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_public_main_menu_exposes_blog_link_from_navigation_table(): void
+    public function test_public_main_menu_exposes_blog_link(): void
     {
-        $this->seed(NavigationItemSeeder::class);
+        $html = $this->get('/fr')->assertOk()->getContent();
 
-        $navHtml = $this->extractFrontNav($this->get('/fr')->assertOk()->getContent());
-
-        $this->assertStringContainsString('Blog', $navHtml);
-        $this->assertStringContainsString('/fr/blog', $navHtml);
+        $this->assertStringContainsString('data-site-header', $html);
+        $this->assertStringContainsString('/fr/ressources/blog', $html);
     }
 
-    public function test_admin_can_hide_or_add_public_menu_links(): void
+    public function test_admin_published_menu_replaces_design_menu(): void
     {
-        $this->seed(NavigationItemSeeder::class);
+        $menu = json_decode((string) file_get_contents(resource_path('site/menu.json')), true);
+        $menu[0]['label'] = 'Accueil admin';
 
-        NavigationItem::where('label_fr', 'Blog')->update(['is_active' => false]);
-        NavigationItem::create([
-            'menu_area' => 'main',
-            'label_fr' => 'Ressources',
-            'label_en' => 'Resources',
-            'type' => NavigationItem::TYPE_LINK,
-            'url' => '/{locale}/legal/mentions',
-            'sort_order' => 95,
-            'is_active' => true,
+        Page::query()->create([
+            'section' => 'site', 'slug' => SiteMenu::ADMIN_SLUG, 'locale' => 'fr', 'title' => 'Menu principal',
+            'is_published' => true, 'published_at' => now(), 'content_blocks' => ['menu' => $menu],
         ]);
 
-        $navHtml = $this->extractFrontNav($this->get('/fr')->assertOk()->getContent());
-
-        $this->assertStringNotContainsString('>Blog</a>', $navHtml);
-        $this->assertStringContainsString('Ressources', $navHtml);
-        $this->assertStringContainsString('/fr/legal/mentions', $navHtml);
-    }
-
-    private function extractFrontNav(string $html): string
-    {
-        preg_match('/<nav class="dd-layout-navbar.*?<\/nav>/s', $html, $matches);
-
-        $this->assertNotEmpty($matches[0] ?? null, 'Le menu public doit etre present.');
-
-        return $matches[0];
+        $this->get('/fr')->assertOk()->assertSee('Accueil admin');
     }
 }

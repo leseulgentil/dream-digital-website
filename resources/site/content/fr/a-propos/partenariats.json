@@ -1,0 +1,96 @@
+{
+ "hero": {
+  "eyebrow": "Société",
+  "title": "Partenariats",
+  "lead": "Nous travaillons avec des opérateurs, des éditeurs et des revendeurs. Les partenariats affichés sont à valider avant publication.",
+  "icon": "users",
+  "color": "#0B4847",
+  "cta1": [
+   "Nous contacter",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Partenaires",
+   "title": "Nos partenaires",
+   "lead": "Les logos et noms de partenaires ne seront affichés qu’avec leur accord écrit.",
+   "cards": [
+    [
+     "brief",
+     "[Partenaire à valider]",
+     "[Nature du partenariat]"
+    ],
+    [
+     "brief",
+     "[Partenaire à valider]",
+     "[Nature du partenariat]"
+    ],
+    [
+     "brief",
+     "[Partenaire à valider]",
+     "[Nature du partenariat]"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Devenir partenaire",
+   "title": "Trois façons de travailler avec nous",
+   "cards": [
+    [
+     "op",
+     "Opérateurs",
+     "Échange de trafic et interconnexion."
+    ],
+    [
+     "cart",
+     "Revendeurs",
+     "Revente de nos services et d’eSIM Zone.",
+     null,
+     "#0E9F6E"
+    ],
+    [
+     "code",
+     "Éditeurs",
+     "Intégration de nos API.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Devenir partenaire",
+  "text": "Présentez-nous votre activité.",
+  "cta1": [
+   "Contact commercial",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Partenaires eSIM",
+   "/mobilite/partenaires"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "À propos",
+   "/a-propos"
+  ],
+  [
+   "Partenariats",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Partenariats — Dream Digital"
+ }
+}

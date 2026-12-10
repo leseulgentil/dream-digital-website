@@ -1,0 +1,133 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Interconnexion",
+  "title": "Corridors internationaux",
+  "lead": "Acheminez SMS et voix entre l’Afrique et le reste du monde par des corridors suivis par notre équipe : Afrique centrale, de l’Ouest et de l’Est, Europe, Moyen-Orient, Asie.",
+  "icon": "route",
+  "color": "#0B4847",
+  "badges": [
+   "Afrique",
+   "Europe",
+   "Moyen-Orient",
+   "Asie"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Voir la carte",
+   "/couverture/corridors"
+  ],
+  "points": [
+   "Afrique centrale, de l’Ouest et de l’Est",
+   "Europe et Moyen-Orient",
+   "Asie et Amériques · [à valider]"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "map",
+   "Vue par corridor",
+   "Qualité et disponibilité suivies pour chaque corridor."
+  ],
+  [
+   "users",
+   "Équipes en Afrique",
+   "Des équipes en RDC, au Congo, en Côte d’Ivoire et au Kenya."
+  ],
+  [
+   "cloud",
+   "Plateformes cloud",
+   "Routage hébergé dans le cloud, sans dépendre d’un seul site."
+  ]
+ ],
+ "steps": [
+  [
+   "Choisissez vos corridors",
+   "Origines et destinations de votre trafic."
+  ],
+  [
+   "Recevez l’offre",
+   "Routes, qualité attendue, tarifs."
+  ],
+  [
+   "Ouvrez le trafic",
+   "Tests puis production."
+  ]
+ ],
+ "cases": [
+  [
+   "globe",
+   "Diaspora",
+   "Appels et SMS entre l’Europe et l’Afrique."
+  ],
+  [
+   "bank",
+   "Transferts d’argent",
+   "OTP et notifications vers les bénéficiaires."
+  ],
+  [
+   "plane",
+   "Voyage",
+   "Notifications aux voyageurs."
+  ],
+  [
+   "brief",
+   "Entreprises internationales",
+   "Communications entre filiales."
+  ]
+ ],
+ "specs": [
+  [
+   "Services",
+   "SMS A2P, voix"
+  ],
+  [
+   "Régions",
+   "Voir la page Couverture · illustratif"
+  ],
+  [
+   "Suivi",
+   "Indicateurs par corridor"
+  ]
+ ],
+ "faq": [
+  [
+   "Les corridors affichés sont-ils garantis ?",
+   "Non. La carte est illustrative ; la disponibilité réelle est confirmée dans chaque offre."
+  ]
+ ],
+ "band": {
+  "title": "Un corridor à ouvrir ?",
+  "text": "Précisez vos origines et destinations.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Couverture mondiale",
+   "/couverture"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "Corridors internationaux",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Corridors internationaux — Dream Digital"
+ }
+}

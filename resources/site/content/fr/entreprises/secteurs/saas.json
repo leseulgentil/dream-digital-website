@@ -1,0 +1,136 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Plateformes SaaS",
+  "title": "Plateformes SaaS : des communications dans votre produit",
+  "lead": "Intégrez SMS, voix, WhatsApp et eSIM à votre plateforme grâce à nos API.",
+  "icon": "cloud",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "API et documentation",
+   "SMS",
+   "API eSIM"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "code",
+   "Intégration rapide",
+   "Des API REST documentées."
+  ],
+  [
+   "layers",
+   "Plusieurs services",
+   "SMS, voix, WhatsApp, eSIM."
+  ],
+  [
+   "chart",
+   "Marge maîtrisée",
+   "Tarifs au volume · [à valider]"
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "code",
+   "API et documentation",
+   "REST et webhooks.",
+   "/developpeurs/api",
+   "#6366f1"
+  ],
+  [
+   "sms",
+   "SMS",
+   "OTP et notifications.",
+   "/services/sms"
+  ],
+  [
+   "mob",
+   "API eSIM",
+   "eSIM dans votre application.",
+   "/developpeurs/api-esim",
+   "#0E9F6E"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Conversations.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Sandbox",
+   "Testez l’API sans frais."
+  ],
+  [
+   "Intégration",
+   "Branchez les webhooks."
+  ],
+  [
+   "Production",
+   "Passez en production avec votre conseiller."
+  ]
+ ],
+ "faq": [
+  [
+   "Proposez-vous une offre en marque blanche ?",
+   "[à valider] Parlez-en à notre équipe."
+  ]
+ ],
+ "band": {
+  "title": "Intégrez nos API",
+  "text": "Commencez dans la sandbox.",
+  "cta1": [
+   "Ouvrir le Quickstart",
+   "/developpeurs/quickstart"
+  ],
+  "cta2": [
+   "Demander un devis",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Plateformes SaaS",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Plateformes SaaS — Dream Digital"
+ }
+}

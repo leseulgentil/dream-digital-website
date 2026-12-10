@@ -1,0 +1,196 @@
+{
+ "eyebrow": "Tarifs · Demande",
+ "title": "Demander un tarif",
+ "lead": "Le service choisi sur la page Tarifs est pré-sélectionné. Précisez vos destinations et vos volumes.",
+ "icon": "tag",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Nom et prénom",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "company_name",
+   "label": "Entreprise",
+   "req": true,
+   "ac": "organization"
+  },
+  {
+   "id": "email",
+   "label": "E-mail professionnel",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Téléphone",
+   "type": "tel",
+   "ac": "tel",
+   "ph": "+243 …"
+  },
+  {
+   "id": "country",
+   "label": "Pays",
+   "type": "select",
+   "opts": [
+    [
+     "cd",
+     "RDC"
+    ],
+    [
+     "cg",
+     "Congo"
+    ],
+    [
+     "ci",
+     "Côte d’Ivoire"
+    ],
+    [
+     "ke",
+     "Kenya"
+    ],
+    [
+     "other",
+     "Autre pays"
+    ]
+   ]
+  },
+  {
+   "id": "service_interest",
+   "label": "Service",
+   "type": "select",
+   "opts": [
+    [
+     "",
+     "Choisir un service"
+    ],
+    [
+     "sms",
+     "SMS"
+    ],
+    [
+     "voice",
+     "Voix"
+    ],
+    [
+     "did",
+     "Numéros DID"
+    ],
+    [
+     "sip",
+     "SIP Trunking"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp Business"
+    ],
+    [
+     "ussd",
+     "USSD"
+    ],
+    [
+     "dialo",
+     "Dialo"
+    ],
+    [
+     "esim",
+     "eSIM Zone"
+    ]
+   ],
+   "req": true
+  },
+  {
+   "id": "profile",
+   "label": "Vous êtes",
+   "type": "select",
+   "opts": [
+    [
+     "enterprise",
+     "Entreprise"
+    ],
+    [
+     "operator",
+     "Opérateur ou agrégateur"
+    ],
+    [
+     "reseller",
+     "Partenaire revendeur"
+    ]
+   ]
+  },
+  {
+   "id": "destinations",
+   "label": "Destinations",
+   "wide": true,
+   "ph": "Pays visés"
+  },
+  {
+   "id": "monthly_volume",
+   "label": "Volume mensuel estimé"
+  },
+  {
+   "id": "message",
+   "label": "Précisions",
+   "type": "area"
+  }
+ ],
+ "submit": "Recevoir mon tarif",
+ "conf": "un conseiller vous envoie une proposition tarifaire.",
+ "nextTitle": "Ce qui se passe ensuite",
+ "next": [
+  [
+   "Accusé de réception",
+   "Un e-mail confirme votre demande."
+  ],
+  [
+   "Étude",
+   "Un conseiller analyse vos besoins."
+  ],
+  [
+   "Réponse",
+   "Vous recevez une proposition ou un rendez-vous · [délai à valider]"
+  ]
+ ],
+ "alts": [
+  [
+   "phone",
+   "Nous appeler",
+   "[numéro à valider]",
+   "tel:"
+  ],
+  [
+   "mail",
+   "Écrire",
+   "contact@dream-digital.info",
+   "mailto:contact@dream-digital.info"
+  ],
+  [
+   "pin",
+   "Nos bureaux",
+   "RDC, Congo, Côte d’Ivoire, Kenya",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Tarifs",
+   "/tarifs"
+  ],
+  [
+   "Demande de tarif",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "tarifs",
+  "title": "Demande de tarif — Dream Digital"
+ },
+ "form": "tarif"
+}

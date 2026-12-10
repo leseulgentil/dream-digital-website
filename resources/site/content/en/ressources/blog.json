@@ -1,0 +1,89 @@
+{
+ "eyebrow": "Resources",
+ "title": "Blog and news",
+ "lead": "Product news, announcements and perspectives on telecoms in Africa.",
+ "accent": "#0B4847",
+ "note": "",
+ "items": [
+  {
+   "cat": "Products",
+   "title": "WhatsApp Business comes to Dialo",
+   "text": "Your agents answer WhatsApp messages from the same workspace as calls.",
+   "meta": "[date to be confirmed] · 4 min",
+   "href": "/ressources/blog/article",
+   "icon": "wa",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "News",
+   "title": "Dream Digital opens an office in Kenya",
+   "text": "A team in Nairobi to support East African customers · [to be confirmed].",
+   "meta": "[date to be confirmed] · 3 min",
+   "href": "/ressources/blog/article",
+   "icon": "pin"
+  },
+  {
+   "cat": "Tips",
+   "title": "OTP: five good practices for codes that arrive",
+   "text": "Sender ID, content, validity period: what makes the difference.",
+   "meta": "[date to be confirmed] · 6 min",
+   "href": "/ressources/blog/article",
+   "icon": "lock",
+   "color": "#2d7ad9"
+  },
+  {
+   "cat": "Products",
+   "title": "eSIM Zone accepts Mobile Money",
+   "text": "Pay for your data plan with your mobile wallet · [methods to be confirmed].",
+   "meta": "[date to be confirmed] · 3 min",
+   "href": "/ressources/blog/article",
+   "icon": "mob",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Tips",
+   "title": "Consent: running campaigns by the rules",
+   "text": "Opt-in, opt-out and suppression lists explained simply.",
+   "meta": "[date to be confirmed] · 5 min",
+   "href": "/ressources/blog/article",
+   "icon": "shield"
+  },
+  {
+   "cat": "News",
+   "title": "New developer documentation",
+   "text": "Examples in cURL, Python, PHP and JavaScript.",
+   "meta": "[date to be confirmed] · 2 min",
+   "href": "/ressources/blog/article",
+   "icon": "code",
+   "color": "#6366f1"
+  }
+ ],
+ "band": {
+  "title": "Get our news",
+  "text": "Newsletter sign-up · [to be connected].",
+  "cta1": [
+   "Write to us",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Blog and news",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Blog and news — Dream Digital"
+ }
+}

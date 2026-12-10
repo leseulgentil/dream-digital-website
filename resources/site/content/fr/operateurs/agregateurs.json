@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Wholesale",
+  "title": "Offres pour agrégateurs",
+  "lead": "Vous revendez du SMS ou de la voix : accédez à nos routes avec une tarification au volume, des routes dédiées et un accompagnement technique.",
+  "icon": "layers",
+  "color": "#0B4847",
+  "badges": [
+   "SMS",
+   "Voix",
+   "Volume"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "SMS Wholesale",
+   "/operateurs/sms-wholesale"
+  ],
+  "points": [
+   "Tarifs au volume",
+   "Routes dédiées",
+   "Accompagnement technique"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "chart",
+   "Tarifs dégressifs",
+   "Des paliers selon vos volumes mensuels · [à valider]"
+  ],
+  [
+   "route",
+   "Routes dédiées",
+   "Séparer votre trafic OTP et votre trafic de notifications."
+  ],
+  [
+   "tool",
+   "Accompagnement",
+   "Aide à l’intégration et à la supervision."
+  ]
+ ],
+ "steps": [
+  [
+   "Présentation de votre activité",
+   "Types de trafic, clients, volumes."
+  ],
+  [
+   "Proposition",
+   "Routes et grille tarifaire."
+  ],
+  [
+   "Interconnexion",
+   "Binds SMPP ou trunks SIP, tests, production."
+  ]
+ ],
+ "cases": [
+  [
+   "sms",
+   "Agrégateurs SMS",
+   "Compléter vos destinations africaines."
+  ],
+  [
+   "voice",
+   "Agrégateurs voix",
+   "Terminaison vers l’Afrique."
+  ],
+  [
+   "cloud",
+   "CPaaS",
+   "Ajouter nos routes à votre plateforme."
+  ],
+  [
+   "brief",
+   "Intégrateurs",
+   "Offres pour vos grands comptes."
+  ]
+ ],
+ "specs": [
+  [
+   "Protocoles",
+   "SMPP 3.4, SIP"
+  ],
+  [
+   "Contrat",
+   "Prépayé ou postpayé · [à valider]"
+  ],
+  [
+   "Rapports",
+   "Relevés quotidiens et mensuels"
+  ]
+ ],
+ "faq": [
+  [
+   "Y a-t-il un volume minimum ?",
+   "Les conditions dépendent des destinations. [volume minimum à valider]"
+  ]
+ ],
+ "band": {
+  "title": "Travaillons ensemble",
+  "text": "Présentez-nous votre activité.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "Agrégateurs",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Agrégateurs — Dream Digital"
+ }
+}

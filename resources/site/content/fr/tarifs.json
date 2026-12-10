@@ -1,0 +1,122 @@
+{
+ "eyebrow": "Tarifs",
+ "title": "Pour quel service souhaitez-vous un tarif ?",
+ "lead": "Choisissez un service : vous accédez à la grille tarifaire quand elle est publiée, sinon à un formulaire de demande pré-rempli.",
+ "profileLabel": "Profil",
+ "profiles": [
+  [
+   "all",
+   "Tous"
+  ],
+  [
+   "ent",
+   "Entreprises"
+  ],
+  [
+   "op",
+   "Opérateurs"
+  ]
+ ],
+ "cards": [
+  {
+   "icon": "sms",
+   "color": "#0B4847",
+   "t": "SMS",
+   "d": "Pro, OTP, marketing et A2P wholesale",
+   "s": "Grille publiée · à valider",
+   "see": "/tarifs/sms",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "voice",
+   "color": "#0B4847",
+   "t": "Voix",
+   "d": "Terminaison, SIP, téléphonie cloud",
+   "s": "Sur devis",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "did",
+   "color": "#0B4847",
+   "t": "Numéros DID",
+   "d": "Locaux et internationaux",
+   "s": "Sur devis",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "sip",
+   "color": "#2d7ad9",
+   "t": "SIP Trunking",
+   "d": "Raccordement de votre IPBX",
+   "s": "Sur devis",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "icon": "wa",
+   "color": "#0b8b6b",
+   "t": "WhatsApp Business",
+   "d": "Conversations et modèles",
+   "s": "Sur devis",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "icon": "ussd",
+   "color": "#6366f1",
+   "t": "USSD",
+   "d": "Services interactifs",
+   "s": "Sur devis",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "brand": "dialo",
+   "t": "Dialo",
+   "d": "Centre de contact cloud, par agent",
+   "s": "Offres publiées · à valider",
+   "see": "/plateformes/dialo",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "brand": "esim",
+   "t": "eSIM Zone",
+   "d": "Forfaits data par destination",
+   "s": "Prix dans l’application",
+   "see": "/plateformes/esim-zone",
+   "aud": [
+    "ent"
+   ]
+  }
+ ],
+ "note": "Les prix affichés ne sont pas contractuels tant qu’ils n’ont pas été validés. Les opérateurs reçoivent une grille dédiée après la signature de l’accord d’interconnexion.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Tarifs",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplTarifs",
+  "menu": "tarifs",
+  "title": "Tarifs — Dream Digital"
+ }
+}

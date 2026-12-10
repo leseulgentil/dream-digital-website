@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "Voix : terminaison internationale et téléphonie cloud",
+  "lead": "Passez vos appels vers l’international et équipez vos équipes d’une téléphonie hébergée dans le cloud, avec un suivi de la qualité de chaque route.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "Cloud",
+   "CDR"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Voir SIP Trunking",
+   "/services/sip-trunking"
+  ],
+  "points": [
+   "Terminaison vers l’Afrique et l’international",
+   "Téléphonie d’entreprise sans matériel à installer",
+   "Supervision de la qualité des appels"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "route",
+   "Routes choisies",
+   "Plusieurs routes par destination pour équilibrer qualité et coût."
+  ],
+  [
+   "gauge",
+   "Qualité mesurée",
+   "Suivi de l’ASR, de l’ACD et du délai d’établissement des appels."
+  ],
+  [
+   "cloud",
+   "Hébergé dans le cloud",
+   "Aucun serveur à installer dans vos locaux."
+  ]
+ ],
+ "steps": [
+  [
+   "Définissez vos besoins",
+   "Destinations, volumes estimés, type de raccordement."
+  ],
+  [
+   "Raccordez-vous",
+   "Trunk SIP vers votre IPBX ou accès à la téléphonie cloud."
+  ],
+  [
+   "Appelez et suivez",
+   "CDR détaillés et tableaux de bord de qualité."
+  ]
+ ],
+ "cases": [
+  [
+   "users",
+   "Centre d’appels",
+   "Appels sortants vers vos clients en Afrique."
+  ],
+  [
+   "brief",
+   "Bureaux multi-pays",
+   "Une téléphonie commune pour toutes vos implantations."
+  ],
+  [
+   "phone",
+   "Numéros d’accueil",
+   "Lignes entrantes locales vers votre standard."
+  ],
+  [
+   "refresh",
+   "Secours",
+   "Route de secours en cas d’incident chez votre opérateur."
+  ]
+ ],
+ "specs": [
+  [
+   "Signalisation",
+   "SIP sur UDP, TCP ou TLS"
+  ],
+  [
+   "Codecs",
+   "G.711 (a-law, µ-law), G.729 · [liste à valider]"
+  ],
+  [
+   "Média",
+   "RTP, SRTP sur demande"
+  ],
+  [
+   "Facturation",
+   "À la seconde ou à la minute selon contrat · [à valider]"
+  ],
+  [
+   "Rapports",
+   "CDR détaillés, export CSV"
+  ]
+ ],
+ "faq": [
+  [
+   "Faut-il changer mon IPBX ?",
+   "Non. Si votre IPBX gère le SIP, il suffit de le configurer avec les paramètres de trunk que nous vous transmettons."
+  ],
+  [
+   "Puis-je garder mes numéros ?",
+   "La portabilité dépend du pays et de l’opérateur actuel. Nous étudions chaque demande au cas par cas."
+  ],
+  [
+   "Comment est mesurée la qualité ?",
+   "Par route et par destination : taux d’appels aboutis (ASR), durée moyenne (ACD) et délai d’établissement."
+  ]
+ ],
+ "band": {
+  "title": "Besoin d’un tarif voix ?",
+  "text": "Indiquez vos destinations et vos volumes, un ingénieur vous répond.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "Voix",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "Voix — Dream Digital"
+ }
+}

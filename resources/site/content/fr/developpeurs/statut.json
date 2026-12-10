@@ -1,0 +1,100 @@
+{
+ "eyebrow": "Développeurs · Statut",
+ "title": "Statut des services",
+ "lead": "L’état de nos plateformes et l’historique des incidents des 30 derniers jours.",
+ "overall": "Tous les services fonctionnent",
+ "demo": "Données de démonstration : cette page sera alimentée par notre outil de supervision.",
+ "svcs": [
+  [
+   "API SMS",
+   "Envoi et accusés de réception",
+   "ok",
+   "Opérationnel",
+   [
+    12
+   ]
+  ],
+  [
+   "SMPP",
+   "Binds opérateurs",
+   "ok",
+   "Opérationnel",
+   []
+  ],
+  [
+   "Voix et SIP",
+   "Terminaison et trunks",
+   "ok",
+   "Opérationnel",
+   [
+    21,
+    22
+   ]
+  ],
+  [
+   "WhatsApp Business",
+   "API et webhooks",
+   "ok",
+   "Opérationnel",
+   []
+  ],
+  [
+   "Dialo",
+   "Centre de contact",
+   "ok",
+   "Opérationnel",
+   []
+  ],
+  [
+   "eSIM Zone",
+   "Application et API",
+   "ok",
+   "Opérationnel",
+   [
+    5
+   ]
+  ],
+  [
+   "Site et espace client",
+   "dream-digital.info",
+   "ok",
+   "Opérationnel",
+   []
+  ]
+ ],
+ "incidents": [
+  [
+   "[date · exemple]",
+   "Délais de livraison SMS vers une destination",
+   "Résolu",
+   "Exemple de démonstration : un opérateur partenaire a ralenti ses livraisons ; le trafic a été basculé sur une route de secours.",
+   "done"
+  ],
+  [
+   "[date · exemple]",
+   "Maintenance planifiée des trunks SIP",
+   "Terminé",
+   "Exemple de démonstration : maintenance annoncée 48 h à l’avance, sans coupure.",
+   "done"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Développeurs",
+   "/developpeurs/api"
+  ],
+  [
+   "Statut des services",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplStatut",
+  "menu": "svc",
+  "title": "Statut des services — Dream Digital"
+ }
+}

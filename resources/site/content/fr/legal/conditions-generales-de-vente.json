@@ -1,0 +1,96 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Conditions générales de vente",
+ "lead": "Les conditions qui s’appliquent aux commandes et contrats Dream Digital.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Commandes",
+   [
+    "Toute commande fait l’objet d’un devis ou d’un contrat signé."
+   ]
+  ],
+  [
+   "Prix",
+   [
+    "Les prix sont exprimés hors taxes dans la devise indiquée au devis · [à valider]."
+   ]
+  ],
+  [
+   "Facturation et paiement",
+   [
+    "[Conditions de facturation et délais de paiement à valider.]"
+   ]
+  ],
+  [
+   "Engagements de service",
+   [
+    "[Niveaux de service à valider.]"
+   ]
+  ],
+  [
+   "Résiliation",
+   [
+    "[Clause à rédiger.]"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Conditions générales de vente",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Conditions générales de vente — Dream Digital"
+ }
+}

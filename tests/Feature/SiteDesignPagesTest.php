@@ -1,0 +1,150 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\Page;
+use App\Models\ServiceIncident;
+use App\Models\ServiceStatus;
+use App\Support\Site\SiteMenu;
+use App\Support\Site\SiteRoutes;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\TestCase;
+
+/**
+ * Site public du nouveau design (Proposition C · style Dialo) :
+ * toutes les pages du plan du site répondent en FR et en EN, les liens
+ * du menu mènent à de vraies pages et les anciennes URL sont redirigées.
+ */
+class SiteDesignPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_home_pages_render_new_design(): void
+    {
+        $this->get('/fr')->assertOk()
+            ->assertSee('data-carousel', false)
+            ->assertSee('Connectez vos clients, partout dans le monde.')
+            ->assertSee('data-site-header', false)
+            ->assertSee('hreflang="en"', false);
+
+        $this->get('/en')->assertOk()->assertSee('data-site-header', false);
+    }
+
+    public function test_every_page_of_the_sitemap_renders_in_both_languages(): void
+    {
+        foreach (SiteRoutes::PAGES as $canonical) {
+            foreach (SiteRoutes::LOCALES as $locale) {
+                $url = parse_url(SiteRoutes::url($canonical, $locale), PHP_URL_PATH);
+                $response = $this->get($url);
+                $this->assertSame(200, $response->getStatusCode(), "$url ($canonical) ne répond pas 200");
+                $response->assertSee('id="contenu"', false);
+            }
+        }
+    }
+
+    public function test_every_menu_and_footer_link_leads_to_a_real_page(): void
+    {
+        foreach (['/fr', '/en', '/fr/services/sms'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            preg_match_all('#href="(https?://[^"/]+)?(/(?:fr|en)(?:/[^"\#?]*)?)#', $html, $m);
+            foreach (array_unique($m[2]) as $path) {
+                $status = $this->get($path)->getStatusCode();
+                $this->assertContains($status, [200], "Lien cassé sur $page : $path ($status)");
+            }
+        }
+    }
+
+    public function test_unknown_page_returns_designed_404(): void
+    {
+        $this->get('/fr/page-inexistante')->assertNotFound()->assertSee('Cette page n’existe pas');
+    }
+
+    public function test_legacy_urls_are_permanently_redirected(): void
+    {
+        $this->get('/fr/pricing')->assertRedirect(url('/fr/tarifs'))->assertStatus(301);
+        $this->get('/fr/products/sms-a2p')->assertRedirect(url('/fr/services/sms'))->assertStatus(301);
+        $this->get('/en/products/voice')->assertRedirect(url('/en/services/voice'))->assertStatus(301);
+        $this->get('/fr/legal/rgpd')->assertRedirect(url('/fr/legal/confidentialite'))->assertStatus(301);
+        $this->get('/products/dialo')->assertRedirect(url('/fr/plateformes/dialo'))->assertStatus(301);
+        $this->get('/blog/mon-article')->assertRedirect(url('/fr/ressources/blog/mon-article'))->assertStatus(301);
+        // /en/pricing est la nouvelle page Tarifs en anglais.
+        $this->get('/en/pricing')->assertOk();
+    }
+
+    public function test_untranslated_english_page_declares_french_content(): void
+    {
+        $this->get('/en/carriers')->assertOk()->assertSee('<html lang="fr">', false);
+        $this->get('/en/services/sms')->assertOk()->assertSee('<html lang="en">', false);
+    }
+
+    public function test_forms_post_to_existing_backend_routes(): void
+    {
+        $this->get('/fr/contact/commercial')->assertOk()
+            ->assertSee('action="'.route('front.forms.store', ['locale' => 'fr', 'form' => 'commercial']).'"', false)
+            ->assertSee('name="full_name"', false);
+        $this->get('/fr/legal/suppression-des-donnees')->assertOk()
+            ->assertSee('action="'.route('front.data-deletion.store', ['locale' => 'fr']).'"', false);
+    }
+
+    public function test_admin_page_overrides_design_content(): void
+    {
+        Page::query()->create([
+            'section' => 'site', 'slug' => '/a-propos', 'locale' => 'fr', 'title' => 'À propos',
+            'is_published' => true, 'published_at' => now(),
+            'content_blocks' => ['_meta' => ['template' => 'TplCorporate'], 'hero' => ['title' => 'Titre saisi dans l’admin']],
+        ]);
+
+        $this->get('/fr/a-propos')->assertOk()->assertSee('Titre saisi dans l’admin');
+    }
+
+    public function test_blog_lists_and_shows_admin_articles(): void
+    {
+        Page::query()->create([
+            'section' => 'blog', 'slug' => 'otp-bonnes-pratiques', 'locale' => 'fr', 'title' => 'OTP : bonnes pratiques',
+            'is_published' => true, 'published_at' => now(), 'meta_description' => 'Cinq conseils.',
+            'content_blocks' => ['lead' => 'Cinq conseils.', 'sections' => [['heading' => 'Expéditeur', 'body' => 'Choisissez un nom clair.']]],
+        ]);
+
+        $this->get('/fr/ressources/blog')->assertOk()->assertSee('OTP : bonnes pratiques')
+            ->assertSee('/fr/ressources/blog/otp-bonnes-pratiques', false);
+        $this->get('/fr/ressources/blog/otp-bonnes-pratiques')->assertOk()
+            ->assertSee('Choisissez un nom clair.')->assertSee('BlogPosting', false);
+        $this->get('/fr/ressources/blog/inconnu')->assertNotFound();
+    }
+
+    public function test_status_page_uses_admin_service_status(): void
+    {
+        $service = ServiceStatus::query()->create([
+            'key' => 'api-sms', 'name_fr' => 'API SMS (admin)', 'name_en' => 'SMS API', 'status' => ServiceStatus::DEGRADED,
+            'is_public' => true, 'sort_order' => 1,
+        ]);
+        ServiceIncident::query()->create([
+            'service_status_id' => $service->id, 'title_fr' => 'Lenteurs vers un opérateur', 'body_fr' => 'Analyse en cours.',
+            'severity' => 'minor', 'status' => 'investigating', 'started_at' => now()->subHour(), 'is_published' => true,
+        ]);
+
+        $this->get('/fr/developpeurs/statut')->assertOk()
+            ->assertSee('API SMS (admin)')->assertSee('Lenteurs vers un opérateur')
+            ->assertDontSee('Données de démonstration');
+    }
+
+    public function test_header_menu_is_built_from_menu2(): void
+    {
+        $entries = SiteMenu::forHeader('fr', 'svc');
+        $this->assertNotEmpty($entries);
+        $this->get('/fr/services')->assertOk()->assertSee('data-mega-trigger', false)->assertSee('data-mobile-menu', false);
+    }
+
+    public function test_legal_pages_use_published_admin_text(): void
+    {
+        Page::query()->create([
+            'section' => 'legal', 'slug' => 'rgpd', 'locale' => 'fr', 'title' => 'Politique de confidentialité',
+            'is_published' => true, 'published_at' => now(),
+            'content_blocks' => ['eyebrow' => 'Légal', 'lead' => 'Vos données.', 'sections' => [['heading' => 'Responsable', 'body' => '<p>Texte <strong>validé</strong> par le juriste.</p>']]],
+        ]);
+
+        $this->get('/fr/legal/confidentialite')->assertOk()
+            ->assertSee('<strong>validé</strong>', false)
+            ->assertSee('1. Responsable');
+    }
+}

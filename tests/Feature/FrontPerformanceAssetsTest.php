@@ -9,24 +9,19 @@ class FrontPerformanceAssetsTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_marketing_pages_do_not_load_home_only_landing_script(): void
+    public function test_site_pages_load_only_the_new_design_bundle(): void
     {
-        $content = $this->get('/fr/products/sms-a2p')
-            ->assertOk()
-            ->getContent();
+        $content = $this->get('/fr/services/sms')->assertOk()->getContent();
 
-        $this->assertDoesNotMatchRegularExpression('/front-page-landing-[^"\']+\.js/', $content);
+        $this->assertStringContainsString('build/assets/site-', $content);
+        $this->assertStringNotContainsString('front-pages-landing', $content);
+        $this->assertStringNotContainsString('family=Inter', $content);
     }
 
-    public function test_home_keeps_landing_script_and_front_layout_avoids_duplicate_font(): void
+    public function test_home_loads_fonts_once(): void
     {
-        $content = $this->get('/fr')
-            ->assertOk()
-            ->getContent();
+        $content = $this->get('/fr')->assertOk()->getContent();
 
-        $this->assertMatchesRegularExpression('/front-page-landing-[^"\']+\.js/', $content);
-        $this->assertMatchesRegularExpression('/front-core-[^"\']+\.css/', $content);
-        $this->assertStringNotContainsString('/assets/core-', $content);
-        $this->assertStringNotContainsString('Public+Sans', $content);
+        $this->assertSame(1, substr_count($content, 'fonts.googleapis.com/css2'));
     }
 }

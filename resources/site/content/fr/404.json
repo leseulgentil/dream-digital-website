@@ -1,0 +1,59 @@
+{
+ "title": "Cette page n’existe pas",
+ "lead": "Le lien est peut-être ancien ou mal saisi. Cherchez ce dont vous avez besoin ou choisissez une rubrique.",
+ "linksTitle": "Rubriques",
+ "links": [
+  [
+   "grid",
+   "Services",
+   "Messagerie, voix, numéros, plateformes.",
+   "/services"
+  ],
+  [
+   "op",
+   "Opérateurs",
+   "Wholesale et interconnexion.",
+   "/operateurs"
+  ],
+  [
+   "ent",
+   "Entreprises",
+   "Solutions par secteur.",
+   "/entreprises"
+  ],
+  [
+   "mob",
+   "Mobilité",
+   "eSIM Zone.",
+   "/mobilite",
+   "#0E9F6E"
+  ],
+  [
+   "tag",
+   "Tarifs",
+   "Choisir un service.",
+   "/tarifs"
+  ],
+  [
+   "pin",
+   "Contact",
+   "Nos bureaux et formulaires.",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Page introuvable",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplErreur",
+  "menu": "",
+  "title": "Page introuvable — Dream Digital"
+ }
+}

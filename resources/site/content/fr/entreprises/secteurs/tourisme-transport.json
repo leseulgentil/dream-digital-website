@@ -1,0 +1,136 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Tourisme et transport",
+  "title": "Tourisme et transport : des voyageurs informés et connectés",
+  "lead": "Confirmations de réservation, alertes de retard, assistance et eSIM pour vos voyageurs.",
+  "icon": "plane",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "eSIM Zone",
+   "WhatsApp Business"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "cal",
+   "Réservations",
+   "Confirmer et rappeler chaque réservation."
+  ],
+  [
+   "alert",
+   "Imprévus",
+   "Prévenir vite en cas de retard ou de changement."
+  ],
+  [
+   "globe",
+   "Connectivité",
+   "Des voyageurs joignables à destination."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Confirmations et alertes.",
+   "/services/sms"
+  ],
+  [
+   "mob",
+   "eSIM Zone",
+   "Data pour vos voyageurs.",
+   "/plateformes/esim-zone",
+   "#0E9F6E"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Assistance aux voyageurs.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Centre d’assistance.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Réservation",
+   "Confirmation par SMS ou WhatsApp."
+  ],
+  [
+   "Avant le départ",
+   "Proposition d’un forfait eSIM."
+  ],
+  [
+   "Pendant le voyage",
+   "Assistance joignable sur WhatsApp."
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je revendre des eSIM ?",
+   "Oui, via le programme partenaires eSIM Zone."
+  ]
+ ],
+ "band": {
+  "title": "Accompagnez vos voyageurs",
+  "text": "Parlons de vos parcours clients.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Partenaires eSIM",
+   "/mobilite/partenaires"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Tourisme et transport",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Tourisme et transport — Dream Digital"
+ }
+}

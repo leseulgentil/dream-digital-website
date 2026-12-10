@@ -1,0 +1,68 @@
+{
+ "eyebrow": "Mobilité · Forfaits eSIM",
+ "title": "Forfaits globaux",
+ "lead": "Un forfait pour voyager sur plusieurs continents.",
+ "items": [
+  {
+   "cat": "Monde",
+   "title": "Global",
+   "text": "[nombre de pays à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "route",
+   "big": "GL",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  },
+  {
+   "cat": "Monde",
+   "title": "Global Plus",
+   "text": "[nombre de pays à valider]",
+   "meta": "[prix à valider]",
+   "href": "/plateformes/esim-zone",
+   "icon": "route",
+   "big": "G+",
+   "badge": "",
+   "color": "#0E9F6E",
+   "cta": "Voir dans l’application"
+  }
+ ],
+ "band": {
+  "title": "Prêt à partir ?",
+  "text": "Les prix et l’achat se font dans l’application eSIM Zone.",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Voyageurs",
+   "/mobilite/voyageurs"
+  ]
+ },
+ "accent": "#0E9F6E",
+ "note": "Exemples de forfaits · volumes, durées et prix à valider dans l’application.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   "/mobilite"
+  ],
+  [
+   "Forfaits",
+   "/mobilite"
+  ],
+  [
+   "Forfaits globaux",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "mob",
+  "title": "Forfaits globaux — Dream Digital"
+ }
+}

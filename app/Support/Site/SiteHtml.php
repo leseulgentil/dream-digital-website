@@ -27,4 +27,20 @@ class SiteHtml
 
         return self::isHtml($text) ? app(RichTextSanitizer::class)->clean($text) : e($text);
     }
+
+    /**
+     * Texte brut multi-paragraphes (lignes vides) → paragraphes HTML échappés,
+     * sauts de ligne simples conservés. Un texte déjà en HTML est renvoyé tel quel
+     * (il sera nettoyé au rendu par inline()).
+     */
+    public static function paragraphs(?string $text): string
+    {
+        if ($text === null || trim($text) === '' || self::isHtml($text)) {
+            return (string) $text;
+        }
+
+        $paras = array_filter(array_map('trim', preg_split('/\R{2,}/u', trim($text))), fn ($p) => $p !== '');
+
+        return implode('', array_map(fn ($p) => '<p>'.nl2br(e($p), false).'</p>', $paras));
+    }
 }

@@ -156,7 +156,7 @@ class SiteContent
             'lead' => $blocks['lead'] ?? ($base['lead'] ?? null),
             'updated' => $blocks['last_updated'] ?? optional($page->updated_at)->format('d/m/Y'),
             'version' => '',
-            'secs' => array_map(fn ($s) => [$s['heading'] ?? '', [], null, null, 'html' => $s['body'] ?? ($s['body_html'] ?? '')], $blocks['sections']),
+            'secs' => array_map(fn ($s) => [$s['heading'] ?? '', [], null, null, 'html' => SiteHtml::paragraphs($s['body'] ?? ($s['body_html'] ?? ''))], $blocks['sections']),
         ]);
         if (! empty($data['crumbs']) && is_array($data['crumbs'])) {
             $data['crumbs'][array_key_last($data['crumbs'])][0] = $page->title;

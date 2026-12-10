@@ -182,4 +182,18 @@ class SiteDesignPagesTest extends TestCase
         $this->get('/fr/ressources/blog/credit-js')->assertOk()->assertSee('Photo X')->assertDontSee('javascript:alert', false);
         $this->get('/fr/ressources/blog/credit-ok')->assertOk()->assertSee('href="https://unsplash.com/photos/x"', false);
     }
+
+    public function test_plain_text_legal_body_is_split_into_paragraphs(): void
+    {
+        Page::query()->create([
+            'section' => 'legal', 'slug' => 'mentions', 'locale' => 'fr', 'title' => 'Mentions légales',
+            'is_published' => true, 'published_at' => now(),
+            'content_blocks' => ['sections' => [['heading' => 'Éditeur', 'body' => "Premier <paragraphe>.\nLigne 2.\n\nSecond paragraphe."]]],
+        ]);
+
+        $this->get('/fr/legal/mentions-legales')->assertOk()
+            ->assertSee('<p>Premier &lt;paragraphe&gt;.<br', false)
+            ->assertSee('Ligne 2.</p>', false)
+            ->assertSee('<p>Second paragraphe.</p>', false);
+    }
 }

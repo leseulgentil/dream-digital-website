@@ -2,6 +2,7 @@
 
 namespace Tests\Feature\Admin;
 
+use App\Models\CompanyProfile;
 use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\SiteImage;
@@ -11,6 +12,7 @@ use App\Services\Cms\PageContentNormalizer;
 use App\Support\SiteImages;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\File;
 use Tests\TestCase;
 
@@ -163,5 +165,98 @@ class MediaLibraryTest extends TestCase
         $this->assertSame('/img/cms/pages/a.jpg', $sections[0]['image_path']);
         $this->assertSame('Alt gras', $sections[0]['image_alt']);
         $this->assertArrayNotHasKey('image_path', $sections[1]);
+    }
+
+    public function test_media_used_as_profile_og_image_cannot_be_deleted(): void
+    {
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+        $asset = app(MediaLibrary::class)->store(UploadedFile::fake()->image('og.png'));
+        CompanyProfile::create(['country_code' => 'cd', 'locale' => 'fr', 'company_name' => 'DD', 'og_image_path' => $asset->path]);
+
+        $this->assertSame(1, app(MediaLibrary::class)->usage($asset)['total']);
+        $this->delete(route('admin.media.destroy', $asset))->assertSessionHas('error');
+        $this->assertModelExists($asset);
+    }
+
+    public function test_replacing_an_image_rewrites_page_revisions(): void
+    {
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+        $library = app(MediaLibrary::class);
+        $asset = $library->store(UploadedFile::fake()->image('rev.jpg'));
+        $oldPath = $asset->path;
+        $page = Page::create(['slug' => 'rev', 'section' => 'product', 'locale' => 'fr', 'title' => 'Rev', 'is_published' => false]);
+        DB::table('page_revisions')->insert([
+            'page_id' => $page->id, 'slug' => 'rev', 'section' => 'product', 'locale' => 'fr', 'title' => 'Rev',
+            'meta_image_path' => $oldPath, 'created_at' => now(), 'updated_at' => now(),
+        ]);
+
+        $library->replace($asset, UploadedFile::fake()->image('rev-v2.jpg'));
+
+        $this->assertSame($asset->fresh()->path, DB::table('page_revisions')->value('meta_image_path'));
+    }
+
+    public function test_upload_accepts_avif_and_rejects_svg(): void
+    {
+        $admin = User::factory()->create();
+        $avif = "\x00\x00\x00\x1cftypavif\x00\x00\x00\x00avifmif1miaf" . str_repeat("\x00", 64);
+        $svg = '<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>';
+
+        $this->actingAs($admin)->postJson(route('admin.media.store'), ['image' => $this->realUpload('photo.avif', $avif)])
+            ->assertCreated()
+            ->assertJsonPath('path', fn (string $path) => str_ends_with($path, '.avif'));
+
+        $this->actingAs($admin)->postJson(route('admin.media.store'), ['image' => $this->realUpload('logo.svg', $svg)])
+            ->assertJsonValidationErrors('image');
+        $this->actingAs($admin)->postJson(route('admin.media.store'), ['image' => $this->realUpload('logo.png', $svg)])
+            ->assertJsonValidationErrors('image');
+    }
+
+    /**
+     * Fichier téléversé dont le type est détecté à partir du contenu (et non du nom, comme UploadedFile::fake()).
+     */
+    private function realUpload(string $name, string $content): UploadedFile
+    {
+        $path = tempnam(sys_get_temp_dir(), 'upl');
+        file_put_contents($path, $content);
+
+        return new UploadedFile($path, $name, null, null, true);
+    }
+
+    public function test_updating_alt_text_flushes_site_images_cache(): void
+    {
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+        $asset = app(MediaLibrary::class)->store(UploadedFile::fake()->image('alt.jpg'), ['alt_text' => 'Ancien']);
+        SiteImage::create(['key' => 'home.alt', 'media_asset_id' => $asset->id]);
+        $this->assertSame('Ancien', SiteImages::alt('home.alt', 'fr'));
+
+        $this->put(route('admin.media.update', $asset), ['alt_text' => 'Nouveau'])->assertRedirect();
+
+        $this->assertSame('Nouveau', SiteImages::alt('home.alt', 'fr'));
+    }
+
+    public function test_media_index_paginates_and_lists_usage(): void
+    {
+        $admin = User::factory()->create();
+        $this->actingAs($admin);
+        $asset = app(MediaLibrary::class)->store(UploadedFile::fake()->image('used.jpg'));
+        SiteImage::create(['key' => 'home.used', 'label' => 'Visuel utilisé', 'media_asset_id' => $asset->id]);
+        CompanyProfile::create(['country_code' => 'cd', 'locale' => 'fr', 'company_name' => 'Profil RDC', 'og_image_path' => $asset->path]);
+
+        $response = $this->get(route('admin.media.index'))->assertOk()->assertSee('Visuel utilisé')->assertSee('Profil RDC');
+        $this->assertInstanceOf(\Illuminate\Contracts\Pagination\LengthAwarePaginator::class, $response->viewData('media'));
+    }
+
+    public function test_image_picker_offers_folder_filter(): void
+    {
+        $admin = User::factory()->create();
+        SiteImage::create(['key' => 'home.hero', 'default_path' => '/img/site/hero.webp']);
+
+        $this->actingAs($admin)->get(route('admin.site-images.index'))
+            ->assertOk()
+            ->assertSee('data-dd-media-folder', false)
+            ->assertSee("url.searchParams.set('folder', folderSelect.value)", false);
     }
 }

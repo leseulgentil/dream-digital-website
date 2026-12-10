@@ -5,6 +5,7 @@ namespace App\Services\Ai\Gateway;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
+use Throwable;
 
 /**
  * Client IA configuré pour un usage : fournisseur, clé, modèle.
@@ -12,6 +13,9 @@ use RuntimeException;
  */
 class AiClient
 {
+    /** Taille maximale d'une image générée (octets). */
+    public const MAX_IMAGE_BYTES = 15 * 1024 * 1024;
+
     public function __construct(
         public readonly string $driver,
         public readonly string $model,
@@ -28,6 +32,14 @@ class AiClient
      * @return array<string, mixed>
      */
     public function json(string $system, string $prompt, string $schemaName, array $schema, int $maxTokens = 9000, ?int $timeout = null): array
+    {
+        return $this->redacting(fn () => $this->jsonUnsafe($system, $prompt, $schemaName, $schema, $maxTokens, $timeout));
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function jsonUnsafe(string $system, string $prompt, string $schemaName, array $schema, int $maxTokens, ?int $timeout): array
     {
         $text = match ($this->driver) {
             'openai' => $this->openAiJson($system, $prompt, $schemaName, $schema, $maxTokens, $timeout),
@@ -52,11 +64,43 @@ class AiClient
      */
     public function image(string $prompt, string $format = 'landscape'): array
     {
-        return match ($this->driver) {
+        return $this->redacting(fn () => match ($this->driver) {
             'openai' => $this->openAiImage($prompt, $format),
             'gemini' => $this->geminiImage($prompt, $format),
             default => throw new RuntimeException("Le fournisseur {$this->driver} ne génère pas d'images."),
+        });
+    }
+
+    /**
+     * Vérifie que des octets forment bien une image PNG, JPEG ou WebP d'au plus
+     * 15 Mo et renvoie l'extension correspondant au type réel.
+     */
+    public static function imageExtension(string $bytes): string
+    {
+        if ($bytes === '' || strlen($bytes) > self::MAX_IMAGE_BYTES) {
+            throw new RuntimeException('Image générée vide ou trop lourde (15 Mo maximum).');
+        }
+
+        $info = @getimagesizefromstring($bytes);
+
+        return match ($info['mime'] ?? null) {
+            'image/png' => 'png',
+            'image/jpeg' => 'jpg',
+            'image/webp' => 'webp',
+            default => throw new RuntimeException('Image générée dans un format non pris en charge (PNG, JPEG ou WebP attendu).'),
         };
+    }
+
+    /**
+     * Masque la clé API dans un message (erreurs affichées ou enregistrées).
+     */
+    public function redact(string $message): string
+    {
+        if ($this->apiKey === '') {
+            return $message;
+        }
+
+        return str_replace([$this->apiKey, rawurlencode($this->apiKey), urlencode($this->apiKey)], '***', $message);
     }
 
     /**
@@ -64,24 +108,26 @@ class AiClient
      */
     public function ping(): void
     {
-        $response = match ($this->driver) {
-            'anthropic' => $this->anthropicRequest(15)->get($this->baseUrl . '/models', ['limit' => 1]),
-            'gemini' => Http::acceptJson()->timeout(15)->get($this->baseUrl . '/models', ['key' => $this->apiKey, 'pageSize' => 1]),
-            default => Http::acceptJson()->withToken($this->apiKey)->timeout(15)->get($this->baseUrl . '/models'),
-        };
+        $this->redacting(function (): void {
+            $response = match ($this->driver) {
+                'anthropic' => $this->anthropicRequest(15)->get($this->baseUrl . '/models', ['limit' => 1]),
+                // Clé en en-tête, jamais dans l'URL (elle apparaîtrait dans les messages d'erreur).
+                'gemini' => $this->request(15)->withHeaders(['x-goog-api-key' => $this->apiKey])->get($this->baseUrl . '/models', ['pageSize' => 1]),
+                default => $this->request(15)->withToken($this->apiKey)->get($this->baseUrl . '/models'),
+            };
 
-        if ($response->failed()) {
-            $message = data_get($response->json(), 'error.message') ?: 'HTTP ' . $response->status();
+            if ($response->failed() || $response->redirect()) {
+                $message = data_get($response->json(), 'error.message') ?: 'HTTP ' . $response->status();
 
-            throw new RuntimeException(is_string($message) ? $message : 'HTTP ' . $response->status());
-        }
+                throw new RuntimeException(is_string($message) ? $message : 'HTTP ' . $response->status());
+            }
+        });
     }
 
     private function openAiJson(string $system, string $prompt, string $schemaName, array $schema, int $maxTokens, ?int $timeout): string
     {
-        $response = Http::acceptJson()
+        $response = $this->request($timeout ?? $this->timeout)
             ->withToken($this->apiKey)
-            ->timeout($timeout ?? $this->timeout)
             ->post($this->baseUrl . '/responses', [
                 'model' => $this->model,
                 'instructions' => $system,
@@ -165,9 +211,8 @@ class AiClient
 
     private function geminiJson(string $system, string $prompt, array $schema, int $maxTokens, ?int $timeout): string
     {
-        $response = Http::acceptJson()
+        $response = $this->request($timeout ?? $this->timeout)
             ->withHeaders(['x-goog-api-key' => $this->apiKey])
-            ->timeout($timeout ?? $this->timeout)
             ->post($this->baseUrl . '/models/' . rawurlencode($this->model) . ':generateContent', [
                 'systemInstruction' => ['parts' => [['text' => $system]]],
                 'contents' => [['role' => 'user', 'parts' => [['text' => $prompt]]]],
@@ -198,9 +243,8 @@ class AiClient
         $system .= "\n\nReturn only one JSON object that validates against this JSON Schema:\n"
             . json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE);
 
-        $response = Http::acceptJson()
+        $response = $this->request($timeout ?? $this->timeout)
             ->withToken($this->apiKey)
-            ->timeout($timeout ?? $this->timeout)
             ->post($this->baseUrl . '/chat/completions', [
                 'model' => $this->model,
                 'messages' => [
@@ -237,7 +281,7 @@ class AiClient
             $payload['response_format'] = 'b64_json';
         }
 
-        $response = Http::acceptJson()->withToken($this->apiKey)->timeout(120)->post($this->baseUrl . '/images/generations', $payload);
+        $response = $this->request(120)->withToken($this->apiKey)->post($this->baseUrl . '/images/generations', $payload);
         $this->guard($response);
 
         $b64 = data_get($response->json(), 'data.0.b64_json');
@@ -245,7 +289,7 @@ class AiClient
             throw new RuntimeException('OpenAI n’a pas renvoyé d’image.');
         }
 
-        return ['bytes' => base64_decode($b64), 'extension' => $isGptImage ? 'webp' : 'png'];
+        return $this->decodeImage($b64, 'OpenAI');
     }
 
     private function geminiImage(string $prompt, string $format): array
@@ -256,9 +300,8 @@ class AiClient
             default => '16:9',
         };
 
-        $response = Http::acceptJson()
+        $response = $this->request(120)
             ->withHeaders(['x-goog-api-key' => $this->apiKey])
-            ->timeout(120)
             ->post($this->baseUrl . '/models/' . rawurlencode($this->model) . ':generateContent', [
                 'contents' => [['role' => 'user', 'parts' => [['text' => $prompt]]]],
                 'generationConfig' => [
@@ -272,28 +315,76 @@ class AiClient
         foreach ((array) data_get($response->json(), 'candidates.0.content.parts', []) as $part) {
             $data = data_get($part, 'inlineData.data');
             if (is_string($data) && $data !== '') {
-                $mime = (string) data_get($part, 'inlineData.mimeType', 'image/png');
-
-                return ['bytes' => base64_decode($data), 'extension' => $mime === 'image/jpeg' ? 'jpg' : ($mime === 'image/webp' ? 'webp' : 'png')];
+                return $this->decodeImage($data, 'Gemini');
             }
         }
 
         throw new RuntimeException('Gemini n’a pas renvoyé d’image.');
     }
 
+    /**
+     * @return array{bytes: string, extension: string}
+     */
+    private function decodeImage(string $b64, string $provider): array
+    {
+        if (strlen($b64) > intdiv(self::MAX_IMAGE_BYTES * 4, 3) + 4) {
+            throw new RuntimeException("{$provider} a renvoyé une image trop lourde (15 Mo maximum).");
+        }
+
+        $bytes = base64_decode($b64, true);
+        if ($bytes === false) {
+            throw new RuntimeException("{$provider} a renvoyé une image illisible.");
+        }
+
+        return ['bytes' => $bytes, 'extension' => self::imageExtension($bytes)];
+    }
+
+    /**
+     * Requête de base : JSON, délai, et aucune redirection suivie (les en-têtes
+     * d'authentification seraient renvoyés vers l'adresse de redirection).
+     */
+    private function request(int $timeout): PendingRequest
+    {
+        return Http::acceptJson()->withoutRedirecting()->timeout($timeout);
+    }
+
     private function anthropicRequest(int $timeout): PendingRequest
     {
-        return Http::acceptJson()
+        return $this->request($timeout)
             ->withHeaders([
                 'x-api-key' => $this->apiKey,
                 'anthropic-version' => '2026-10-21',
-            ])
-            ->timeout($timeout);
+            ]);
+    }
+
+    /**
+     * Exécute un appel en retirant la clé API de tout message d'erreur.
+     *
+     * @template T
+     *
+     * @param  callable(): T  $callback
+     * @return T
+     */
+    private function redacting(callable $callback): mixed
+    {
+        try {
+            return $callback();
+        } catch (Throwable $exception) {
+            $message = $this->redact($exception->getMessage());
+
+            if ($message === $exception->getMessage()) {
+                throw $exception;
+            }
+
+            // Sans exception précédente : son message contiendrait encore la clé.
+            throw new RuntimeException($message);
+        }
     }
 
     private function guard($response): void
     {
-        if ($response->failed()) {
+        // Les redirections ne sont pas suivies : les traiter comme des erreurs.
+        if ($response->failed() || $response->redirect()) {
             throw new RuntimeException(ucfirst($this->driver) . ' API returned HTTP ' . $response->status());
         }
     }

@@ -53,6 +53,12 @@
         <div class="modal-body">
           <div class="d-flex flex-wrap gap-2 mb-3">
             <input type="search" class="form-control" style="max-width: 320px" placeholder="Rechercher (nom, texte alternatif)" data-dd-media-search>
+            <select class="form-select" style="width: auto" aria-label="Filtrer par dossier" data-dd-media-folder>
+              <option value="">Tous les dossiers</option>
+              @foreach(\App\Services\Cms\MediaLibrary::FOLDERS as $folderKey => $folderLabel)
+                <option value="{{ $folderKey }}">{{ $folderLabel }}</option>
+              @endforeach
+            </select>
             <label class="btn btn-primary mb-0">
               Téléverser une nouvelle image
               <input type="file" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="d-none" data-dd-media-upload>
@@ -75,6 +81,7 @@
       var status = modalEl.querySelector('[data-dd-media-status]');
       var more = modalEl.querySelector('[data-dd-media-more]');
       var search = modalEl.querySelector('[data-dd-media-search]');
+      var folderSelect = modalEl.querySelector('[data-dd-media-folder]');
       var state = { page: 1, lastPage: 1, onSelect: null, folder: null, timer: null };
 
       function modal() { return window.bootstrap ? window.bootstrap.Modal.getOrCreateInstance(modalEl) : null; }
@@ -117,6 +124,7 @@
         var url = new URL(modalEl.dataset.libraryUrl, window.location.origin);
         url.searchParams.set('page', state.page);
         if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+        if (folderSelect.value) url.searchParams.set('folder', folderSelect.value);
         status.textContent = 'Chargement…';
         fetch(url, { headers: { 'Accept': 'application/json' } })
           .then(function (r) { return r.json(); })
@@ -135,6 +143,7 @@
       }
 
       more.addEventListener('click', function () { state.page += 1; load(false); });
+      folderSelect.addEventListener('change', function () { load(true); });
       search.addEventListener('input', function () { clearTimeout(state.timer); state.timer = setTimeout(function () { load(true); }, 300); });
       modalEl.querySelector('[data-dd-media-upload]').addEventListener('change', function (event) {
         var file = event.target.files[0];
@@ -147,6 +156,7 @@
       window.ddImagePicker = {
         open: function (options) {
           state.onSelect = options.onSelect; state.folder = options.folder || null;
+          folderSelect.value = state.folder && folderSelect.querySelector('option[value="' + state.folder + '"]') ? state.folder : '';
           load(true);
           var m = modal(); if (m) m.show();
         },

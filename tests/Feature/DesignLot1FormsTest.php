@@ -211,4 +211,99 @@ class DesignLot1FormsTest extends TestCase
             ->get(route('admin.data-deletion.index'))
             ->assertForbidden();
     }
+
+    public function test_long_referer_and_user_agent_are_truncated_safely(): void
+    {
+        $referer = 'https://www.exemple.test/fr/contact?'.str_repeat('utm=x&', 80);
+        $userAgent = str_repeat('a', 499).'é suite';
+
+        $this->withHeaders(['Referer' => $referer, 'User-Agent' => $userAgent])
+            ->postJson('/fr/forms/commercial', [
+                'full_name' => 'Exemple',
+                'company_name' => 'Exemple SARL',
+                'email' => 'exemple@exemple.test',
+                'consent' => '1',
+            ])->assertCreated();
+
+        $lead = ContactLead::query()->sole();
+
+        $this->assertSame(substr($referer, 0, 255), $lead->source_page);
+        // mb_strcut ne coupe pas au milieu du « é » (2 octets en UTF-8).
+        $this->assertSame(str_repeat('a', 499), $lead->user_agent);
+    }
+
+    public function test_data_deletion_user_agent_stays_valid_utf8(): void
+    {
+        $this->withHeaders(['User-Agent' => str_repeat('a', 499).'é suite'])
+            ->postJson('/fr/data-deletion', [
+                'full_name' => 'Exemple',
+                'email' => 'exemple@exemple.test',
+                'consent' => '1',
+            ])->assertCreated();
+
+        $userAgent = DataDeletionRequest::query()->sole()->user_agent;
+
+        $this->assertTrue(mb_check_encoding($userAgent, 'UTF-8'));
+        $this->assertSame(str_repeat('a', 499), $userAgent);
+    }
+
+    public function test_admin_can_delete_a_lead(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $lead = ContactLead::create([
+            'locale' => 'fr',
+            'full_name' => 'Exemple',
+            'email' => 'exemple@exemple.test',
+            'message' => 'Test',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.contact-leads.show', $lead))
+            ->assertOk()
+            ->assertSee(route('admin.contact-leads.destroy', $lead), false);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.contact-leads.destroy', $lead))
+            ->assertRedirect(route('admin.contact-leads.index'));
+
+        $this->assertDatabaseMissing('contact_leads', ['id' => $lead->id]);
+    }
+
+    public function test_viewer_cannot_delete_lead(): void
+    {
+        $lead = ContactLead::create([
+            'locale' => 'fr',
+            'full_name' => 'Exemple',
+            'email' => 'exemple@exemple.test',
+            'message' => 'Test',
+        ]);
+
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_VIEWER]))
+            ->delete(route('admin.contact-leads.destroy', $lead))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('contact_leads', ['id' => $lead->id]);
+    }
+
+    public function test_updating_a_closed_deletion_request_keeps_its_processor(): void
+    {
+        $firstAdmin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $secondAdmin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $item = DataDeletionRequest::create([
+            'reference' => DataDeletionRequest::generateReference(),
+            'full_name' => 'Exemple',
+            'email' => 'exemple@exemple.test',
+            'due_at' => now()->addDays(30),
+        ]);
+
+        $this->actingAs($firstAdmin)->put(route('admin.data-deletion.update', $item), [
+            'status' => DataDeletionRequest::STATUS_COMPLETED,
+        ]);
+        $this->actingAs($secondAdmin)->put(route('admin.data-deletion.update', $item), [
+            'status' => DataDeletionRequest::STATUS_COMPLETED,
+            'processing_note' => 'Note ajoutée après coup.',
+        ]);
+
+        $this->assertSame($firstAdmin->id, $item->refresh()->processed_by);
+    }
 }

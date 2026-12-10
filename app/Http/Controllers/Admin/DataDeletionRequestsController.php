@@ -49,7 +49,7 @@ class DataDeletionRequestsController extends Controller
         $deletionRequest->update([
             ...$validated,
             'processed_at' => $closing ? ($deletionRequest->processed_at ?? now()) : null,
-            'processed_by' => $closing ? $request->user()->id : null,
+            'processed_by' => $closing ? ($deletionRequest->processed_by ?? $request->user()->id) : null,
         ]);
 
         return redirect()

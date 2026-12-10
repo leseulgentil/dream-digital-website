@@ -6,10 +6,13 @@ use App\Http\Controllers\Controller;
 use App\Models\AiProvider;
 use App\Models\AiUsageSetting;
 use App\Services\Ai\Gateway\AiGateway;
+use App\Support\PublicHttpsUrl;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
+use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
 use Throwable;
 
@@ -85,7 +88,7 @@ class AiProvidersController extends Controller
                 $message = 'Connexion réussie.';
             } catch (Throwable $exception) {
                 $ok = false;
-                $message = Str::limit('Échec : ' . $exception->getMessage(), 290);
+                $message = Str::limit('Échec : ' . $client->redact($exception->getMessage()), 290);
             }
         }
 
@@ -103,6 +106,8 @@ class AiProvidersController extends Controller
         }
         $validated = $request->validate($rules);
 
+        // Tout vérifier avant d'écrire : pas d'enregistrement partiel en cas d'erreur.
+        $rows = [];
         foreach (AiUsageSetting::USAGES as $usage => $meta) {
             $providerId = data_get($validated, "usages.{$usage}.provider_id");
 
@@ -110,29 +115,58 @@ class AiProvidersController extends Controller
                 return back()->withErrors(["usages.{$usage}.provider_id" => 'Ce fournisseur ne génère pas d’images (choisissez OpenAI ou Gemini).'])->withInput();
             }
 
-            AiUsageSetting::query()->updateOrCreate(['usage' => $usage], [
+            $rows[$usage] = [
                 'ai_provider_id' => $providerId ?: null,
                 'model' => trim((string) data_get($validated, "usages.{$usage}.model")) ?: null,
-            ]);
+            ];
         }
+
+        DB::transaction(function () use ($rows): void {
+            foreach ($rows as $usage => $attributes) {
+                AiUsageSetting::query()->updateOrCreate(['usage' => $usage], $attributes);
+            }
+        });
 
         return redirect()->route('admin.ai-providers.index')->with('status', 'Choix des fournisseurs par usage enregistré.');
     }
 
     private function validated(Request $request, ?AiProvider $provider): array
     {
+        $isCompatible = $request->input('driver') === 'openai_compatible';
+
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:120'],
             'driver' => ['required', Rule::in(array_keys(AiProvider::DRIVERS))],
-            'base_url' => [Rule::requiredIf($request->input('driver') === 'openai_compatible'), 'nullable', 'url:https', 'max:300'],
+            'base_url' => $isCompatible
+                ? ['bail', 'required', 'url:https', 'max:300', function (string $attribute, mixed $value, \Closure $fail): void {
+                    if (! app(PublicHttpsUrl::class)->allows((string) $value)) {
+                        $fail('L’adresse de l’API doit être en https et pointer vers un serveur public (ni localhost, ni adresse privée ou réservée).');
+                    }
+                }]
+                : ['nullable'],
             'api_key' => [$provider ? 'nullable' : 'required', 'string', 'max:500'],
-            'text_model' => [Rule::requiredIf($request->input('driver') === 'openai_compatible'), 'nullable', 'string', 'max:120'],
+            'text_model' => [Rule::requiredIf($isCompatible), 'nullable', 'string', 'max:120'],
             'image_model' => ['nullable', 'string', 'max:120'],
             'is_active' => ['sometimes', 'boolean'],
         ]);
 
+        // L'adresse personnalisée n'a de sens que pour un fournisseur compatible OpenAI.
+        $validated['base_url'] = $isCompatible ? rtrim((string) $validated['base_url'], '/') : null;
         $validated['is_active'] = $request->boolean('is_active');
         $validated['api_key'] = trim((string) ($validated['api_key'] ?? ''));
+
+        // Changer d'adresse ou de type sans ressaisir la clé permettrait d'envoyer
+        // la clé enregistrée vers un autre serveur (bouton « Tester »).
+        $destinationChanged = $provider !== null && (
+            $validated['driver'] !== $provider->driver
+            || (string) $validated['base_url'] !== (string) $provider->base_url
+        );
+
+        if ($destinationChanged && $validated['api_key'] === '') {
+            throw ValidationException::withMessages([
+                'api_key' => 'Saisissez à nouveau la clé API : le type de fournisseur ou l’adresse de l’API a changé.',
+            ]);
+        }
 
         return $validated;
     }

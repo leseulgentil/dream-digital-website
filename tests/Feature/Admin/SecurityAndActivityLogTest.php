@@ -98,15 +98,110 @@ class SecurityAndActivityLogTest extends TestCase
     public function test_user_disables_two_factor_and_admin_can_reset_it(): void
     {
         $user = $this->userWithTwoFactor();
+        $user->forceFill(['remember_token' => 'ancien-jeton'])->save();
 
-        $this->actingAs($user)->delete(route('admin.security.two-factor.disable'), ['current_password' => 'secret-pass-123'])->assertRedirect();
+        // Le mot de passe seul ne suffit plus.
+        $this->actingAs($user)->delete(route('admin.security.two-factor.disable'), ['current_password' => 'secret-pass-123'])
+            ->assertSessionHasErrors('code');
+        $this->actingAs($user)->delete(route('admin.security.two-factor.disable'), ['current_password' => 'secret-pass-123', 'code' => '000000'])
+            ->assertSessionHasErrors('code');
+        $this->assertTrue($user->fresh()->hasTwoFactorEnabled());
+
+        $this->actingAs($user)->delete(route('admin.security.two-factor.disable'), [
+            'current_password' => 'secret-pass-123',
+            'code' => Totp::code($user->two_factor_secret, Totp::step()),
+        ])->assertRedirect()->assertSessionHasNoErrors();
         $this->assertFalse($user->fresh()->hasTwoFactorEnabled());
+        $this->assertNotSame('ancien-jeton', $user->fresh()->remember_token);
 
         $other = $this->userWithTwoFactor('other@example.com');
+        $other->forceFill(['remember_token' => 'ancien-jeton'])->save();
         $owner = User::factory()->create(['role' => User::ROLE_OWNER]);
         $this->actingAs($owner)->post(route('admin.users.reset-two-factor', $other))->assertRedirect(route('admin.users.index'));
         $this->assertFalse($other->fresh()->hasTwoFactorEnabled());
+        $this->assertNotSame('ancien-jeton', $other->fresh()->remember_token);
         $this->assertDatabaseHas('activity_logs', ['event' => 'security.two_factor_reset', 'user_id' => $owner->id]);
+    }
+
+    public function test_enable_is_refused_when_two_factor_is_already_active(): void
+    {
+        $user = $this->userWithTwoFactor();
+        $secret = $user->two_factor_secret;
+
+        $this->actingAs($user)->post(route('admin.security.two-factor.enable'), ['current_password' => 'secret-pass-123'])
+            ->assertRedirect(route('admin.security.two-factor.show'))
+            ->assertSessionHasErrors();
+
+        $this->assertTrue($user->fresh()->hasTwoFactorEnabled());
+        $this->assertSame($secret, $user->fresh()->two_factor_secret);
+    }
+
+    public function test_regenerating_recovery_codes_requires_a_second_factor(): void
+    {
+        $user = $this->userWithTwoFactor();
+        $recovery = $user->two_factor_recovery_codes[0];
+
+        $this->actingAs($user)->post(route('admin.security.two-factor.recovery-codes'), ['current_password' => 'secret-pass-123', 'code' => 'faux-code'])
+            ->assertSessionHasErrors('code');
+
+        $this->actingAs($user)->post(route('admin.security.two-factor.recovery-codes'), ['current_password' => 'secret-pass-123', 'code' => $recovery])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('two_factor_recovery_codes');
+        $this->assertNotContains($recovery, $user->fresh()->two_factor_recovery_codes);
+    }
+
+    public function test_totp_step_claim_is_atomic(): void
+    {
+        $user = $this->userWithTwoFactor();
+        $step = Totp::step();
+        $stale = User::find($user->id);
+
+        $this->assertTrue($user->claimTwoFactorStep($step));
+        // Une seconde requete chargee avant la premiere ne peut pas reutiliser le meme pas.
+        $this->assertFalse($stale->claimTwoFactorStep($step));
+        $this->assertFalse($stale->claimTwoFactorStep($step - 1));
+        $this->assertSame($step, $user->fresh()->two_factor_last_step);
+    }
+
+    public function test_two_factor_challenge_is_rate_limited_per_account(): void
+    {
+        $user = $this->userWithTwoFactor();
+        $this->post(route('login'), ['email' => $user->email, 'password' => 'secret-pass-123']);
+
+        for ($i = 0; $i < 4; $i++) {
+            $this->post(route('two-factor.challenge.store'), ['code' => '000000'])->assertSessionHasErrors('code');
+        }
+        $this->post(route('two-factor.challenge.store'), ['code' => '000000'])
+            ->assertRedirect(route('login'))
+            ->assertSessionHasErrors('email');
+        $this->assertNull(session(\App\Http\Controllers\Auth\TwoFactorChallengeController::SESSION_KEY));
+
+        // Meme avec le bon mot de passe puis le bon code, le compte reste bloque.
+        $this->post(route('login'), ['email' => $user->email, 'password' => 'secret-pass-123']);
+        $this->post(route('two-factor.challenge.store'), ['code' => Totp::code($user->two_factor_secret, Totp::step())])
+            ->assertSessionHasErrors('email');
+        $this->assertGuest();
+    }
+
+    public function test_failed_login_keeps_identifier_only_when_it_is_an_email(): void
+    {
+        // Le formulaire valide deja le format : on declenche l'evenement directement (autre guard, API...).
+        event(new \Illuminate\Auth\Events\Failed('web', null, ['email' => 'MonMotDePasse!2026', 'password' => 'x']));
+        $this->post(route('login'), ['email' => 'nobody@example.com', 'password' => 'nope']);
+
+        $descriptions = ActivityLog::query()->where('event', 'auth.login_failed')->pluck('description')->implode(' | ');
+        $this->assertStringNotContainsString('MonMotDePasse', $descriptions);
+        $this->assertStringContainsString('nobody@example.com', $descriptions);
+    }
+
+    public function test_activity_log_is_pruned_daily(): void
+    {
+        $event = collect(app(\Illuminate\Console\Scheduling\Schedule::class)->events())
+            ->first(fn ($event) => str_contains((string) $event->command, 'model:prune'));
+
+        $this->assertNotNull($event);
+        $this->assertStringContainsString('ActivityLog', (string) $event->command);
+        $this->assertSame('0 0 * * *', $event->expression);
     }
 
     public function test_failed_login_and_model_changes_are_logged_without_values(): void

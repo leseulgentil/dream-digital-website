@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\ActivityLog;
 use App\Models\Country;
 use App\Models\CompanyProfile;
 use App\Models\AiKnowledgeChunk;
@@ -408,3 +409,6 @@ Artisan::command('dd:sync-ai-web-sources', function (AiWebKnowledgeImporter $imp
 })->purpose('Synchronize due AI knowledge web sources');
 
 Schedule::command('dd:sync-ai-web-sources')->dailyAt('03:20');
+
+// Journal d'activite : purge quotidienne des entrees au-dela de la duree de conservation.
+Schedule::command('model:prune', ['--model' => [ActivityLog::class]])->daily();

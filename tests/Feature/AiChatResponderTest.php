@@ -16,6 +16,14 @@ class AiChatResponderTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // Les routes /ai-chat/* ne répondent qu'avec l'assistant local.
+        config(['dream-digital.chat.provider' => 'local']);
+    }
+
     public function test_chat_falls_back_without_published_knowledge(): void
     {
         AiChatSetting::current()->update(['enabled' => true]);

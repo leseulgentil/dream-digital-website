@@ -30,6 +30,10 @@
       </div>
     </div>
 
+    @if(session('status'))
+      <div class="col-12"><div class="alert alert-success" role="alert">{{ session('status') }}</div></div>
+    @endif
+
     <div class="col-12">
       <div class="card">
         <div class="table-responsive">

@@ -247,6 +247,44 @@ class DesignLot1FormsTest extends TestCase
         $this->assertSame(str_repeat('a', 499), $userAgent);
     }
 
+    public function test_admin_can_delete_a_lead(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $lead = ContactLead::create([
+            'locale' => 'fr',
+            'full_name' => 'Exemple',
+            'email' => 'exemple@exemple.test',
+            'message' => 'Test',
+        ]);
+
+        $this->actingAs($admin)
+            ->get(route('admin.contact-leads.show', $lead))
+            ->assertOk()
+            ->assertSee(route('admin.contact-leads.destroy', $lead), false);
+
+        $this->actingAs($admin)
+            ->delete(route('admin.contact-leads.destroy', $lead))
+            ->assertRedirect(route('admin.contact-leads.index'));
+
+        $this->assertDatabaseMissing('contact_leads', ['id' => $lead->id]);
+    }
+
+    public function test_viewer_cannot_delete_lead(): void
+    {
+        $lead = ContactLead::create([
+            'locale' => 'fr',
+            'full_name' => 'Exemple',
+            'email' => 'exemple@exemple.test',
+            'message' => 'Test',
+        ]);
+
+        $this->actingAs(User::factory()->create(['role' => User::ROLE_VIEWER]))
+            ->delete(route('admin.contact-leads.destroy', $lead))
+            ->assertForbidden();
+
+        $this->assertDatabaseHas('contact_leads', ['id' => $lead->id]);
+    }
+
     public function test_updating_a_closed_deletion_request_keeps_its_processor(): void
     {
         $firstAdmin = User::factory()->create(['role' => User::ROLE_ADMIN]);

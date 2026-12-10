@@ -73,6 +73,7 @@ class AdminMenuTest extends TestCase
             'Images du site',
             'SEO et redirections',
             'Pricing',
+            'Boîte de réception',
             'Leads',
             'Suppression des données',
             'Statut des services',

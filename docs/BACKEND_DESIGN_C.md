@@ -97,3 +97,15 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
   (trait `App\Models\Concerns\LogsActivity` sur Page, Redirect, MediaAsset, SiteImage, AiProvider, SiteSetting, User, RoleProfile,
   NavigationItem, CompanyProfile, ServiceStatus, ServiceIncident, ServicePrice). Seuls les **noms** des champs modifiés sont gardés.
   Conservation : `DD_ACTIVITY_LOG_RETENTION_DAYS` (365 j), purge par `php artisan model:prune`.
+
+## 5. Boîte de réception des demandes (PR feat/back-inbox)
+
+- **Admin > Boîte de réception** (`admin.inbox.index`) : formulaires (`contact_leads`) et suppressions des données (`data_deletion_requests`) dans une seule liste
+  (`App\Services\Inbox\Inbox`, requête UNION). Filtres : type, état (à traiter / traitées / toutes), responsable (moi / personne), recherche.
+  Chacun ne voit que ce que ses permissions autorisent (`contact_leads.view`, `data_deletion.manage`).
+- Attribution d'un responsable depuis la liste (`admin.inbox.assign`) ; nouvelle colonne `data_deletion_requests.assigned_to`, aussi sur la fiche suppression.
+- Export CSV filtré (`admin.inbox.export`, `;`, BOM Excel, formules neutralisées).
+- **Alertes e-mail** à chaque nouvelle demande (événement `created` des modèles, envoi après la réponse) : destinataires et interrupteur dans l'écran
+  (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient pas le message du visiteur, seulement un lien vers la fiche. Pas d'alerte pour le spam.
+  Il faut un `MAIL_MAILER` réel en production (aujourd'hui `log`).
+- Pour le front (tableau de bord admin) : `app(Inbox::class)->counts()` donne `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.

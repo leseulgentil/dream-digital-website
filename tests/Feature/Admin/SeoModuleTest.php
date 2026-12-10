@@ -234,4 +234,18 @@ class SeoModuleTest extends TestCase
         $viewer = User::factory()->create(['role' => User::ROLE_VIEWER]);
         $this->actingAs($viewer)->get(route('admin.seo.redirects'))->assertForbidden();
     }
+
+    public function test_global_seo_settings_apply_to_the_public_site(): void
+    {
+        SiteSettings::set([
+            'seo.title_suffix' => ' | DD-SUFFIXE',
+            'seo.google_site_verification' => 'g-verif-123',
+            'seo.bing_site_verification' => 'b-verif-456',
+        ]);
+
+        $this->get('/fr/services/sms')->assertOk()
+            ->assertSee('| DD-SUFFIXE</title>', false)
+            ->assertSee('<meta name="google-site-verification" content="g-verif-123">', false)
+            ->assertSee('<meta name="msvalidate.01" content="b-verif-456">', false);
+    }
 }

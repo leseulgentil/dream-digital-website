@@ -78,7 +78,7 @@ class SeoAdminController extends Controller
             'seo_title_suffix' => ['nullable', 'string', 'max:80'],
             'seo_default_description_fr' => ['nullable', 'string', 'max:300'],
             'seo_default_description_en' => ['nullable', 'string', 'max:300'],
-            'seo_default_og_image' => ['nullable', 'string', 'max:500', 'regex:#^(/|https://)#'],
+            'seo_default_og_image' => ['nullable', 'string', 'max:500', 'regex:#^(/(?!/)|https://)#'],
             'seo_google_site_verification' => ['nullable', 'string', 'max:120', 'regex:/^[A-Za-z0-9_\-]+$/'],
             'seo_bing_site_verification' => ['nullable', 'string', 'max:120', 'regex:/^[A-Za-z0-9_\-]+$/'],
             'seo_robots_extra' => ['nullable', 'string', 'max:3000'],

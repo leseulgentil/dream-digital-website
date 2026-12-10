@@ -5,15 +5,25 @@
 --}}
 @php
   use App\Support\Site\SiteRoutes;
+  use App\Support\SiteSettings;
 
   $locale = $locale ?? 'fr';
   $isEn = $locale === 'en';
   $seo = $seo ?? [];
   $siteName = config('dream-digital.site.company.name', 'Dream Digital');
+  // Réglages de Admin > SEO (prioritaires sur la config).
+  $titleSuffix = (string) SiteSettings::get('seo.title_suffix', '');
   $title = $seo['title'] ?? $siteName;
-  $description = $seo['description'] ?? data_get(config('dream-digital.site.meta.description_default'), $locale, '');
+  if ($titleSuffix !== '' && $title !== $siteName && ! str_ends_with($title, $titleSuffix)) {
+    $title .= $titleSuffix;
+  }
+  $description = ($seo['description'] ?? null)
+    ?: (SiteSettings::get('seo.default_description_'.$locale) ?: data_get(config('dream-digital.site.meta.description_default'), $locale, ''));
   $canonical = $seo['canonical'] ?? request()->url();
-  $image = $seo['image'] ?? (config('dream-digital.site.meta.og_image') ?: asset('img/brand/logo-dd-icon.png'));
+  $defaultImage = (string) SiteSettings::get('seo.default_og_image', '');
+  $image = $seo['image'] ?? ($defaultImage !== '' ? url($defaultImage) : (config('dream-digital.site.meta.og_image') ?: asset('img/brand/logo-dd-icon.png')));
+  $googleVerification = (string) SiteSettings::get('seo.google_site_verification', '');
+  $bingVerification = (string) SiteSettings::get('seo.bing_site_verification', '');
   $siteIndexable = filter_var(config('dream-digital.launch.public_indexable', false), FILTER_VALIDATE_BOOLEAN);
   $robots = ! $siteIndexable ? 'noindex, nofollow' : (empty($seo['noindex']) ? 'index, follow' : 'noindex, follow');
   $altHref = $altHref ?? SiteRoutes::url('/', $isEn ? 'fr' : 'en');
@@ -29,6 +39,8 @@
   <title>{{ $title }}</title>
   <meta name="description" content="{{ $description }}">
   <meta name="robots" content="{{ $robots }}">
+  @if ($googleVerification !== '')<meta name="google-site-verification" content="{{ $googleVerification }}">@endif
+  @if ($bingVerification !== '')<meta name="msvalidate.01" content="{{ $bingVerification }}">@endif
   @if (! empty($seo['keywords']))<meta name="keywords" content="{{ $seo['keywords'] }}">@endif
   <link rel="canonical" href="{{ $canonical }}">
   @if (empty($seo['noAlternates']))

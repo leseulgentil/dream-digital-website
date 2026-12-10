@@ -90,7 +90,7 @@ class SiteImages
                 }
 
                 return SiteImage::query()
-                    ->with('media:id,path')
+                    ->with('media:id,path,alt_text')
                     ->get()
                     ->mapWithKeys(fn (SiteImage $image) => [$image->key => [
                         'path' => $image->currentPath(),

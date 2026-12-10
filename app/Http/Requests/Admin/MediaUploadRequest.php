@@ -16,7 +16,7 @@ class MediaUploadRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'image' => ['required', 'image', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
+            'image' => ['required', 'file', 'mimes:jpg,jpeg,png,webp,gif,avif', 'max:8192'],
             'alt_text' => ['nullable', 'string', 'max:220'],
             'credit' => ['nullable', 'string', 'max:220'],
             'source_url' => ['nullable', 'url', 'max:500'],
@@ -27,7 +27,7 @@ class MediaUploadRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'image.image' => 'Le fichier doit être une image (JPG, PNG, WebP, GIF ou AVIF).',
+            'image.mimes' => 'Le fichier doit être une image (JPG, PNG, WebP, GIF ou AVIF).',
             'image.max' => 'L’image ne doit pas dépasser 8 Mo.',
         ];
     }

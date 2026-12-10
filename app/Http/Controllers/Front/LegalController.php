@@ -51,7 +51,10 @@ class LegalController extends Controller
         }
 
         $cfg = config("dream-digital.legal.pages.$slug");
-        if (empty($cfg)) {
+        // Les pages marquees requires_validation (textes a faire valider par
+        // un juriste) ne s'affichent jamais depuis le config : seulement une
+        // fois publiees en base depuis l'admin.
+        if (empty($cfg) || !empty($cfg['requires_validation'])) {
             return null;
         }
 
@@ -108,6 +111,7 @@ class LegalController extends Controller
         }
 
         return collect(config('dream-digital.legal.pages', []))
+            ->reject(fn ($cfg) => !empty($cfg['requires_validation']))
             ->mapWithKeys(fn ($cfg, $slug) => [$slug => [
                 'slug' => $cfg['slug'] ?? $slug,
                 'title' => $cfg['title'][$locale] ?? $cfg['title']['fr'] ?? $slug,

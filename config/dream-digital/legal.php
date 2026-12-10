@@ -183,5 +183,175 @@ return [
             ],
         ],
 
+
+        /*
+        | Pages juridiques du nouveau design et exigences Meta (WhatsApp Business,
+        | applications Facebook) : URL de politique de confidentialité (rgpd),
+        | conditions, instructions de suppression des données.
+        | « requires_validation » : jamais affichées depuis ce fichier. Le seeder
+        | les crée en brouillon « En revue » ; elles deviennent publiques quand
+        | l'admin les publie après relecture juridique.
+        */
+
+        'cgv' => [
+            'slug' => 'cgv',
+            'requires_validation' => true,
+            'title' => ['fr' => 'Conditions générales de vente', 'en' => 'Terms of sale'],
+            'eyebrow' => ['fr' => 'Information légale', 'en' => 'Legal information'],
+            'lead' => [
+                'fr' => 'Conditions applicables aux services de communication (SMS, voix, WhatsApp Business, USSD, eSIM) vendus par Dream Digital à ses clients professionnels. [à valider par un juriste]',
+                'en' => 'Terms applying to the communication services (SMS, voice, WhatsApp Business, USSD, eSIM) sold by Dream Digital to business customers. [to be validated by legal counsel]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Objet', 'en' => 'Purpose'], 'body' => [
+                    'fr' => "Les présentes conditions encadrent la commande et l'utilisation des services Dream Digital par des clients professionnels. Le contrat ou le bon de commande signé prévaut sur ces conditions en cas de différence.",
+                    'en' => 'These terms govern the ordering and use of Dream Digital services by business customers. The signed agreement or order form prevails over these terms in case of difference.',
+                ]],
+                ['heading' => ['fr' => 'Commande et activation', 'en' => 'Order and activation'], 'body' => [
+                    'fr' => "Toute commande suit une qualification (identité de l'entreprise, cas d'usage, volumes). L'activation intervient après validation du dossier et, pour la messagerie, enregistrement des expéditeurs auprès des opérateurs et de Meta. Délais : [à valider].",
+                    'en' => 'Every order follows a qualification (company identity, use case, volumes). Activation happens once the file is approved and, for messaging, after sender registration with carriers and Meta. Lead times: [to be validated].',
+                ]],
+                ['heading' => ['fr' => 'Prix, facturation et paiement', 'en' => 'Pricing, invoicing and payment'], 'body' => [
+                    'fr' => "Les prix sont ceux de la grille tarifaire ou de l'offre signée, en USD ou en monnaie locale. Modalités (prépayé, postpayé, échéances, pénalités de retard) : [à valider].",
+                    'en' => 'Prices are those of the price list or the signed offer, in USD or local currency. Terms (prepaid, postpaid, due dates, late fees): [to be validated].',
+                ]],
+                ['heading' => ['fr' => 'Obligations du client', 'en' => 'Customer obligations'], 'body' => [
+                    'fr' => "Le client respecte la politique d'utilisation acceptable et la politique de consentement à la messagerie, et reste responsable du contenu qu'il envoie.",
+                    'en' => 'The customer complies with the acceptable use policy and the messaging consent policy, and remains responsible for the content it sends.',
+                ]],
+                ['heading' => ['fr' => 'Responsabilité, suspension et résiliation', 'en' => 'Liability, suspension and termination'], 'body' => [
+                    'fr' => "Dream Digital peut suspendre un service en cas d'abus, de fraude ou de demande d'une autorité. Limitation de responsabilité, préavis et droit applicable : [à valider].",
+                    'en' => 'Dream Digital may suspend a service in case of abuse, fraud or authority request. Liability cap, notice periods and governing law: [to be validated].',
+                ]],
+            ],
+        ],
+
+        'utilisation-acceptable' => [
+            'slug' => 'utilisation-acceptable',
+            'requires_validation' => true,
+            'title' => ['fr' => "Politique d'utilisation acceptable", 'en' => 'Acceptable use policy'],
+            'eyebrow' => ['fr' => 'Information légale', 'en' => 'Legal information'],
+            'lead' => [
+                'fr' => 'Ce qui est autorisé et interdit sur les services de messagerie et de voix Dream Digital. [à valider par un juriste]',
+                'en' => 'What is allowed and forbidden on Dream Digital messaging and voice services. [to be validated by legal counsel]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Contenus interdits', 'en' => 'Prohibited content'], 'body' => [
+                    'fr' => "- Messages non sollicités (spam) ou envoyés sans consentement\n- Hameçonnage, fraude, usurpation d'identité d'une marque ou d'une administration\n- Contenus illégaux, haineux, violents ou à caractère sexuel impliquant des mineurs\n- Jeux d'argent, produits réglementés ou crypto-actifs sans autorisation\n- Toute catégorie interdite par la politique commerciale de WhatsApp Business",
+                    'en' => "- Unsolicited messages (spam) or messages sent without consent\n- Phishing, fraud, impersonation of a brand or public body\n- Illegal, hateful, violent content or sexual content involving minors\n- Gambling, regulated goods or crypto-assets without authorization\n- Any category prohibited by the WhatsApp Business commerce policy",
+                ]],
+                ['heading' => ['fr' => 'Pratiques interdites', 'en' => 'Prohibited practices'], 'body' => [
+                    'fr' => "- Contourner le filtrage des opérateurs (expéditeur trompeur, rotation de numéros)\n- Revendre le service sans accord écrit\n- Générer du trafic artificiel (AIT, appels ou SMS gonflés)",
+                    'en' => "- Bypassing carrier filtering (misleading sender, number rotation)\n- Reselling the service without written agreement\n- Generating artificial traffic (AIT, inflated calls or SMS)",
+                ]],
+                ['heading' => ['fr' => 'Contrôle et sanctions', 'en' => 'Monitoring and sanctions'], 'body' => [
+                    'fr' => 'Dream Digital peut bloquer un envoi, suspendre un compte et signaler les abus aux opérateurs et aux autorités. Signalement d’un abus : [adresse e-mail à valider].',
+                    'en' => 'Dream Digital may block traffic, suspend an account and report abuse to carriers and authorities. Abuse reports: [email address to be validated].',
+                ]],
+            ],
+        ],
+
+        'consentement-messagerie' => [
+            'slug' => 'consentement-messagerie',
+            'requires_validation' => true,
+            'title' => ['fr' => 'Consentement à la messagerie', 'en' => 'Messaging consent'],
+            'eyebrow' => ['fr' => 'SMS et WhatsApp', 'en' => 'SMS and WhatsApp'],
+            'lead' => [
+                'fr' => 'Comment nos clients recueillent l’accord des personnes avant de leur écrire par SMS ou WhatsApp, et comment ces personnes peuvent se désabonner. [à valider par un juriste]',
+                'en' => 'How our customers obtain consent before messaging people by SMS or WhatsApp, and how those people can opt out. [to be validated by legal counsel]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Accord préalable (opt-in)', 'en' => 'Prior consent (opt-in)'], 'body' => [
+                    'fr' => "Avant tout message promotionnel, la personne doit avoir accepté de recevoir des messages de l'entreprise, sur le canal concerné (SMS ou WhatsApp), de façon claire et documentée (formulaire, case à cocher, message entrant). Les messages transactionnels (code OTP, confirmation de commande) restent liés à une démarche de la personne.",
+                    'en' => 'Before any promotional message, the person must have agreed to receive messages from the business, on the relevant channel (SMS or WhatsApp), clearly and with a record (form, checkbox, inbound message). Transactional messages (OTP code, order confirmation) remain tied to an action by the person.',
+                ]],
+                ['heading' => ['fr' => 'Se désabonner', 'en' => 'Opting out'], 'body' => [
+                    'fr' => 'Chaque message promotionnel indique comment se désabonner (réponse STOP ou bouton WhatsApp). La demande est appliquée sans délai et conservée comme preuve.',
+                    'en' => 'Every promotional message explains how to opt out (reply STOP or WhatsApp button). The request is applied without delay and kept as evidence.',
+                ]],
+                ['heading' => ['fr' => 'Preuves et conservation', 'en' => 'Records and retention'], 'body' => [
+                    'fr' => 'Le client conserve la preuve du consentement (date, canal, source) et la fournit sur demande de Dream Digital, d’un opérateur ou de Meta. Durée de conservation : [à valider].',
+                    'en' => 'The customer keeps proof of consent (date, channel, source) and provides it on request from Dream Digital, a carrier or Meta. Retention period: [to be validated].',
+                ]],
+            ],
+        ],
+
+        'securite' => [
+            'slug' => 'securite',
+            'requires_validation' => true,
+            'title' => ['fr' => 'Sécurité', 'en' => 'Security'],
+            'eyebrow' => ['fr' => 'Confiance', 'en' => 'Trust'],
+            'lead' => [
+                'fr' => 'Les mesures qui protègent le site, les comptes et les données de nos clients, et comment nous signaler une faille. [à valider]',
+                'en' => 'The measures that protect the website, accounts and customer data, and how to report a vulnerability. [to be validated]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Protection des accès', 'en' => 'Access protection'], 'body' => [
+                    'fr' => "Connexions chiffrées (HTTPS), comptes d'administration protégés par double authentification, droits limités par rôle et journal des actions.",
+                    'en' => 'Encrypted connections (HTTPS), admin accounts protected by two-factor authentication, role-based permissions and an activity log.',
+                ]],
+                ['heading' => ['fr' => 'Signaler une faille', 'en' => 'Reporting a vulnerability'], 'body' => [
+                    'fr' => 'Écrivez-nous à l’adresse indiquée dans /.well-known/security.txt. Merci de ne pas exploiter la faille et de nous laisser le temps de la corriger.',
+                    'en' => 'Write to the address listed in /.well-known/security.txt. Please do not exploit the issue and give us time to fix it.',
+                ]],
+            ],
+        ],
+
+        'cookies' => [
+            'slug' => 'cookies',
+            'requires_validation' => true,
+            'title' => ['fr' => 'Politique cookies', 'en' => 'Cookie policy'],
+            'eyebrow' => ['fr' => 'Confidentialité', 'en' => 'Privacy'],
+            'lead' => [
+                'fr' => 'Les cookies déposés par le site et la manière de les gérer. [à valider]',
+                'en' => 'The cookies set by the website and how to manage them. [to be validated]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Cookies nécessaires', 'en' => 'Necessary cookies'], 'body' => [
+                    'fr' => 'Session, sécurité des formulaires, langue, pays et thème d’affichage. Ils sont indispensables et ne demandent pas d’accord.',
+                    'en' => 'Session, form security, language, country and display theme. They are required and need no consent.',
+                ]],
+                ['heading' => ['fr' => 'Chat du site', 'en' => 'Website chat'], 'body' => [
+                    'fr' => 'Le chat du site est fourni par Dialo. Les cookies et données qu’il utilise : [à valider avec Dialo].',
+                    'en' => 'The website chat is provided by Dialo. The cookies and data it uses: [to be validated with Dialo].',
+                ]],
+                ['heading' => ['fr' => 'Mesure d’audience', 'en' => 'Analytics'], 'body' => [
+                    'fr' => 'Outil de mesure d’audience et bandeau de consentement : [à valider].',
+                    'en' => 'Analytics tool and consent banner: [to be validated].',
+                ]],
+            ],
+        ],
+
+        'suppression-des-donnees' => [
+            'slug' => 'suppression-des-donnees',
+            'requires_validation' => true,
+            'title' => ['fr' => 'Suppression de vos données', 'en' => 'Deleting your data'],
+            'eyebrow' => ['fr' => 'Vos droits', 'en' => 'Your rights'],
+            'lead' => [
+                'fr' => 'Comment demander la suppression des données que Dream Digital détient sur vous, y compris les données reçues via WhatsApp ou Facebook. [à valider]',
+                'en' => 'How to ask Dream Digital to delete the data it holds about you, including data received through WhatsApp or Facebook. [to be validated]',
+            ],
+            'last_updated' => null,
+            'sections' => [
+                ['heading' => ['fr' => 'Faire la demande', 'en' => 'Making the request'], 'body' => [
+                    'fr' => "Remplissez le formulaire de cette page avec l'e-mail ou le numéro concerné. Vous recevez une référence de suivi. Vous pouvez aussi écrire à [adresse e-mail à valider] en précisant « Suppression de données ».",
+                    'en' => 'Fill in the form on this page with the email address or phone number concerned. You receive a tracking reference. You can also write to [email address to be validated] with the subject "Data deletion".',
+                ]],
+                ['heading' => ['fr' => 'Ce qui est supprimé', 'en' => 'What gets deleted'], 'body' => [
+                    'fr' => 'Vos demandes de contact, conversations et identifiants de messagerie. Les données que la loi oblige à garder (facturation, obligations des opérateurs) sont conservées pour la durée légale puis supprimées.',
+                    'en' => 'Your contact requests, conversations and messaging identifiers. Data the law requires us to keep (invoicing, carrier obligations) is kept for the legal period and then deleted.',
+                ]],
+                ['heading' => ['fr' => 'Délai', 'en' => 'Timeframe'], 'body' => [
+                    'fr' => 'La demande est traitée sous [délai à valider] jours. Vous êtes prévenu par e-mail quand elle est terminée.',
+                    'en' => 'The request is handled within [timeframe to be validated] days. You are notified by email when it is done.',
+                ]],
+            ],
+        ],
+
     ],
 ];

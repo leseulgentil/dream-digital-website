@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Page;
+use App\Support\Redirects;
+use App\Support\SiteSettings;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Schema;
 
@@ -21,6 +23,12 @@ class SeoController extends Controller
         $lines = ['User-agent: *'];
         if ($indexable) {
             $lines[] = 'Allow: /';
+            $lines[] = 'Disallow: /admin';
+            foreach (preg_split('/\r?\n/', (string) SiteSettings::get('seo.robots_extra', '')) ?: [] as $line) {
+                if (preg_match('/^(Allow|Disallow|Crawl-delay|User-agent):\s*\S/i', trim($line))) {
+                    $lines[] = trim($line);
+                }
+            }
             $lines[] = '';
             $lines[] = "Sitemap: {$base}/sitemap.xml";
         } else {
@@ -84,6 +92,16 @@ class SeoController extends Controller
             $urls[] = $blogUrl;
         }
 
+        foreach ($this->cmsPageUrls($base) as $pageUrl) {
+            $urls[] = $pageUrl;
+        }
+
+        foreach ($this->extraUrls($base, $today) as $extraUrl) {
+            $urls[] = $extraUrl;
+        }
+
+        $urls = $this->filterUrls($urls, $base);
+
         $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
         $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
         foreach ($urls as $u) {
@@ -119,6 +137,79 @@ class SeoController extends Controller
     private function isPublicIndexable(): bool
     {
         return filter_var(config('dream-digital.launch.public_indexable', false), FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
+     * Pages CMS publiées (hors blog, déjà listé) : produit, marketing, aide, légal.
+     */
+    private function cmsPageUrls(string $base): array
+    {
+        if (! Schema::hasTable('pages')) {
+            return [];
+        }
+
+        return Page::published()
+            ->whereIn('section', ['product', 'marketing', 'help', 'legal'])
+            ->whereNull('country_id')
+            ->get()
+            ->reject(fn (Page $page) => (bool) data_get($page->content_blocks, 'noindex', false))
+            ->map(fn (Page $page) => [
+                'loc' => $base . '/' . $page->locale . match ($page->section) {
+                    'product' => '/products/' . $page->slug,
+                    'legal' => '/legal/' . $page->slug,
+                    default => '/' . $page->slug,
+                },
+                'priority' => $page->section === 'legal' ? '0.3' : '0.7',
+                'changefreq' => $page->section === 'legal' ? 'yearly' : 'monthly',
+                'lastmod' => optional($page->updated_at)->toDateString() ?? now()->toDateString(),
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Chemins ajoutés par les vues du nouveau design (config) ou par l'admin (Admin > SEO).
+     */
+    private function extraUrls(string $base, string $today): array
+    {
+        $paths = array_merge(
+            (array) config('dream-digital.sitemap.paths', []),
+            preg_split('/\r?\n/', (string) SiteSettings::get('seo.sitemap_extra', '')) ?: [],
+        );
+
+        return collect($paths)
+            ->map(fn ($path) => trim((string) $path))
+            ->filter(fn (string $path) => str_starts_with($path, '/'))
+            ->map(fn (string $path) => [
+                'loc' => $base . $path,
+                'priority' => '0.7',
+                'changefreq' => 'monthly',
+                'lastmod' => $today,
+            ])
+            ->values()
+            ->all();
+    }
+
+    /**
+     * Retire doublons, URL redirigées et exclusions saisies dans l'admin.
+     */
+    private function filterUrls(array $urls, string $base): array
+    {
+        $excluded = collect(preg_split('/\r?\n/', (string) SiteSettings::get('seo.sitemap_exclude', '')) ?: [])
+            ->map(fn ($path) => Redirects::normalize((string) $path))
+            ->filter(fn (string $path) => $path !== '/' || false)
+            ->merge(Redirects::sources())
+            ->flip();
+
+        return collect($urls)
+            ->unique('loc')
+            ->reject(function (array $url) use ($excluded, $base): bool {
+                $path = Redirects::normalize(substr($url['loc'], strlen($base)) ?: '/');
+
+                return $excluded->has($path);
+            })
+            ->values()
+            ->all();
     }
 
     private function blogUrls(string $base, string $fallback): array

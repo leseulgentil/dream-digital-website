@@ -71,6 +71,7 @@ class AdminMenuTest extends TestCase
             'Blog',
             'Media CMS',
             'Images du site',
+            'SEO et redirections',
             'Pricing',
             'Leads',
             'Suppression des données',

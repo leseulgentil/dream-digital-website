@@ -20,29 +20,28 @@ class LegalPageSeeder extends Seeder
             foreach (['fr', 'en'] as $locale) {
                 $title = $cfg['title'][$locale] ?? $cfg['title']['fr'] ?? $slug;
 
+                $keys = [
+                    'slug' => $cfg['slug'] ?? $slug,
+                    'section' => 'legal',
+                    'country_id' => null,
+                    'locale' => $locale,
+                ];
+
+                if (!empty($cfg['requires_validation'])) {
+                    // Texte a valider : cree une seule fois en brouillon, jamais
+                    // ecrase ni publie par le seeder (l'equipe l'edite dans l'admin).
+                    Page::firstOrCreate($keys, $this->attributes($cfg, $locale, $title) + [
+                        'is_published' => false,
+                        'published_at' => null,
+                        'editorial_status' => Page::STATUS_IN_REVIEW,
+                        'review_notes' => 'Texte à faire valider par un juriste avant publication.',
+                    ]);
+                    continue;
+                }
+
                 Page::updateOrCreate(
-                    [
-                        'slug' => $cfg['slug'] ?? $slug,
-                        'section' => 'legal',
-                        'country_id' => null,
-                        'locale' => $locale,
-                    ],
-                    [
-                        'title' => $title,
-                        'meta_description' => $this->extractMetaDescription($cfg, $locale),
-                        'meta_image_path' => null,
-                        'content_blocks' => [
-                            'eyebrow' => $cfg['eyebrow'][$locale] ?? $cfg['eyebrow']['fr'] ?? null,
-                            'lead' => $cfg['lead'][$locale] ?? $cfg['lead']['fr'] ?? null,
-                            'last_updated' => $cfg['last_updated'] ?? null,
-                            'sections' => array_map(
-                                fn ($section) => [
-                                    'heading' => $section['heading'][$locale] ?? $section['heading']['fr'] ?? '',
-                                    'body' => $section['body'][$locale] ?? $section['body']['fr'] ?? '',
-                                ],
-                                $cfg['sections'] ?? []
-                            ),
-                        ],
+                    $keys,
+                    $this->attributes($cfg, $locale, $title) + [
                         'is_published' => true,
                         'published_at' => now(),
                     ],
@@ -51,6 +50,27 @@ class LegalPageSeeder extends Seeder
         }
 
         $this->command?->info('Legal pages seeded: ' . Page::where('section', 'legal')->count() . ' entries.');
+    }
+
+    private function attributes(array $cfg, string $locale, string $title): array
+    {
+        return [
+            'title' => $title,
+            'meta_description' => $this->extractMetaDescription($cfg, $locale),
+            'meta_image_path' => null,
+            'content_blocks' => [
+                'eyebrow' => $cfg['eyebrow'][$locale] ?? $cfg['eyebrow']['fr'] ?? null,
+                'lead' => $cfg['lead'][$locale] ?? $cfg['lead']['fr'] ?? null,
+                'last_updated' => $cfg['last_updated'] ?? null,
+                'sections' => array_map(
+                    fn ($section) => [
+                        'heading' => $section['heading'][$locale] ?? $section['heading']['fr'] ?? '',
+                        'body' => $section['body'][$locale] ?? $section['body']['fr'] ?? '',
+                    ],
+                    $cfg['sections'] ?? []
+                ),
+            ],
+        ];
     }
 
     private function extractMetaDescription(array $cfg, string $locale): ?string

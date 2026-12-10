@@ -60,3 +60,23 @@ Formats acceptés : JPG, PNG, WebP, GIF, AVIF, 8 Mo maximum (SVG refusé : risqu
 
 Génération d'articles (`POST admin.pages.generate-article`) : titre, description, sections, FAQ, texte alternatif et **`image_prompt`**. L'IA ne propose plus d'URL d'image (fini les liens Unsplash inventés).
 Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape|square|portrait`) : générée par le fournisseur d'images, rangée dans la médiathèque (dossier « IA »), renvoyée au format du sélecteur d'image. Dans l'éditeur, le bouton « Remplacer la page et générer l'image » enchaîne les deux.
+
+## 3. SEO global, redirections et pages légales (PR feat/back-seo)
+
+- **Admin > SEO et redirections** (`admin.seo.index`, permission `seo.manage` : propriétaire, admin, éditeur) :
+  audit des pages publiées (description manquante ou trop longue, titre long, mots-clés absents, image sans texte alternatif, noindex)
+  et réglages globaux stockés dans `site_settings` via `App\Support\SiteSettings` :
+  `seo.title_suffix`, `seo.default_description_fr|en`, `seo.default_og_image`, `seo.google_site_verification`,
+  `seo.bing_site_verification`, `seo.robots_extra`, `seo.sitemap_extra`, `seo.sitemap_exclude`.
+- **Redirections** (`admin.seo.redirects`) : 301, 302 ou 410, compteur de visites, import et export CSV (`,` ou `;`).
+  Refus : accueil, `/admin`, doublon, boucle sur soi-même ou A↔B, cible ni `/…` ni `https://…`.
+  Le middleware global `ApplyRedirects` les applique en GET/HEAD hors `/admin` et conserve la query string.
+- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, aide, légal, sauf noindex),
+  les chemins `config('dream-digital.sitemap.paths')` (pour les nouvelles vues du front) et `seo.sitemap_extra` ;
+  retire les sources de redirection et `seo.sitemap_exclude`. **robots.txt** : `Disallow: /admin` + lignes validées de `seo.robots_extra`.
+- **Pages légales du design** : `cgv`, `utilisation-acceptable`, `consentement-messagerie`, `securite`, `cookies`,
+  `suppression-des-donnees` ajoutées au config avec `requires_validation`. Elles ne s'affichent jamais depuis le config :
+  le seeder les crée en brouillon « En revue » (jamais écrasées ensuite) et elles deviennent visibles une fois publiées dans l'admin
+  après validation par un juriste.
+- Pour le front : `SiteSettings::get('seo.title_suffix')`, `SiteSettings::get('seo.default_og_image')` et les codes de vérification
+  sont à injecter dans le `<head>` du nouveau layout.

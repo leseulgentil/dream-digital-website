@@ -56,9 +56,12 @@ class LegalPagesTest extends TestCase
     {
         $this->seed(LegalPageSeeder::class);
 
-        $this->assertSame(6, Page::where('section', 'legal')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'fr')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'en')->count());
+        $this->assertSame(18, Page::where('section', 'legal')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'fr')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'en')->count());
+        // Les 3 pages historiques sont publiees, les 6 nouvelles restent en revue.
+        $this->assertSame(6, Page::where('section', 'legal')->where('is_published', true)->count());
+        $this->assertSame(12, Page::where('section', 'legal')->where('editorial_status', Page::STATUS_IN_REVIEW)->where('is_published', false)->count());
 
         $mentionsFr = Page::where('section', 'legal')->where('slug', 'mentions')->where('locale', 'fr')->first();
         $this->assertNotNull($mentionsFr);
@@ -124,5 +127,23 @@ class LegalPagesTest extends TestCase
             ->assertOk()
             ->assertDontSee('CGU-DRAFT-NOT-PUBLISHED')
             ->assertSee('Conditions generales');
+    }
+
+    public function test_pages_requiring_validation_are_hidden_until_published(): void
+    {
+        $this->get('/fr/legal/cgv')->assertNotFound();
+        $this->get('/fr/legal/mentions')->assertOk()->assertDontSee('/fr/legal/cgv', false);
+
+        $this->seed(LegalPageSeeder::class);
+        $this->get('/fr/legal/cgv')->assertNotFound();
+
+        Page::where('section', 'legal')->where('slug', 'cgv')->where('locale', 'fr')
+            ->update(['is_published' => true, 'published_at' => now(), 'editorial_status' => Page::STATUS_PUBLISHED]);
+        $this->get('/fr/legal/cgv')->assertOk();
+
+        // Le seeder ne republie ni n'ecrase une page en revue deja editee.
+        Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);
+        $this->seed(LegalPageSeeder::class);
+        $this->assertSame('Securite (edite)', Page::where('slug', 'securite')->where('locale', 'fr')->value('title'));
     }
 }

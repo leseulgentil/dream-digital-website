@@ -23,6 +23,17 @@
 */
 
 return [
+    /*
+     * Chemin public des pages historiques dans le nouveau design
+     * (slug en base => segment sous /{locale}/legal/). Les nouvelles pages
+     * utilisent deja leur slug public.
+     */
+    'public_slugs' => [
+        'mentions' => 'mentions-legales',
+        'cgu' => 'conditions-utilisation',
+        'rgpd' => 'confidentialite',
+    ],
+
     'pages' => [
 
         'mentions' => [
@@ -193,8 +204,8 @@ return [
         | l'admin les publie après relecture juridique.
         */
 
-        'cgv' => [
-            'slug' => 'cgv',
+        'conditions-generales-de-vente' => [
+            'slug' => 'conditions-generales-de-vente',
             'requires_validation' => true,
             'title' => ['fr' => 'Conditions générales de vente', 'en' => 'Terms of sale'],
             'eyebrow' => ['fr' => 'Information légale', 'en' => 'Legal information'],
@@ -227,8 +238,8 @@ return [
             ],
         ],
 
-        'utilisation-acceptable' => [
-            'slug' => 'utilisation-acceptable',
+        'politique-utilisation-acceptable' => [
+            'slug' => 'politique-utilisation-acceptable',
             'requires_validation' => true,
             'title' => ['fr' => "Politique d'utilisation acceptable", 'en' => 'Acceptable use policy'],
             'eyebrow' => ['fr' => 'Information légale', 'en' => 'Legal information'],

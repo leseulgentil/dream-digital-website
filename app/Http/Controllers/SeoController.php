@@ -156,7 +156,7 @@ class SeoController extends Controller
             ->map(fn (Page $page) => [
                 'loc' => $base . '/' . $page->locale . match ($page->section) {
                     'product' => '/products/' . $page->slug,
-                    'legal' => '/legal/' . $page->slug,
+                    'legal' => '/legal/' . (config('dream-digital.legal.public_slugs.' . $page->slug) ?? $page->slug),
                     default => '/' . $page->slug,
                 },
                 'priority' => $page->section === 'legal' ? '0.3' : '0.7',

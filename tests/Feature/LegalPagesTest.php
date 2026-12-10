@@ -131,15 +131,15 @@ class LegalPagesTest extends TestCase
 
     public function test_pages_requiring_validation_are_hidden_until_published(): void
     {
-        $this->get('/fr/legal/cgv')->assertNotFound();
-        $this->get('/fr/legal/mentions')->assertOk()->assertDontSee('/fr/legal/cgv', false);
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertNotFound();
+        $this->get('/fr/legal/mentions')->assertOk()->assertDontSee('/fr/legal/conditions-generales-de-vente', false);
 
         $this->seed(LegalPageSeeder::class);
-        $this->get('/fr/legal/cgv')->assertNotFound();
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertNotFound();
 
-        Page::where('section', 'legal')->where('slug', 'cgv')->where('locale', 'fr')
+        Page::where('section', 'legal')->where('slug', 'conditions-generales-de-vente')->where('locale', 'fr')
             ->update(['is_published' => true, 'published_at' => now(), 'editorial_status' => Page::STATUS_PUBLISHED]);
-        $this->get('/fr/legal/cgv')->assertOk();
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertOk();
 
         // Le seeder ne republie ni n'ecrase une page en revue deja editee.
         Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);

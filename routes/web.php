@@ -294,6 +294,9 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
     Route::put('/admin/contact-leads/{lead}', [AdminContactLeadController::class, 'update'])
         ->middleware('admin.permission:contact_leads.manage')
         ->name('admin.contact-leads.update');
+    Route::delete('/admin/contact-leads/{lead}', [AdminContactLeadController::class, 'destroy'])
+        ->middleware('admin.permission:contact_leads.manage')
+        ->name('admin.contact-leads.destroy');
 
     Route::prefix('admin/data-deletion')
         ->name('admin.data-deletion.')

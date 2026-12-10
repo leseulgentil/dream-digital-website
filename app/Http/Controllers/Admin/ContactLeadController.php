@@ -61,4 +61,17 @@ class ContactLeadController extends Controller
             ->route('admin.contact-leads.show', $lead)
             ->with('status', 'Demande mise à jour.');
     }
+
+    /**
+     * Suppression définitive d'une demande, notamment pour répondre à une
+     * demande de suppression des données.
+     */
+    public function destroy(ContactLead $lead): RedirectResponse
+    {
+        $lead->delete();
+
+        return redirect()
+            ->route('admin.contact-leads.index')
+            ->with('status', 'Demande supprimée.');
+    }
 }

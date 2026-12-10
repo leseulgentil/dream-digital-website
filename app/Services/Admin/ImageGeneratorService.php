@@ -4,6 +4,7 @@ namespace App\Services\Admin;
 
 use App\Models\AiUsageSetting;
 use App\Models\MediaAsset;
+use App\Services\Ai\Gateway\AiClient;
 use App\Services\Ai\Gateway\AiGateway;
 use App\Services\Cms\MediaLibrary;
 use Illuminate\Support\Str;
@@ -36,13 +37,12 @@ class ImageGeneratorService
 
         $image = $client->image($prompt, $format);
 
-        if (strlen($image['bytes']) < 32) {
-            throw new RuntimeException('Image générée vide.');
-        }
+        // Type et taille vérifiés sur les octets reçus ; l'extension suit le type réel.
+        $extension = AiClient::imageExtension($image['bytes']);
 
         return $this->library->storeBinary(
             $image['bytes'],
-            $image['extension'],
+            $extension,
             [
                 'alt_text' => $alt ? Str::limit($alt, 220, '') : null,
                 'credit' => 'Image générée par IA (' . ($client->providerName ?: $client->driver) . ' · ' . $client->model . ')',

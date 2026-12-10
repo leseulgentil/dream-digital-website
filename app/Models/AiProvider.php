@@ -117,6 +117,11 @@ class AiProvider extends Model
             return null;
         }
 
+        // Clé courte : le préfixe et le suffixe en dévoileraient une trop grande part.
+        if (Str::length($key) < 20) {
+            return '…' . Str::substr($key, -4);
+        }
+
         return Str::substr($key, 0, 3) . '…' . Str::substr($key, -4);
     }
 }

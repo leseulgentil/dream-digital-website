@@ -34,7 +34,7 @@
         @error('api_key')<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>
       <div class="col-md-6">
-        <label class="form-label" for="base_url">Adresse de l’API <small class="text-muted">(obligatoire pour « Compatible OpenAI »)</small></label>
+        <label class="form-label" for="base_url">Adresse de l’API <small class="text-muted">(uniquement pour « Compatible OpenAI », en https)</small></label>
         <input id="base_url" name="base_url" type="url" value="{{ old('base_url', $provider->base_url) }}" maxlength="300" class="form-control @error('base_url') is-invalid @enderror" placeholder="Par défaut selon le type">
         @error('base_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
       </div>

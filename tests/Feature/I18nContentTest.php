@@ -67,4 +67,49 @@ class I18nContentTest extends TestCase
             ->assertOk()
             ->assertSee('href="http://127.0.0.1:8888/en/carriers', false);
     }
+
+    public function test_en_menu_translates_offices_and_brands(): void
+    {
+        $this->get('/en')
+            ->assertOk()
+            ->assertSee('Côte d’Ivoire')
+            ->assertSee('WhatsApp Business')
+            ->assertDontSee('Nigeria')
+            ->assertDontSee('Notifications and customer service');
+    }
+
+    public function test_home_list_item_removed_in_admin_does_not_come_back(): void
+    {
+        $en = \App\Support\Site\SiteContent::fromFile('/', 'en');
+        $removed = $en['slides'][0]['args'][2];
+        $en['slides'][0]['args'] = array_slice($en['slides'][0]['args'], 0, 2);
+        unset($en['code_text']); // clé associative absente : complétée par la maquette
+        \App\Models\Page::create([
+            'slug' => '/', 'section' => 'site', 'country_id' => null, 'locale' => 'en', 'title' => 'Home',
+            'content_blocks' => $en, 'is_published' => true, 'published_at' => now(),
+        ]);
+
+        $this->get('/en')
+            ->assertOk()
+            ->assertSee($en['slides'][0]['args'][1])
+            ->assertDontSee($removed)
+            ->assertDontSee('Des API documentées pour vos développeurs');
+    }
+
+    public function test_home_seo_honours_noindex_and_keywords(): void
+    {
+        config(['dream-digital.launch.public_indexable' => true]);
+        $fr = \App\Support\Site\SiteContent::fromFile('/', 'fr');
+        $fr['_meta']['noindex'] = true;
+        $fr['_meta']['keywords'] = ['sms', 'voix'];
+        \App\Models\Page::create([
+            'slug' => '/', 'section' => 'site', 'country_id' => null, 'locale' => 'fr', 'title' => 'Accueil',
+            'content_blocks' => $fr, 'is_published' => true, 'published_at' => now(),
+        ]);
+
+        $this->get('/fr')
+            ->assertOk()
+            ->assertSee('<meta name="robots" content="noindex, follow">', false)
+            ->assertSee('<meta name="keywords" content="sms, voix">', false);
+    }
 }

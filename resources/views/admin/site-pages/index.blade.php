@@ -21,16 +21,15 @@
 @section('content')
   <div class="row g-6">
     <div class="col-12">
-      <div class="card">
-        <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
-          <div>
-            <h1 class="h3 mb-2">Pages du site</h1>
-            <p class="mb-0 text-muted">Modifiez les textes, images, liens et le référencement de chaque page du site, en français et en anglais. Tant qu’une page n’est pas modifiée, le site affiche le contenu de la maquette.</p>
-          </div>
-          <a href="{{ route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/_menu']) }}" class="btn btn-outline-primary align-self-start">
-            Menu principal <span class="badge {{ $badge[$menu['state']][0] }} ms-1">{{ $badge[$menu['state']][1] }}</span>
-          </a>
+      <div class="adm-page-head mb-0">
+        <div>
+          <p class="adm-eyebrow">Contenu</p>
+          <h1 class="h3 mb-1">Pages du site</h1>
+          <p class="mb-0 text-muted">Modifiez les textes, images, liens et le référencement de chaque page du site, en français et en anglais. Tant qu’une page n’est pas modifiée, le site affiche le contenu de la maquette.</p>
         </div>
+        <a href="{{ route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/_menu']) }}" class="btn btn-outline-primary">
+          Menu principal <span class="badge {{ $badge[$menu['state']][0] }} ms-1">{{ $badge[$menu['state']][1] }}</span>
+        </a>
       </div>
     </div>
 

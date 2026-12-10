@@ -80,6 +80,7 @@
  "_meta": {
   "template": "TplArticle",
   "menu": "svc",
+  "noindex": true,
   "title": "Étude de cas — Dream Digital"
  }
 }

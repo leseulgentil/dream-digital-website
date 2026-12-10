@@ -81,6 +81,7 @@
  "_meta": {
   "template": "TplArticle",
   "menu": "svc",
+  "noindex": true,
   "title": "Guide — Dream Digital"
  }
 }

@@ -203,4 +203,14 @@ class SiteDesignPagesTest extends TestCase
         $this->get('/en/legal/suppression-des-donnees')->assertStatus(301)->assertRedirect('/en/legal/data-deletion');
         $this->get('/en/platforms/dialo')->assertOk();
     }
+
+    public function test_demo_resource_articles_are_noindex(): void
+    {
+        config(['dream-digital.launch.public_indexable' => true]);
+
+        foreach (['/fr/ressources/guides/article', '/fr/ressources/etudes-de-cas/article', '/fr/ressources/aide/article', '/en/resources/help/article'] as $url) {
+            $this->get($url)->assertOk()->assertSee('<meta name="robots" content="noindex, follow"', false);
+        }
+        $this->get('/fr/ressources/guides')->assertOk()->assertSee('<meta name="robots" content="index, follow"', false);
+    }
 }

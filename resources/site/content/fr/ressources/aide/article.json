@@ -78,6 +78,7 @@
  "_meta": {
   "template": "TplArticle",
   "menu": "svc",
+  "noindex": true,
   "title": "Article d’aide — Dream Digital"
  }
 }

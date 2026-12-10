@@ -74,10 +74,10 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 - **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, aide, légal, sauf noindex),
   les chemins `config('dream-digital.sitemap.paths')` (pour les nouvelles vues du front) et `seo.sitemap_extra` ;
   retire les sources de redirection et `seo.sitemap_exclude`. **robots.txt** : `Disallow: /admin` + lignes validées de `seo.robots_extra`.
-- **Pages légales du design** (slugs du design) : `conditions-generales-de-vente`, `politique-utilisation-acceptable`, `consentement-messagerie`, `securite`, `cookies`,
-  `suppression-des-donnees` ajoutées au config avec `requires_validation`. Elles ne s'affichent jamais depuis le config :
-  le seeder les crée en brouillon « En revue » (jamais écrasées ensuite) et elles deviennent visibles une fois publiées dans l'admin
-  après validation par un juriste. Les pages historiques gardent leur slug en base (`mentions`, `cgu`, `rgpd`) ;
+- **Pages légales du design** (slugs du design) : `conditions-generales-de-vente`, `politique-utilisation-acceptable`,
+  `consentement-messagerie`, `securite`, `cookies`, `suppression-des-donnees`, dans `config/dream-digital/legal-design-pages.php`.
+  Décision de Gentil (10/12/2026) : textes de base complets, rédigés avec les données réelles de la société, **publiés** tout de suite
+  et adaptés ensuite dans l'admin. `seed_once` : le seeder les crée publiées une seule fois et n'écrase jamais les modifications de l'admin. Les pages historiques gardent leur slug en base (`mentions`, `cgu`, `rgpd`) ;
   `config('dream-digital.legal.public_slugs')` donne leur chemin public (`mentions-legales`, `conditions-utilisation`, `confidentialite`).
   Forme lue par le front : section `legal`, `content_blocks` = `eyebrow`, `lead`, `last_updated`, `sections[{heading, body (HTML)}]`.
 - Pour le front : `SiteSettings::get('seo.title_suffix')`, `SiteSettings::get('seo.default_og_image')` et les codes de vérification

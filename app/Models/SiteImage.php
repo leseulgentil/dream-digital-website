@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use App\Support\SiteImages;
 use Illuminate\Database\Eloquent\Model;
 
@@ -11,6 +12,10 @@ use Illuminate\Database\Eloquent\Model;
  */
 class SiteImage extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Image du site';
+
     protected $fillable = [
         'key',
         'label',

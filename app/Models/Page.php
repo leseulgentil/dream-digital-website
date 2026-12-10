@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class Page extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Page';
+
     public const STATUS_DRAFT = 'draft';
     public const STATUS_IN_REVIEW = 'in_review';
     public const STATUS_PUBLISHED = 'published';

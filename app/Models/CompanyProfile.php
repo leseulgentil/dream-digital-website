@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 
 class CompanyProfile extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Profil entreprise';
+
     public const LOCALES = ['fr', 'en'];
     public const ENTITY_COUNTRIES = [
         'cd' => ['label' => 'RDC', 'city' => 'Kinshasa'],

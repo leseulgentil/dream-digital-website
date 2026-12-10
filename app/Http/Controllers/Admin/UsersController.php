@@ -86,6 +86,25 @@ class UsersController extends Controller
             ->with('status', "Utilisateur desactive : {$user->email}");
     }
 
+    /** Pour un collegue qui a perdu son telephone et ses codes de secours. */
+    public function resetTwoFactor(Request $request, User $user): RedirectResponse
+    {
+        abort_unless($request->user()?->canManageUsers(), 403);
+
+        $user->forceFill([
+            'two_factor_secret' => null,
+            'two_factor_recovery_codes' => null,
+            'two_factor_confirmed_at' => null,
+            'two_factor_last_step' => null,
+        ])->save();
+
+        \App\Support\ActivityLogger::log('security.two_factor_reset', "Double authentification réinitialisée pour {$user->email}", $user);
+
+        return redirect()
+            ->route('admin.users.index')
+            ->with('status', "Double authentification réinitialisée pour {$user->email}.");
+    }
+
     public function resetPassword(Request $request, User $user): RedirectResponse
     {
         abort_unless($request->user()?->canManageUsers(), 403);

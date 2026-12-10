@@ -51,6 +51,8 @@ use App\Http\Controllers\Admin\NavigationController as AdminNavigationController
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
 use App\Http\Controllers\Admin\PricingController as AdminPricingController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
+use App\Http\Controllers\Admin\SecurityController as AdminSecurityController;
+use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
 use App\Http\Controllers\Admin\RoleProfilesController as AdminRoleProfilesController;
 use App\Http\Controllers\apps\Email;
 use App\Http\Controllers\apps\Chat;
@@ -462,6 +464,22 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::delete('/redirects/{redirect}', 'destroyRedirect')->name('redirects.destroy');
         });
 
+    // Securite du compte connecte : ouverte a tout utilisateur de l'admin.
+    Route::prefix('admin/security/two-factor')
+        ->name('admin.security.two-factor.')
+        ->controller(AdminSecurityController::class)
+        ->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::post('/', 'enable')->name('enable')->middleware('throttle:6,1');
+            Route::post('/confirm', 'confirm')->name('confirm')->middleware('throttle:10,1');
+            Route::post('/recovery-codes', 'regenerateRecoveryCodes')->name('recovery-codes')->middleware('throttle:6,1');
+            Route::delete('/', 'disable')->name('disable')->middleware('throttle:6,1');
+        });
+
+    Route::get('admin/activity-log', [AdminActivityLogController::class, 'index'])
+        ->middleware('admin.permission:activity_log.view')
+        ->name('admin.activity-log.index');
+
     Route::prefix('admin/users')
         ->name('admin.users.')
         ->controller(AdminUsersController::class)
@@ -471,6 +489,7 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::get('/create', 'create')->name('create');
             Route::post('/', 'store')->name('store');
             Route::post('/{user}/reset-password', 'resetPassword')->name('reset-password');
+            Route::post('/{user}/reset-two-factor', 'resetTwoFactor')->name('reset-two-factor');
             Route::get('/{user}/edit', 'edit')->name('edit');
             Route::put('/{user}', 'update')->name('update');
             Route::delete('/{user}', 'destroy')->name('destroy');

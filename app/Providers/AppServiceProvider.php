@@ -30,6 +30,17 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // Journal d'activite : tentatives de connexion refusees.
+        \Illuminate\Support\Facades\Event::listen(\Illuminate\Auth\Events\Failed::class, function (\Illuminate\Auth\Events\Failed $event): void {
+            \App\Support\ActivityLogger::log(
+                'auth.login_failed',
+                'Échec de connexion pour ' . \Illuminate\Support\Str::limit((string) ($event->credentials['email'] ?? '?'), 120),
+                null,
+                [],
+                $event->user?->getAuthIdentifier(),
+            );
+        });
+
         Blade::directive('price', function ($expression) {
             return "<?php echo \\App\\Helpers\\PriceFormatter::display({$expression}); ?>";
         });

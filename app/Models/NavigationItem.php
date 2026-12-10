@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 
 class NavigationItem extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Lien de navigation';
+
     public const TYPE_LINK = 'link';
     public const TYPE_DROPDOWN = 'dropdown';
     public const TYPE_MEGA_SERVICES = 'mega_services';

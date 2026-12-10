@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use App\Support\Redirects;
 use Illuminate\Database\Eloquent\Model;
 
 class Redirect extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Redirection';
+
     public const STATUS_CODES = [
         301 => '301 · définitive',
         302 => '302 · temporaire',

@@ -71,7 +71,7 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 - **Redirections** (`admin.seo.redirects`) : 301, 302 ou 410, compteur de visites, import et export CSV (`,` ou `;`).
   Refus : accueil, `/admin`, doublon, boucle sur soi-même ou A↔B, cible ni `/…` ni `https://…`.
   Le middleware global `ApplyRedirects` les applique en GET/HEAD hors `/admin` et conserve la query string.
-- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, aide, légal, sauf noindex),
+- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, légal, sauf noindex ; les pages `help` n’ont pas de route publique),
   les chemins `config('dream-digital.sitemap.paths')` (pour les nouvelles vues du front) et `seo.sitemap_extra` ;
   retire les sources de redirection et `seo.sitemap_exclude`. **robots.txt** : `Disallow: /admin` + lignes validées de `seo.robots_extra`.
 - **Pages légales du design** (slugs du design) : `conditions-generales-de-vente`, `politique-utilisation-acceptable`,

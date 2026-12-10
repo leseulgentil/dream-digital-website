@@ -51,6 +51,7 @@ use App\Http\Controllers\Admin\NavigationController as AdminNavigationController
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
 use App\Http\Controllers\Admin\PricingController as AdminPricingController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
+use App\Http\Controllers\Admin\InboxController as AdminInboxController;
 use App\Http\Controllers\Admin\SecurityController as AdminSecurityController;
 use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
 use App\Http\Controllers\Admin\RoleProfilesController as AdminRoleProfilesController;
@@ -285,6 +286,17 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
     Route::put('/admin/company-profile', [AdminCompanyProfileController::class, 'update'])
         ->middleware('admin.permission:company_profile.manage')
         ->name('admin.company-profile.update');
+    // Boite de reception unifiee (demandes + suppressions) : permissions verifiees dans le controleur.
+    Route::prefix('admin/inbox')
+        ->name('admin.inbox.')
+        ->controller(AdminInboxController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/export', 'export')->name('export')->middleware('throttle:10,1');
+            Route::put('/settings', 'updateSettings')->name('settings.update');
+            Route::put('/{kind}/{id}/assign', 'assign')->whereIn('kind', ['lead', 'deletion'])->whereNumber('id')->name('assign');
+        });
+
     Route::get('/admin/contact-leads', [AdminContactLeadController::class, 'index'])
         ->middleware('admin.permission:contact_leads.view')
         ->name('admin.contact-leads.index');

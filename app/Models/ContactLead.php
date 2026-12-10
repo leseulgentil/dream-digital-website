@@ -7,6 +7,12 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ContactLead extends Model
 {
+    protected static function booted(): void
+    {
+        // Alerte e-mail a l'equipe (Admin > Boite de reception > Alertes).
+        static::created(fn (self $item) => \App\Services\Inbox\InboxAlert::queue($item));
+    }
+
     public const STATUS_NEW = 'new';
 
     public const STATUS_QUALIFIED = 'qualified';

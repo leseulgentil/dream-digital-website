@@ -8,6 +8,12 @@ use Illuminate\Support\Str;
 
 class DataDeletionRequest extends Model
 {
+    protected static function booted(): void
+    {
+        // Alerte e-mail a l'equipe (Admin > Boite de reception > Alertes).
+        static::created(fn (self $item) => \App\Services\Inbox\InboxAlert::queue($item));
+    }
+
     public const STATUS_RECEIVED = 'received';
 
     public const STATUS_IN_PROGRESS = 'in_progress';
@@ -39,6 +45,7 @@ class DataDeletionRequest extends Model
         'due_at',
         'processed_at',
         'processed_by',
+        'assigned_to',
         'processing_note',
         'ip_hash',
         'user_agent',
@@ -63,6 +70,11 @@ class DataDeletionRequest extends Model
     public function processor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'processed_by');
+    }
+
+    public function assignee(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'assigned_to');
     }
 
     public function statusLabel(): string

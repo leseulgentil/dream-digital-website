@@ -29,7 +29,8 @@ class DataDeletionRequestsController extends Controller
     public function show(DataDeletionRequest $deletionRequest): View
     {
         return view('admin.data-deletion.show', [
-            'item' => $deletionRequest->load('processor'),
+            'item' => $deletionRequest->load(['processor', 'assignee']),
+            'assignees' => \App\Models\User::query()->where('is_active', true)->orderBy('name')->get(['id', 'name']),
             'statuses' => DataDeletionRequest::STATUSES,
             'scopeLabels' => config('dream-digital.forms.data_deletion.scope_labels', []),
         ]);
@@ -40,6 +41,7 @@ class DataDeletionRequestsController extends Controller
         $validated = $request->validate([
             'status' => ['required', Rule::in(array_keys(DataDeletionRequest::STATUSES))],
             'processing_note' => ['nullable', 'string', 'max:5000'],
+            'assigned_to' => ['nullable', 'integer', Rule::exists('users', 'id')],
         ]);
 
         $closing = in_array($validated['status'], [DataDeletionRequest::STATUS_COMPLETED, DataDeletionRequest::STATUS_REJECTED], true);

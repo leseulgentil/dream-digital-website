@@ -66,6 +66,13 @@
       "permission": "pricing.view"
     },
     {
+      "url": "admin/inbox",
+      "name": "Boîte de réception",
+      "icon": "dd-menu-icon icon-base bx bx-envelope",
+      "slug": "admin.inbox",
+      "permission": "contact_leads.view"
+    },
+    {
       "url": "admin/contact-leads",
       "name": "Leads",
       "icon": "dd-menu-icon icon-base bx bx-envelope",

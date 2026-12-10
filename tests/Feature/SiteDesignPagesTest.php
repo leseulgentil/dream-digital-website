@@ -196,4 +196,11 @@ class SiteDesignPagesTest extends TestCase
             ->assertSee('Ligne 2.</p>', false)
             ->assertSee('<p>Second paragraphe.</p>', false);
     }
+
+    public function test_english_page_with_french_segments_redirects_to_canonical_form(): void
+    {
+        $this->get('/en/plateformes/dialo')->assertStatus(301)->assertRedirect('/en/platforms/dialo');
+        $this->get('/en/legal/suppression-des-donnees')->assertStatus(301)->assertRedirect('/en/legal/data-deletion');
+        $this->get('/en/platforms/dialo')->assertOk();
+    }
 }

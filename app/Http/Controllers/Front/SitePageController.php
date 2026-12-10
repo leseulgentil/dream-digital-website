@@ -68,6 +68,12 @@ class SitePageController extends Controller
             return $slug !== null ? $this->blogArticle($locale, $slug) : $this->notFound($locale);
         }
 
+        // En anglais, les segments français (ou un mélange) ne doivent pas
+        // servir la page en double : 301 vers la forme anglaise canonique.
+        if (trim($path, '/') !== trim(SiteRoutes::localizedPath($canonical, $locale), '/')) {
+            return $this->redirectTo($canonical, $locale);
+        }
+
         $found = SiteContent::find($canonical, $locale);
         if ($found === null) {
             return $this->notFound($locale);

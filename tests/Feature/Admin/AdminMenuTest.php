@@ -19,14 +19,14 @@ class AdminMenuTest extends TestCase
 
         $this->assertStringContainsString('Tableau de bord', $menuHtml);
         $this->assertStringContainsString('Pages', $menuHtml);
-        $this->assertStringContainsString('Navigation', $menuHtml);
-        $this->assertStringContainsString('Company Profile', $menuHtml);
-        $this->assertStringContainsString('Blog', $menuHtml);
-        $this->assertStringContainsString('Media CMS', $menuHtml);
-        $this->assertStringContainsString('Tarification', $menuHtml);
-        $this->assertStringContainsString('Leads', $menuHtml);
+        $this->assertStringContainsString('Menu du site', $menuHtml);
+        $this->assertStringContainsString('Coordonnées par pays', $menuHtml);
+        $this->assertStringContainsString('Blog et ressources', $menuHtml);
+        $this->assertStringContainsString('Médias', $menuHtml);
+        $this->assertStringContainsString('Tarifs', $menuHtml);
+        $this->assertStringContainsString('Demandes de contact', $menuHtml);
         $this->assertStringContainsString('Utilisateurs', $menuHtml);
-        $this->assertStringContainsString('Profils &amp; acces', $menuHtml);
+        $this->assertStringContainsString('Profils et accès', $menuHtml);
         $this->assertStringContainsString('Voir le site', $menuHtml);
         $this->assertStringContainsString('/admin/pages', $menuHtml);
         $this->assertStringContainsString('/admin/navigation', $menuHtml);
@@ -52,9 +52,9 @@ class AdminMenuTest extends TestCase
 
         $this->assertStringNotContainsString('Utilisateurs', $menuHtml);
         $this->assertStringNotContainsString('/admin/users', $menuHtml);
-        $this->assertStringNotContainsString('Company Profile', $menuHtml);
+        $this->assertStringNotContainsString('Coordonnées par pays', $menuHtml);
         $this->assertStringNotContainsString('/admin/company-profile', $menuHtml);
-        $this->assertStringNotContainsString('Profils &amp; acces', $menuHtml);
+        $this->assertStringNotContainsString('Profils et accès', $menuHtml);
         $this->assertStringNotContainsString('/admin/role-profiles', $menuHtml);
     }
 
@@ -63,27 +63,32 @@ class AdminMenuTest extends TestCase
         $menu = json_decode(file_get_contents(base_path('resources/menu/verticalMenu.json')), true, flags: JSON_THROW_ON_ERROR);
 
         $this->assertSame([
-            'Dream Digital',
-            'Dashboard',
+            'Pilotage',
+            'Tableau de bord',
+            'Demandes',
+            'Boîte de réception',
+            'Demandes de contact',
+            'Suppression des données',
+            'Contenu',
             'Pages',
             'Pages du site',
-            'Navigation',
-            'Company Profile',
-            'Blog',
-            'Media CMS',
+            'Blog et ressources',
+            'Menu du site',
+            'Médias',
             'Images du site',
-            'SEO et redirections',
-            'Pricing',
-            'Boîte de réception',
-            'Leads',
-            'Suppression des données',
+            'Référencement',
+            'Offre',
+            'Tarifs',
             'Statut des services',
-            'Chat du site',
+            'Entreprise',
+            'Coordonnées par pays',
+            'Administration',
+            'Utilisateurs',
+            'Profils et accès',
+            'Chat du site (Dialo)',
             'Fournisseurs IA',
             'Journal d’activité',
             'Sécurité du compte',
-            'Utilisateurs',
-            'Profils & acces',
             'Public',
             'Voir le site',
         ], collect($menu['menu'])->map(fn (array $item) => $item['menuHeader'] ?? $item['name'])->all());
@@ -97,7 +102,7 @@ class AdminMenuTest extends TestCase
         $blogMenuHtml = $this->extractVerticalMenu($this->get(route('admin.pages.index', ['section' => 'blog']))->assertOk()->getContent());
 
         $this->assertSame(['Pages'], $this->activeMenuLabels($pagesMenuHtml));
-        $this->assertSame(['Blog'], $this->activeMenuLabels($blogMenuHtml));
+        $this->assertSame(['Blog et ressources'], $this->activeMenuLabels($blogMenuHtml));
     }
 
     public function test_admin_chrome_does_not_expose_unused_template_widgets(): void

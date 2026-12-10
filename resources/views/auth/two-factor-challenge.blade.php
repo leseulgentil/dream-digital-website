@@ -12,12 +12,17 @@
 
 @section('content')
   <div class="container-xxl">
-    <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-wrapper authentication-basic container-p-y adm-auth">
       <div class="authentication-inner">
         <div class="card px-sm-6 px-0">
           <div class="card-body">
-            <h4 class="mb-1 text-center">Double authentification</h4>
-            <p class="mb-6 text-center text-muted">Entrez le code à 6 chiffres affiché par votre application d’authentification.</p>
+            <a href="{{ url('/fr') }}" class="adm-auth-brand" aria-label="Dream Digital, retour au site">
+              <span class="adm-auth-mark" aria-hidden="true">DD</span>
+              <span class="adm-auth-name"><b>Dream Digital</b><span>Administration</span></span>
+            </a>
+
+            <h1 class="h4 mb-1">Double authentification</h1>
+            <p class="mb-6 text-muted">Entrez le code à 6 chiffres affiché par votre application d’authentification.</p>
 
             <form method="POST" action="{{ route('two-factor.challenge.store') }}" class="mb-4" novalidate>
               @csrf

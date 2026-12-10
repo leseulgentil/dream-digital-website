@@ -12,19 +12,17 @@
 
 @section('content')
   <div class="container-xxl">
-    <div class="authentication-wrapper authentication-basic container-p-y">
+    <div class="authentication-wrapper authentication-basic container-p-y adm-auth">
       <div class="authentication-inner">
         <div class="card px-sm-6 px-0">
           <div class="card-body">
-            <div class="dd-app-brand justify-content-center mb-4">
-              <a href="{{ url('/') }}" class="dd-app-brand-link gap-2">
-                <span class="dd-app-brand-logo demo">@include('_partials.macros')</span>
-                <span class="dd-app-brand-text demo text-heading fw-bold">Dream Digital</span>
-              </a>
-            </div>
+            <a href="{{ url('/fr') }}" class="adm-auth-brand" aria-label="Dream Digital, retour au site">
+              <span class="adm-auth-mark" aria-hidden="true">DD</span>
+              <span class="adm-auth-name"><b>Dream Digital</b><span>Administration</span></span>
+            </a>
 
-            <h4 class="mb-1 text-center">Admin Dream Digital</h4>
-            <p class="mb-6 text-center text-muted">Connectez-vous pour acceder au back-office.</p>
+            <h1 class="h4 mb-1">Connexion</h1>
+            <p class="mb-6 text-muted">Admin Dream Digital : connectez-vous pour accéder au back-office.</p>
 
             @if(session('status'))
               <div class="alert alert-info" role="alert">{{ session('status') }}</div>
@@ -34,7 +32,7 @@
               @csrf
 
               <div class="mb-6">
-                <label for="email" class="form-label">Email</label>
+                <label for="email" class="form-label">E-mail</label>
                 <input type="email" id="email" name="email" required autofocus autocomplete="username"
                   class="form-control @error('email') is-invalid @enderror"
                   value="{{ old('email') }}" placeholder="vous@dream-digital.info">
@@ -63,7 +61,7 @@
             </form>
 
             <p class="text-center mt-4 small text-muted mb-0">
-              Acces admin uniquement. Pas de creation de compte publique.
+              Accès réservé à l’équipe. Pas de création de compte publique.
             </p>
           </div>
         </div>

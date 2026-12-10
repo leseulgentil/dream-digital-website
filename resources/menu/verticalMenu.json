@@ -1,146 +1,183 @@
 {
   "menu": [
     {
-      "menuHeader": "Dream Digital"
+      "menuHeader": "Pilotage"
     },
     {
       "url": "admin",
-      "name": "Dashboard",
+      "name": "Tableau de bord",
       "icon": "dd-menu-icon icon-base bx bx-home-smile",
-      "slug": "admin.dashboard"
+      "slug": "admin.dashboard",
+      "svg": "chart"
     },
     {
-      "url": "admin/pages",
-      "name": "Pages",
-      "icon": "dd-menu-icon icon-base bx bx-file",
-      "slug": "admin.pages",
-      "permission": "pages.view"
-    },
-    {
-      "url": "admin/site-pages",
-      "name": "Pages du site",
-      "icon": "dd-menu-icon icon-base bx bx-layout",
-      "slug": "admin.site-pages",
-      "permission": "pages.view"
-    },
-    {
-      "url": "admin/navigation",
-      "name": "Navigation",
-      "icon": "dd-menu-icon icon-base bx bx-menu",
-      "slug": "admin.navigation",
-      "permission": "navigation.manage"
-    },
-    {
-      "url": "admin/company-profile",
-      "name": "Company Profile",
-      "icon": "dd-menu-icon icon-base bx bx-buildings",
-      "slug": "admin.company-profile",
-      "permission": "company_profile.manage"
-    },
-    {
-      "url": "admin/pages?section=blog",
-      "name": "Blog",
-      "icon": "dd-menu-icon icon-base bx bx-news",
-      "slug": "admin.pages",
-      "permission": "pages.view"
-    },
-    {
-      "url": "admin/media",
-      "name": "Media CMS",
-      "icon": "dd-menu-icon icon-base bx bx-image",
-      "slug": "admin.media.index",
-      "permission": "media.manage"
-    },
-    {
-      "url": "admin/site-images",
-      "name": "Images du site",
-      "icon": "dd-menu-icon icon-base bx bx-images",
-      "slug": "admin.site-images",
-      "permission": "media.manage"
-    },
-    {
-      "url": "admin/seo",
-      "name": "SEO et redirections",
-      "icon": "dd-menu-icon icon-base bx bx-search-alt",
-      "slug": "admin.seo",
-      "permission": "seo.manage"
-    },
-    {
-      "url": "admin/pricing",
-      "name": "Pricing",
-      "icon": "dd-menu-icon icon-base bx bx-purchase-tag-alt",
-      "slug": "admin.pricing",
-      "permission": "pricing.view"
+      "menuHeader": "Demandes"
     },
     {
       "url": "admin/inbox",
       "name": "Boîte de réception",
       "icon": "dd-menu-icon icon-base bx bx-envelope",
       "slug": "admin.inbox",
-      "permission": "contact_leads.view"
+      "permission": "contact_leads.view",
+      "svg": "mail",
+      "count": "open_leads"
     },
     {
       "url": "admin/contact-leads",
-      "name": "Leads",
+      "name": "Demandes de contact",
       "icon": "dd-menu-icon icon-base bx bx-envelope",
       "slug": "admin.contact-leads",
-      "permission": "contact_leads.view"
+      "permission": "contact_leads.view",
+      "svg": "inbox"
     },
     {
       "url": "admin/data-deletion",
       "name": "Suppression des données",
       "icon": "dd-menu-icon icon-base bx bx-shield-x",
       "slug": "admin.data-deletion",
-      "permission": "data_deletion.manage"
+      "permission": "data_deletion.manage",
+      "svg": "trash",
+      "count": "open_deletions"
+    },
+    {
+      "menuHeader": "Contenu"
+    },
+    {
+      "url": "admin/pages",
+      "name": "Pages",
+      "icon": "dd-menu-icon icon-base bx bx-file",
+      "slug": "admin.pages",
+      "permission": "pages.view",
+      "svg": "doc"
+    },
+    {
+      "url": "admin/site-pages",
+      "name": "Pages du site",
+      "icon": "dd-menu-icon icon-base bx bx-layout",
+      "slug": "admin.site-pages",
+      "permission": "pages.view",
+      "svg": "doc"
+    },
+    {
+      "url": "admin/pages?section=blog",
+      "name": "Blog et ressources",
+      "icon": "dd-menu-icon icon-base bx bx-news",
+      "slug": "admin.pages",
+      "permission": "pages.view",
+      "svg": "book"
+    },
+    {
+      "url": "admin/navigation",
+      "name": "Menu du site",
+      "icon": "dd-menu-icon icon-base bx bx-menu",
+      "slug": "admin.navigation",
+      "permission": "navigation.manage",
+      "svg": "list"
+    },
+    {
+      "url": "admin/media",
+      "name": "Médias",
+      "icon": "dd-menu-icon icon-base bx bx-image",
+      "slug": "admin.media.index",
+      "permission": "media.manage",
+      "svg": "layers"
+    },
+    {
+      "url": "admin/site-images",
+      "name": "Images du site",
+      "icon": "dd-menu-icon icon-base bx bx-images",
+      "slug": "admin.site-images",
+      "permission": "media.manage",
+      "svg": "image"
+    },
+    {
+      "url": "admin/seo",
+      "name": "Référencement",
+      "icon": "dd-menu-icon icon-base bx bx-search-alt",
+      "slug": "admin.seo",
+      "permission": "seo.manage",
+      "svg": "search"
+    },
+    {
+      "menuHeader": "Offre"
+    },
+    {
+      "url": "admin/pricing",
+      "name": "Tarifs",
+      "icon": "dd-menu-icon icon-base bx bx-purchase-tag-alt",
+      "slug": "admin.pricing",
+      "permission": "pricing.view",
+      "svg": "tag"
     },
     {
       "url": "admin/service-status",
       "name": "Statut des services",
       "icon": "dd-menu-icon icon-base bx bx-pulse",
       "slug": "admin.service-status",
-      "permission": "service_status.manage"
+      "permission": "service_status.manage",
+      "svg": "pulse"
     },
     {
-      "url": "admin/site-chat",
-      "name": "Chat du site",
-      "icon": "dd-menu-icon icon-base bx bx-message-rounded-dots",
-      "slug": "admin.site-chat",
-      "permission": "site_chat.manage"
+      "menuHeader": "Entreprise"
     },
     {
-      "url": "admin/ai-providers",
-      "name": "Fournisseurs IA",
-      "icon": "dd-menu-icon icon-base bx bx-chip",
-      "slug": "admin.ai-providers",
-      "permission": "ai_providers.manage"
+      "url": "admin/company-profile",
+      "name": "Coordonnées par pays",
+      "icon": "dd-menu-icon icon-base bx bx-buildings",
+      "slug": "admin.company-profile",
+      "permission": "company_profile.manage",
+      "svg": "pin"
     },
     {
-      "url": "admin/activity-log",
-      "name": "Journal d’activité",
-      "icon": "dd-menu-icon icon-base bx bx-history",
-      "slug": "admin.activity-log",
-      "permission": "activity_log.view"
-    },
-    {
-      "url": "admin/security/two-factor",
-      "name": "Sécurité du compte",
-      "icon": "dd-menu-icon icon-base bx bx-lock-alt",
-      "slug": "admin.security",
-      "permission": "admin.access"
+      "menuHeader": "Administration"
     },
     {
       "url": "admin/users",
       "name": "Utilisateurs",
       "icon": "dd-menu-icon icon-base bx bx-user",
       "slug": "admin.users",
-      "permission": "users.manage"
+      "permission": "users.manage",
+      "svg": "users"
     },
     {
       "url": "admin/role-profiles",
-      "name": "Profils & acces",
+      "name": "Profils et accès",
       "icon": "dd-menu-icon icon-base bx bx-shield-quarter",
       "slug": "admin.role-profiles",
-      "permission": "profiles.manage"
+      "permission": "profiles.manage",
+      "svg": "shield"
+    },
+    {
+      "url": "admin/site-chat",
+      "name": "Chat du site (Dialo)",
+      "icon": "dd-menu-icon icon-base bx bx-message-rounded-dots",
+      "slug": "admin.site-chat",
+      "permission": "site_chat.manage",
+      "svg": "wa"
+    },
+    {
+      "url": "admin/ai-providers",
+      "name": "Fournisseurs IA",
+      "icon": "dd-menu-icon icon-base bx bx-chip",
+      "slug": "admin.ai-providers",
+      "permission": "ai_providers.manage",
+      "svg": "star"
+    },
+    {
+      "url": "admin/activity-log",
+      "name": "Journal d’activité",
+      "icon": "dd-menu-icon icon-base bx bx-history",
+      "slug": "admin.activity-log",
+      "permission": "activity_log.view",
+      "svg": "clock"
+    },
+    {
+      "url": "admin/security/two-factor",
+      "name": "Sécurité du compte",
+      "icon": "dd-menu-icon icon-base bx bx-lock-alt",
+      "slug": "admin.security",
+      "permission": "admin.access",
+      "svg": "lock"
     },
     {
       "menuHeader": "Public"
@@ -150,7 +187,8 @@
       "name": "Voir le site",
       "icon": "dd-menu-icon icon-base bx bx-world",
       "slug": "front.localized.home",
-      "target": "_blank"
+      "target": "_blank",
+      "svg": "eye"
     }
   ]
 }

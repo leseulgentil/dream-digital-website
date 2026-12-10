@@ -67,7 +67,7 @@ class ContactLeadTest extends TestCase
 
         $this->get(route('admin.contact-leads.index'))
             ->assertOk()
-            ->assertSee('Leads')
+            ->assertSee('Demandes de contact')
             ->assertSee('Grace Mbala')
             ->assertSee('Acme Fintech')
             ->assertSee('sms');

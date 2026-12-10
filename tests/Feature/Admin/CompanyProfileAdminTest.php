@@ -18,7 +18,7 @@ class CompanyProfileAdminTest extends TestCase
 
         $this->get(route('admin.company-profile.edit'))
             ->assertOk()
-            ->assertSee('Company Profile')
+            ->assertSee('Coordonnées par pays')
             ->assertSee('DREAM DIGITAL')
             ->assertSee('WhatsApp')
             ->assertSee('Adresse publique')

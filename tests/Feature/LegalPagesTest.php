@@ -59,9 +59,8 @@ class LegalPagesTest extends TestCase
         $this->assertSame(18, Page::where('section', 'legal')->count());
         $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'fr')->count());
         $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'en')->count());
-        // Les 3 pages historiques sont publiees, les 6 nouvelles restent en revue.
-        $this->assertSame(6, Page::where('section', 'legal')->where('is_published', true)->count());
-        $this->assertSame(12, Page::where('section', 'legal')->where('editorial_status', Page::STATUS_IN_REVIEW)->where('is_published', false)->count());
+        // Les 9 pages sont publiees (6 nouvelles = textes de base du 10/12/2026).
+        $this->assertSame(18, Page::where('section', 'legal')->where('is_published', true)->count());
 
         $mentionsFr = Page::where('section', 'legal')->where('slug', 'mentions')->where('locale', 'fr')->first();
         $this->assertNotNull($mentionsFr);
@@ -129,19 +128,16 @@ class LegalPagesTest extends TestCase
             ->assertSee('Conditions generales');
     }
 
-    public function test_pages_requiring_validation_are_hidden_until_published(): void
+    public function test_design_legal_pages_are_published_and_never_overwritten(): void
     {
-        $this->get('/fr/legal/conditions-generales-de-vente')->assertNotFound();
-        $this->get('/fr/legal/mentions')->assertOk()->assertDontSee('/fr/legal/conditions-generales-de-vente', false);
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertOk()->assertSee('Conditions générales de vente');
+        $this->get('/en/legal/cookies')->assertOk()->assertSee('Cookie policy');
 
         $this->seed(LegalPageSeeder::class);
-        $this->get('/fr/legal/conditions-generales-de-vente')->assertNotFound();
+        $this->get('/fr/legal/securite')->assertOk()->assertSee('security@dream-digital.info');
+        $this->get('/fr/legal/mentions')->assertOk()->assertSee('/fr/legal/consentement-messagerie', false);
 
-        Page::where('section', 'legal')->where('slug', 'conditions-generales-de-vente')->where('locale', 'fr')
-            ->update(['is_published' => true, 'published_at' => now(), 'editorial_status' => Page::STATUS_PUBLISHED]);
-        $this->get('/fr/legal/conditions-generales-de-vente')->assertOk();
-
-        // Le seeder ne republie ni n'ecrase une page en revue deja editee.
+        // Le seeder n'ecrase pas un texte modifie dans l'admin.
         Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);
         $this->seed(LegalPageSeeder::class);
         $this->assertSame('Securite (edite)', Page::where('slug', 'securite')->where('locale', 'fr')->value('title'));

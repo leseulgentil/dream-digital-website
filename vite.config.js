@@ -60,6 +60,7 @@ const publicFrontInputs = [
 const productionInputs = [
   ...publicFrontInputs,
   'resources/css/app.css',
+  'resources/css/admin-design.css',
   'resources/js/app.js',
   'resources/assets/vendor/scss/core.scss',
   'resources/assets/vendor/libs/perfect-scrollbar/perfect-scrollbar.scss',
@@ -77,6 +78,7 @@ const productionInputs = [
 
 const fullTemplateInputs = [
   'resources/css/app.css',
+  'resources/css/admin-design.css',
   'resources/assets/css/demo.css',
   'resources/js/app.js',
   ...pageJsFiles,

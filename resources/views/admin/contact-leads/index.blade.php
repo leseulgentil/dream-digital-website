@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Demandes -- Admin Dream Digital')
+@section('title', 'Demandes de contact -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">
@@ -8,7 +8,7 @@
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>
-            <h1 class="h3 mb-2">Leads</h1>
+            <h1 class="h3 mb-2">Demandes de contact</h1>
             <p class="mb-0 text-muted">Demandes entrantes depuis les formulaires publics Dream Digital (contact, commercial, support, interconnexion, demande de tarif).</p>
           </div>
           <form method="GET" action="{{ route('admin.contact-leads.index') }}" class="d-flex flex-wrap gap-2 align-self-start">

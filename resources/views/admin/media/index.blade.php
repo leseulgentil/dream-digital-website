@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Media -- Admin Dream Digital')
+@section('title', 'Médias -- Admin Dream Digital')
 
 @section('content')
   <div class="row g-6">

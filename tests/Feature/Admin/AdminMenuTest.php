@@ -17,13 +17,13 @@ class AdminMenuTest extends TestCase
         $response = $this->get(route('admin.dashboard'))->assertOk();
         $menuHtml = $this->extractVerticalMenu($response->getContent());
 
-        $this->assertStringContainsString('Dashboard', $menuHtml);
+        $this->assertStringContainsString('Tableau de bord', $menuHtml);
         $this->assertStringContainsString('Pages', $menuHtml);
         $this->assertStringContainsString('Navigation', $menuHtml);
         $this->assertStringContainsString('Company Profile', $menuHtml);
         $this->assertStringContainsString('Blog', $menuHtml);
         $this->assertStringContainsString('Media CMS', $menuHtml);
-        $this->assertStringContainsString('Pricing', $menuHtml);
+        $this->assertStringContainsString('Tarification', $menuHtml);
         $this->assertStringContainsString('Leads', $menuHtml);
         $this->assertStringContainsString('Utilisateurs', $menuHtml);
         $this->assertStringContainsString('Profils &amp; acces', $menuHtml);

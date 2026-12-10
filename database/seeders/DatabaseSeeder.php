@@ -25,6 +25,7 @@ class DatabaseSeeder extends Seeder
             RoleProfileSeeder::class,
             AiCoreKnowledgeSeeder::class,
             AiWebSourceSeeder::class,
+            ServiceStatusSeeder::class,
             AdminUserSeeder::class,
         ]);
     }

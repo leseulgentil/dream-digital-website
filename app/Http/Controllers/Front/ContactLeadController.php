@@ -19,7 +19,7 @@ class ContactLeadController extends Controller
             'company_name' => ['nullable', 'string', 'max:190'],
             'email' => ['required', 'email:rfc', 'max:190'],
             'phone' => ['nullable', 'string', 'max:80'],
-            'service_interest' => ['nullable', Rule::in(['sms', 'voice', 'esim', 'did', 'sip', 'dialo', 'other'])],
+            'service_interest' => ['nullable', Rule::in(config('dream-digital.forms.services', []))],
             'monthly_volume' => ['nullable', 'string', 'max:80'],
             'message' => ['required', 'string', 'max:3000'],
             'website' => ['nullable', 'string', 'max:255'],

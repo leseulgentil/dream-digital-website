@@ -32,6 +32,11 @@ use App\Http\Controllers\Front\ContactLeadController;
 use App\Http\Controllers\Front\MarketingPageController;
 use App\Http\Controllers\Admin\CompanyProfileController as AdminCompanyProfileController;
 use App\Http\Controllers\Admin\ContactLeadController as AdminContactLeadController;
+use App\Http\Controllers\Admin\DataDeletionRequestsController as AdminDataDeletionRequestsController;
+use App\Http\Controllers\Admin\ServiceStatusController as AdminServiceStatusController;
+use App\Http\Controllers\Front\DataDeletionRequestController;
+use App\Http\Controllers\Front\FormSubmissionController;
+use App\Http\Controllers\Front\ServiceStatusController;
 use App\Http\Controllers\Admin\AiChatSettingsController as AdminAiChatSettingsController;
 use App\Http\Controllers\Admin\AiConversationsController as AdminAiConversationsController;
 use App\Http\Controllers\Admin\AiImportController as AdminAiImportController;
@@ -231,6 +236,20 @@ Route::post('/{locale}/contact', [ContactLeadController::class, 'store'])
   ->middleware('throttle:8,1')
   ->name('front.contact-leads.store');
 
+// Formulaires typés du nouveau design (commercial, support, interconnexion, tarif).
+Route::post('/{locale}/forms/{form}', [FormSubmissionController::class, 'store'])
+  ->whereIn('locale', ['fr', 'en'])
+  ->where('form', '[a-z-]+')
+  ->middleware('throttle:8,1')
+  ->name('front.forms.store');
+Route::post('/{locale}/data-deletion', [DataDeletionRequestController::class, 'store'])
+  ->whereIn('locale', ['fr', 'en'])
+  ->middleware('throttle:5,1')
+  ->name('front.data-deletion.store');
+Route::get('/api/status', [ServiceStatusController::class, 'index'])
+  ->middleware('throttle:60,1')
+  ->name('front.service-status');
+
 Route::get('/{page}', [MarketingPageController::class, 'show'])
   ->whereIn('page', ['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact'])
   ->name('front.page');
@@ -266,6 +285,35 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
     Route::get('/admin/contact-leads', [AdminContactLeadController::class, 'index'])
         ->middleware('admin.permission:contact_leads.view')
         ->name('admin.contact-leads.index');
+    Route::get('/admin/contact-leads/{lead}', [AdminContactLeadController::class, 'show'])
+        ->middleware('admin.permission:contact_leads.view')
+        ->name('admin.contact-leads.show');
+    Route::put('/admin/contact-leads/{lead}', [AdminContactLeadController::class, 'update'])
+        ->middleware('admin.permission:contact_leads.manage')
+        ->name('admin.contact-leads.update');
+
+    Route::prefix('admin/data-deletion')
+        ->name('admin.data-deletion.')
+        ->controller(AdminDataDeletionRequestsController::class)
+        ->middleware('admin.permission:data_deletion.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/{deletionRequest}', 'show')->name('show');
+            Route::put('/{deletionRequest}', 'update')->name('update');
+        });
+
+    Route::prefix('admin/service-status')
+        ->name('admin.service-status.')
+        ->controller(AdminServiceStatusController::class)
+        ->middleware('admin.permission:service_status.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/services/{service}', 'updateService')->name('services.update');
+            Route::get('/incidents/create', 'createIncident')->name('incidents.create');
+            Route::post('/incidents', 'storeIncident')->name('incidents.store');
+            Route::get('/incidents/{incident}/edit', 'editIncident')->name('incidents.edit');
+            Route::put('/incidents/{incident}', 'updateIncident')->name('incidents.update');
+        });
 
     Route::prefix('admin/pricing')->name('admin.pricing.')->controller(AdminPricingController::class)->group(function () {
         Route::get('/', 'index')->middleware('admin.permission:pricing.view')->name('index');

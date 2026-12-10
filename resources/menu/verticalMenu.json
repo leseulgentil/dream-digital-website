@@ -59,6 +59,20 @@
       "permission": "contact_leads.view"
     },
     {
+      "url": "admin/data-deletion",
+      "name": "Suppression des données",
+      "icon": "dd-menu-icon icon-base bx bx-shield-x",
+      "slug": "admin.data-deletion",
+      "permission": "data_deletion.manage"
+    },
+    {
+      "url": "admin/service-status",
+      "name": "Statut des services",
+      "icon": "dd-menu-icon icon-base bx bx-pulse",
+      "slug": "admin.service-status",
+      "permission": "service_status.manage"
+    },
+    {
       "url": "admin/ai/conversations",
       "name": "Assistant IA",
       "icon": "dd-menu-icon icon-base bx bx-message-rounded-dots",

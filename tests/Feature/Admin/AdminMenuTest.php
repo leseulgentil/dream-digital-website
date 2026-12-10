@@ -72,6 +72,8 @@ class AdminMenuTest extends TestCase
             'Media CMS',
             'Pricing',
             'Leads',
+            'Suppression des données',
+            'Statut des services',
             'Assistant IA',
             'Base IA',
             'Utilisateurs',

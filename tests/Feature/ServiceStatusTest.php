@@ -96,4 +96,47 @@ class ServiceStatusTest extends TestCase
             ->get(route('admin.service-status.index'))
             ->assertForbidden();
     }
+
+    public function test_incidents_of_hidden_services_are_not_exposed(): void
+    {
+        $hidden = ServiceStatus::create(['key' => 'smpp', 'name_fr' => 'SMPP', 'name_en' => 'SMPP', 'is_public' => false]);
+
+        ServiceIncident::create([
+            'service_status_id' => $hidden->id,
+            'title_fr' => 'Incident sur un service interne',
+            'started_at' => now()->subHour(),
+            'is_published' => true,
+        ]);
+
+        $this->getJson('/api/status')
+            ->assertOk()
+            ->assertJsonCount(0, 'incidents');
+    }
+
+    public function test_reopening_an_incident_clears_resolved_at(): void
+    {
+        $admin = User::factory()->create(['role' => User::ROLE_ADMIN]);
+        $service = ServiceStatus::create(['key' => 'sms-api', 'name_fr' => 'API SMS', 'name_en' => 'SMS API']);
+        $incident = ServiceIncident::create([
+            'service_status_id' => $service->id,
+            'title_fr' => 'Retards de livraison',
+            'status' => 'resolved',
+            'started_at' => now()->subHours(3),
+            'resolved_at' => now()->subHour(),
+            'is_published' => true,
+        ]);
+
+        $this->actingAs($admin)
+            ->put(route('admin.service-status.incidents.update', $incident), [
+                'service_status_id' => $service->id,
+                'title_fr' => 'Retards de livraison',
+                'severity' => 'minor',
+                'status' => 'investigating',
+                'started_at' => now()->subHours(3)->format('Y-m-d\TH:i'),
+                'resolved_at' => now()->subHour()->format('Y-m-d\TH:i'),
+                'is_published' => '1',
+            ])->assertRedirect(route('admin.service-status.index'));
+
+        $this->assertNull($incident->refresh()->resolved_at);
+    }
 }

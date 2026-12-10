@@ -105,9 +105,9 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 - **Admin > Boîte de réception** (`admin.inbox.index`) : formulaires (`contact_leads`) et suppressions des données (`data_deletion_requests`) dans une seule liste
   (`App\Services\Inbox\Inbox`, requête UNION). Filtres : type, état (à traiter / traitées / toutes), responsable (moi / personne), recherche.
   Chacun ne voit que ce que ses permissions autorisent (`contact_leads.view`, `data_deletion.manage`).
-- Attribution d'un responsable depuis la liste (`admin.inbox.assign`) ; nouvelle colonne `data_deletion_requests.assigned_to`, aussi sur la fiche suppression.
+- Attribution d'un responsable depuis la liste (`admin.inbox.assign`, liste affichée seulement si l'on peut gérer ce type ; responsable actif et autorisé à voir ce type) ; nouvelle colonne `data_deletion_requests.assigned_to`, aussi sur la fiche suppression.
 - Export CSV filtré (`admin.inbox.export`, `;`, BOM Excel, formules neutralisées).
 - **Alertes e-mail** à chaque nouvelle demande (événement `created` des modèles, envoi après la réponse) : destinataires et interrupteur dans l'écran
-  (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient pas le message du visiteur, seulement un lien vers la fiche. Pas d'alerte pour le spam.
+  (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient aucune saisie du visiteur (ni message, ni nom, ni entreprise), seulement le type de demande et un lien vers la fiche. Pas d'alerte pour le spam.
   Il faut un `MAIL_MAILER` réel en production (aujourd'hui `log`).
-- Pour le front (tableau de bord admin) : `app(Inbox::class)->counts()` donne `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.
+- Pour le front (tableau de bord admin) : `app(Inbox::class)->counts($user)` (défaut : utilisateur connecté) donne, limités à ce que l'utilisateur peut voir (0 sinon), `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.

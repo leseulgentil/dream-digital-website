@@ -108,16 +108,20 @@
                   </td>
                   <td>{{ \App\Services\Inbox\Inbox::statusLabel($item->kind, $item->status) }}</td>
                   <td style="min-width: 180px">
-                    <form method="POST" action="{{ route('admin.inbox.assign', [$item->kind, $item->id]) }}">
-                      @csrf
-                      @method('PUT')
-                      <select name="assigned_to" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Responsable">
-                        <option value="">Personne</option>
-                        @foreach($users as $u)
-                          <option value="{{ $u->id }}" @selected((int) $item->assigned_to === $u->id)>{{ $u->name }}</option>
-                        @endforeach
-                      </select>
-                    </form>
+                    @if($canAssign[$item->kind] ?? false)
+                      <form method="POST" action="{{ route('admin.inbox.assign', [$item->kind, $item->id]) }}">
+                        @csrf
+                        @method('PUT')
+                        <select name="assigned_to" class="form-select form-select-sm" onchange="this.form.submit()" aria-label="Responsable">
+                          <option value="">Personne</option>
+                          @foreach($assignees[$item->kind] ?? [] as $u)
+                            <option value="{{ $u->id }}" @selected((int) $item->assigned_to === $u->id)>{{ $u->name }}</option>
+                          @endforeach
+                        </select>
+                      </form>
+                    @else
+                      <span class="small">{{ $item->assigned_to ? ($userNames[$item->assigned_to] ?? '—') : 'Personne' }}</span>
+                    @endif
                   </td>
                   <td><a href="{{ $url }}" class="btn btn-sm btn-outline-primary">Ouvrir</a></td>
                 </tr>

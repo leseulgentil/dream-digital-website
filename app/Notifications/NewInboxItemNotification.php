@@ -10,8 +10,10 @@ use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
 
 /**
- * Alerte interne : une nouvelle demande est arrivee. Volontairement sans le
- * message du visiteur (donnees personnelles) : le lien ouvre la fiche dans l'admin.
+ * Alerte interne : une nouvelle demande est arrivee. Volontairement sans aucune
+ * saisie du visiteur (message, nom, entreprise : donnees personnelles, et texte
+ * interprete en Markdown par le mail, donc lien cliquable injectable) : seulement
+ * le type de demande et le lien qui ouvre la fiche dans l'admin.
  */
 class NewInboxItemNotification extends Notification
 {
@@ -44,7 +46,6 @@ class NewInboxItemNotification extends Notification
             ->subject('[Dream Digital] Nouvelle demande : ' . $lead->formLabel('fr'))
             ->line('Une nouvelle demande vient d’arriver depuis le site.')
             ->line('Formulaire : ' . $lead->formLabel('fr'))
-            ->line('Contact : ' . $lead->full_name . ($lead->company_name ? ' (' . $lead->company_name . ')' : ''))
             ->action('Ouvrir la demande', route('admin.contact-leads.show', $lead));
     }
 }

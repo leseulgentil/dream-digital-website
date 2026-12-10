@@ -4,6 +4,8 @@ namespace App\Services\Inbox;
 
 use App\Models\ContactLead;
 use App\Models\DataDeletionRequest;
+use App\Models\RoleProfile;
+use App\Models\User;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Pagination\LengthAwarePaginator;
 use Illuminate\Support\Facades\DB;
@@ -117,22 +119,44 @@ class Inbox
     }
 
     /**
-     * Compteurs pour l'admin (menu, tableau de bord du nouveau design).
+     * Compteurs pour l'admin (menu, tableau de bord du nouveau design), limites
+     * a ce que l'utilisateur a le droit de voir (0 sinon).
      *
      * @return array{new_leads: int, open_leads: int, unassigned: int, open_deletions: int, overdue_deletions: int}
      */
-    public function counts(): array
+    public function counts(?User $user = null): array
     {
+        $user ??= auth()->user();
+        $canSeeLeads = $user instanceof User && $user->hasPermission(RoleProfile::PERMISSION_CONTACT_LEADS_VIEW);
+        $canSeeDeletions = $user instanceof User && $user->hasPermission(RoleProfile::PERMISSION_DATA_DELETION_MANAGE);
+
+        $openLeads = ContactLead::query()->whereIn('status', self::OPEN_STATUSES);
         $openDeletions = DataDeletionRequest::query()->whereIn('status', [DataDeletionRequest::STATUS_RECEIVED, DataDeletionRequest::STATUS_IN_PROGRESS]);
 
         return [
-            'new_leads' => ContactLead::query()->where('status', ContactLead::STATUS_NEW)->count(),
-            'open_leads' => ContactLead::query()->whereIn('status', self::OPEN_STATUSES)->count(),
-            'unassigned' => ContactLead::query()->whereIn('status', self::OPEN_STATUSES)->whereNull('assigned_to')->count()
-                + (clone $openDeletions)->whereNull('assigned_to')->count(),
-            'open_deletions' => (clone $openDeletions)->count(),
-            'overdue_deletions' => (clone $openDeletions)->whereNotNull('due_at')->where('due_at', '<', now())->count(),
+            'new_leads' => $canSeeLeads ? ContactLead::query()->where('status', ContactLead::STATUS_NEW)->count() : 0,
+            'open_leads' => $canSeeLeads ? (clone $openLeads)->count() : 0,
+            'unassigned' => ($canSeeLeads ? (clone $openLeads)->whereNull('assigned_to')->count() : 0)
+                + ($canSeeDeletions ? (clone $openDeletions)->whereNull('assigned_to')->count() : 0),
+            'open_deletions' => $canSeeDeletions ? (clone $openDeletions)->count() : 0,
+            'overdue_deletions' => $canSeeDeletions ? (clone $openDeletions)->whereNotNull('due_at')->where('due_at', '<', now())->count() : 0,
         ];
+    }
+
+    /** Permission qu'un responsable doit avoir pour voir ce type de demande. */
+    public static function viewPermission(string $kind): string
+    {
+        return $kind === self::KIND_DELETION
+            ? RoleProfile::PERMISSION_DATA_DELETION_MANAGE
+            : RoleProfile::PERMISSION_CONTACT_LEADS_VIEW;
+    }
+
+    /** Permission requise pour attribuer ce type de demande. */
+    public static function managePermission(string $kind): string
+    {
+        return $kind === self::KIND_DELETION
+            ? RoleProfile::PERMISSION_DATA_DELETION_MANAGE
+            : RoleProfile::PERMISSION_CONTACT_LEADS_MANAGE;
     }
 
     public static function statusLabel(string $kind, string $status): string

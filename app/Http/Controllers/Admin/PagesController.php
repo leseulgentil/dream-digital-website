@@ -290,6 +290,8 @@ class PagesController extends Controller
             'content_blocks' => array_merge($existingBlocks, [
                 'seo_title' => $validated['seo_title'] ?? null,
                 'eyebrow' => $validated['eyebrow'] ?? null,
+                'hero_image_path' => $validated['hero_image_path'] ?? null,
+                'hero_image_alt' => $validated['hero_image_alt'] ?? null,
                 'lead' => $validated['lead'] ?? null,
                 'author' => $validated['author'] ?? null,
                 'reading_time' => $validated['reading_time'] ?? null,

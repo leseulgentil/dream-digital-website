@@ -9,6 +9,7 @@ class MediaAsset extends Model
     protected $fillable = [
         'path',
         'filename',
+        'folder',
         'mime_type',
         'size_bytes',
         'width',

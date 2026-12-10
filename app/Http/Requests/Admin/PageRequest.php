@@ -26,7 +26,9 @@ class PageRequest extends FormRequest
             'title' => ['required', 'string', 'max:200'],
             'seo_title' => ['nullable', 'string', 'max:220'],
             'meta_description' => ['nullable', 'string', 'max:500'],
-            'meta_image_path' => ['nullable', 'string', 'max:500'],
+            'meta_image_path' => ['nullable', 'string', 'max:500', 'regex:#^(/|https://)#'],
+            'hero_image_path' => ['nullable', 'string', 'max:500', 'regex:#^(/|https://)#'],
+            'hero_image_alt' => ['nullable', 'string', 'max:220'],
             'image_file' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:4096'],
             'eyebrow' => ['nullable', 'string', 'max:200'],
             'lead' => ['nullable', 'string'],
@@ -182,6 +184,8 @@ class PageRequest extends FormRequest
     {
         return [
             'slug.regex' => 'Le slug ne doit contenir que des lettres minuscules, chiffres et tirets.',
+            'meta_image_path.regex' => 'L’image doit venir de la médiathèque (chemin /img/...) ou d’une adresse https.',
+            'hero_image_path.regex' => 'L’image doit venir de la médiathèque (chemin /img/...) ou d’une adresse https.',
         ];
     }
 

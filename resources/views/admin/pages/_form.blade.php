@@ -199,20 +199,14 @@
     @error('last_updated')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
 
-  <div class="col-md-4">
-    <label class="form-label" for="meta_image_path">Image OG / Blog <small class="text-muted">(URL ou chemin public/...)</small></label>
-    <input type="text" id="meta_image_path" name="meta_image_path" maxlength="500" class="form-control @error('meta_image_path') is-invalid @enderror" value="{{ old('meta_image_path', $page->meta_image_path) }}" placeholder="/img/og/mentions.png">
-    @error('meta_image_path')<div class="invalid-feedback">{{ $message }}</div>@enderror
-    @if($page->meta_image_path)
-      <small class="text-muted d-block text-truncate mt-1">{{ $page->meta_image_path }}</small>
-    @endif
+  <div class="col-md-6">
+    <x-admin.image-picker name="meta_image_path" :value="$page->meta_image_path" label="Image principale (partage, blog)" folder="{{ $page->section === 'blog' ? 'blog' : 'pages' }}"
+      help="Choisissez une image de la médiathèque ou téléversez-en une : elle reste remplaçable." />
   </div>
 
-  <div class="col-md-4">
-    <label class="form-label" for="image_file">Uploader une image locale</label>
-    <input type="file" id="image_file" name="image_file" accept="image/jpeg,image/png,image/webp" class="form-control @error('image_file') is-invalid @enderror">
-    @error('image_file')<div class="invalid-feedback">{{ $message }}</div>@enderror
-    <small class="text-muted">JPG, PNG ou WebP. Remplace le champ image si un fichier est choisi.</small>
+  <div class="col-md-6">
+    <x-admin.image-picker name="hero_image_path" :value="$blocks['hero_image_path'] ?? null" label="Image du bandeau (hero)" folder="pages"
+      alt-name="hero_image_alt" :alt-value="$blocks['hero_image_alt'] ?? null" />
   </div>
 
   <div class="col-md-4">

@@ -48,7 +48,7 @@ class MediaInlineUploadTest extends TestCase
         ])->assertUnprocessable();
 
         $this->postJson(route('admin.media.store'), [
-            'image' => UploadedFile::fake()->image('huge.jpg')->size(5121),
+            'image' => UploadedFile::fake()->image('huge.jpg')->size(8193),
         ])->assertUnprocessable();
     }
 

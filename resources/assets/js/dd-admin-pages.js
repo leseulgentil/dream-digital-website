@@ -80,8 +80,23 @@
       input.click();
     });
 
+  const insertInlineImage = media => {
+    const range = editor.getSelection(true);
+    editor.insertEmbed(range.index, 'image', media.path, 'user');
+    editor.setSelection(range.index + 1, 0, 'silent');
+    queueJsonSync();
+  };
+
   const uploadInlineImage = async () => {
-    if (!form?.dataset.mediaUploadUrl || !editor) return;
+    if (!editor) return;
+
+    // Médiathèque partagée (composant x-admin.image-picker) : choisir ou téléverser.
+    if (window.ddImagePicker) {
+      window.ddImagePicker.open({ folder: 'pages', onSelect: insertInlineImage });
+      return;
+    }
+
+    if (!form?.dataset.mediaUploadUrl) return;
 
     const file = await pickImageFile();
     if (!file) return;
@@ -103,11 +118,7 @@
       return;
     }
 
-    const media = await response.json();
-    const range = editor.getSelection(true);
-    editor.insertEmbed(range.index, 'image', media.path, 'user');
-    editor.setSelection(range.index + 1, 0, 'silent');
-    queueJsonSync();
+    insertInlineImage(await response.json());
   };
 
   const editorToSections = () => {

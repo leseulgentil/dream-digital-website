@@ -1,0 +1,50 @@
+# Back-end du nouveau design (proposition C)
+
+Ce document liste ce que le back-end expose aux vues du nouveau design.
+Chaque section correspond à une PR brouillon thématique.
+
+## 1. Médiathèque et images remplaçables
+
+### Images du site public
+
+Toute image affichée par une vue publique peut devenir remplaçable depuis
+**Admin > Images du site**, sans migration ni configuration :
+
+```blade
+@php($hero = \App\Support\SiteImages::class)
+<img src="{{ $hero::url('home.hero', '/img/site/home-hero.webp', 'Accueil · visuel principal') }}"
+     alt="{{ $hero::alt('home.hero', app()->getLocale(), 'Réseau télécom en Afrique') }}">
+```
+
+- 1er argument : clé stable `rubrique.element` (minuscules, chiffres, `.`, `-`, `_`).
+  La partie avant le premier point sert de groupe dans l'admin.
+- 2e argument : image d'origine (fichier du dépôt), utilisée tant que personne ne la remplace.
+- 3e argument : libellé affiché dans l'admin.
+- La clé est enregistrée au premier affichage : elle apparaît alors dans l'admin.
+- `SiteImages::alt()` renvoie le texte alternatif FR/EN saisi dans l'admin, sinon celui de la médiathèque, sinon la valeur par défaut.
+
+### Pages CMS
+
+- `content_blocks.hero_image_path` / `hero_image_alt` : image du bandeau.
+- `meta_image_path` : image de partage / couverture d'article.
+- `content_blocks.sections[].image_path` / `image_alt` : image de section (chemin de la médiathèque uniquement).
+- Les images insérées dans le texte riche (`body_html`) passent par la médiathèque.
+
+### Admin
+
+| Route | Rôle |
+| --- | --- |
+| `GET admin.media.index` | Médiathèque (filtre dossier, recherche, téléversement, remplacement) |
+| `GET admin.media.library` | JSON paginé pour le sélecteur (`q`, `folder`, `per_page`) |
+| `POST admin.media.store` | Téléversement (JSON si `Accept: application/json`) |
+| `POST admin.media.replace` | Remplace le fichier en gardant l'id ; met à jour pages, images du site et profils |
+| `GET admin.site-images.index` / `PUT update` / `POST reset` | Emplacements d'images du site |
+
+Composant Blade pour tout formulaire admin :
+
+```blade
+<x-admin.image-picker name="meta_image_path" :value="$page->meta_image_path" label="Image" folder="blog"
+  alt-name="image_alt" :alt-value="$alt" />
+```
+
+Formats acceptés : JPG, PNG, WebP, GIF, AVIF, 8 Mo maximum (SVG refusé : risque de script).

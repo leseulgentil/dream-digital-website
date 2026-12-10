@@ -6,10 +6,11 @@
 |--------------------------------------------------------------------------
 |
 | Décision du 10/12/2026 : le chat public est le module « Chat du site » de
-| Dialo, installé par un script. L'assistant IA local (RAG) n'est plus
-| affiché sur le site ; son code sera retiré dans une PR séparée.
+| Dialo, installé par un script. L'assistant IA local (RAG) a été retiré
+| (ses tables sont conservées). Les réglages de Admin > Chat du site
+| priment sur ces valeurs .env.
 |
-| provider : "dialo" (par défaut), "local" (ancien assistant IA) ou "none".
+| provider : "dialo" (par défaut) ou "none".
 | Le script Dialo n'est injecté que si DD_DIALO_CHAT_SCRIPT_URL et
 | DD_DIALO_CHAT_SITE_KEY sont renseignés (valeurs fournies par Dialo,
 | page « Chat du site > Installation »).

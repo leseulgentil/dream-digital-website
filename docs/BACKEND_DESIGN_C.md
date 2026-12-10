@@ -109,3 +109,13 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
   (`inbox.alert_emails`, `inbox.alert_enabled`), défaut `DD_INBOX_ALERT_EMAILS`. Le mail ne contient pas le message du visiteur, seulement un lien vers la fiche. Pas d'alerte pour le spam.
   Il faut un `MAIL_MAILER` réel en production (aujourd'hui `log`).
 - Pour le front (tableau de bord admin) : `app(Inbox::class)->counts()` donne `new_leads`, `open_leads`, `unassigned`, `open_deletions`, `overdue_deletions`.
+
+## 6. Chat Dialo à la place de l'assistant IA local (PR feat/back-dialo)
+
+- **Admin > Chat du site** (`admin.site-chat.edit`, permission `site_chat.manage` : propriétaire et admin, car le réglage injecte un script sur tout le site) :
+  choix Dialo / aucun, adresse du script (`https://` obligatoire), clé du site (`data-site`), hôtes CSP par directive (`https://` ou `wss://`, sans chemin).
+  Stocké dans `site_settings` (`chat.provider`, `chat.dialo.script_url`, `chat.dialo.site_key`, `chat.dialo.csp.*`) ; ces valeurs priment sur le `.env`.
+- `App\Support\SiteChat` lit l'admin puis le `.env` ; `SecurityHeaders` ajoute les hôtes CSP seulement quand le chat est actif.
+- **Assistant IA local (RAG) retiré** : contrôleurs, modèles, services (retriever, embeddings, import web eSIM Zone), widget JS/CSS, écrans « Assistant IA » et « Base IA »,
+  commandes `dd:ai-embed-knowledge` et `dd:sync-ai-web-sources`, seeders et variables `.env` associées.
+  **Les tables `ai_chat_*` et `ai_knowledge_*` sont conservées** (aucune donnée supprimée). Les permissions `ai_chat.*` et `ai_knowledge.*` sont retirées des profils.

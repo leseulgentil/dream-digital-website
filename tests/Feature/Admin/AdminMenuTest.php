@@ -77,6 +77,7 @@ class AdminMenuTest extends TestCase
             'Statut des services',
             'Assistant IA',
             'Base IA',
+            'Fournisseurs IA',
             'Utilisateurs',
             'Profils & acces',
             'Public',

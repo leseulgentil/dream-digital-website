@@ -41,6 +41,8 @@ class RoleProfile extends Model
 
     public const PERMISSION_AI_KNOWLEDGE_MANAGE = 'ai_knowledge.manage';
 
+    public const PERMISSION_AI_PROVIDERS_MANAGE = 'ai_providers.manage';
+
     public const PERMISSION_USERS_MANAGE = 'users.manage';
 
     public const PERMISSION_PROFILES_MANAGE = 'profiles.manage';
@@ -79,6 +81,7 @@ class RoleProfile extends Model
             self::PERMISSION_AI_CHAT_MANAGE => 'Assistant IA - parametres',
             self::PERMISSION_AI_KNOWLEDGE_VIEW => 'Base IA - lecture',
             self::PERMISSION_AI_KNOWLEDGE_MANAGE => 'Base IA - edition',
+            self::PERMISSION_AI_PROVIDERS_MANAGE => 'Fournisseurs IA et clés',
             self::PERMISSION_USERS_MANAGE => 'Utilisateurs',
             self::PERMISSION_PROFILES_MANAGE => 'Profils & acces',
         ];
@@ -106,6 +109,7 @@ class RoleProfile extends Model
                 self::PERMISSION_AI_CHAT_MANAGE,
                 self::PERMISSION_AI_KNOWLEDGE_VIEW,
                 self::PERMISSION_AI_KNOWLEDGE_MANAGE,
+                self::PERMISSION_AI_PROVIDERS_MANAGE,
                 self::PERMISSION_USERS_MANAGE,
             ],
             User::ROLE_EDITOR => [

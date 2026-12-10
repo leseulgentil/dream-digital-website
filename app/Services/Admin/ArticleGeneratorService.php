@@ -2,7 +2,9 @@
 
 namespace App\Services\Admin;
 
-use Illuminate\Support\Facades\Http;
+use App\Models\AiUsageSetting;
+use App\Services\Ai\Gateway\AiClient;
+use App\Services\Ai\Gateway\AiGateway;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -15,44 +17,58 @@ class ArticleGeneratorService
         return $this->generateWithMetadata($input)['articles'];
     }
 
+    public function __construct(private readonly AiGateway $gateway)
+    {
+    }
+
     public function generateWithMetadata(array $input): array
     {
         $normalized = $this->normalizeInput($input);
-        $provider = $this->provider();
+        $client = $this->gateway->client(AiUsageSetting::ARTICLE_GENERATION);
 
-        if ($provider === 'openai' && blank(config('services.openai.api_key'))) {
-            return $this->fallbackResult($normalized, 'missing_api_key');
-        }
-
-        if ($provider === 'openai') {
-            try {
-                return [
-                    'articles' => $this->generateWithOpenAi($normalized),
-                    'provider' => 'openai',
-                    'model' => $this->model(),
-                    'fallback_used' => false,
-                    'fallback_reason' => null,
-                ];
-            } catch (Throwable $exception) {
-                if (! $this->fallbackOnFailure()) {
-                    throw new RuntimeException('Generation OpenAI indisponible: ' . $exception->getMessage(), previous: $exception);
-                }
-
-                Log::warning('OpenAI article generation failed; using local fallback.', [
-                    'message' => $exception->getMessage(),
-                ]);
-
-                return $this->fallbackResult($normalized, 'openai_error');
+        if ($client === null) {
+            // Fournisseur demandé mais clé absente : on le signale.
+            if ($this->provider() === 'openai' || $this->gateway->isConfigured(AiUsageSetting::ARTICLE_GENERATION)) {
+                return $this->fallbackResult($normalized, 'missing_api_key');
             }
+
+            return [
+                'articles' => $this->generateLocal($normalized),
+                'provider' => 'local',
+                'model' => null,
+                'fallback_used' => false,
+                'fallback_reason' => null,
+            ];
         }
 
-        return [
-            'articles' => $this->generateLocal($normalized),
-            'provider' => 'local',
-            'model' => null,
-            'fallback_used' => false,
-            'fallback_reason' => null,
-        ];
+        try {
+            return [
+                'articles' => $this->generateWithClient($client, $normalized),
+                'provider' => $client->driver,
+                'model' => $client->model,
+                'fallback_used' => false,
+                'fallback_reason' => null,
+            ];
+        } catch (Throwable $exception) {
+            if (! $this->fallbackOnFailure()) {
+                throw new RuntimeException('Generation IA indisponible: ' . $exception->getMessage(), previous: $exception);
+            }
+
+            Log::warning('AI article generation failed; using local fallback.', [
+                'driver' => $client->driver,
+                'message' => $exception->getMessage(),
+            ]);
+
+            return $this->fallbackResult($normalized, $client->driver . '_error');
+        }
+    }
+
+    /**
+     * Fournisseur effectivement utilisé pour l'interface (avant appel).
+     */
+    public function sourceLabel(): string
+    {
+        return $this->gateway->describe(AiUsageSetting::ARTICLE_GENERATION);
     }
 
     private function generateLocal(array $input): array
@@ -68,22 +84,19 @@ class ArticleGeneratorService
             ->all();
     }
 
-    private function generateWithOpenAi(array $input): array
+    private function generateWithClient(AiClient $client, array $input): array
     {
-        $response = Http::acceptJson()
-            ->withToken((string) config('services.openai.api_key'))
-            ->timeout((int) config('services.openai.timeout', 45))
-            ->post(rtrim((string) config('services.openai.base_url', 'https://api.openai.com/v1'), '/') . '/responses', $this->openAiPayload($input));
-
-        if ($response->failed()) {
-            throw new RuntimeException('OpenAI API returned HTTP ' . $response->status());
-        }
-
-        $decoded = json_decode($this->extractOutputText($response->json()), true, 512, JSON_THROW_ON_ERROR);
+        $decoded = $client->json(
+            $this->systemPrompt(),
+            $this->userPrompt($input),
+            'dream_digital_article_variants',
+            $this->openAiSchema($input),
+            (int) config('services.openai.max_output_tokens', 9000),
+        );
         $articles = $decoded['articles'] ?? [];
 
         if (! is_array($articles) || $articles === []) {
-            throw new RuntimeException('OpenAI API returned no article variants.');
+            throw new RuntimeException('AI provider returned no article variants.');
         }
 
         return collect($articles)
@@ -102,11 +115,6 @@ class ArticleGeneratorService
             : 'local';
     }
 
-    private function model(): string
-    {
-        return (string) config('services.openai.model', 'gpt-5-mini');
-    }
-
     private function fallbackOnFailure(): bool
     {
         return (bool) config('services.openai.fallback_on_failure', true);
@@ -115,7 +123,7 @@ class ArticleGeneratorService
     private function fallbackResult(array $input, string $reason): array
     {
         if (! $this->fallbackOnFailure()) {
-            throw new RuntimeException("Generation OpenAI indisponible ({$reason}).");
+            throw new RuntimeException("Generation IA indisponible ({$reason}).");
         }
 
         return [
@@ -144,7 +152,12 @@ class ArticleGeneratorService
         ];
     }
 
-    private function openAiPayload(array $input): array
+    private function systemPrompt(): string
+    {
+        return "You are Dream Digital's senior SEO editor for programmable telecom, CPaaS, SMS A2P, Voice API, DID, eSIM, cloud and digital transformation. Return only valid JSON matching the schema.";
+    }
+
+    private function userPrompt(array $input): string
     {
         $localeLabel = $input['locale'] === 'fr' ? 'francais' : 'English';
         $keywordLine = $input['keywords'] ? implode(', ', $input['keywords']) : 'CPaaS, SMS A2P, Voice API, telecom B2B';
@@ -152,37 +165,20 @@ class ArticleGeneratorService
 
         $contentType = $input['target_section'] === 'product' ? 'product page' : 'SEO blog article';
 
-        return [
-            'model' => $this->model(),
-            'instructions' => "You are Dream Digital's senior SEO editor for programmable telecom, CPaaS, SMS A2P, Voice API, DID, eSIM, cloud and digital transformation. Return only valid JSON matching the schema.",
-            'input' => [[
-                'role' => 'user',
-                'content' => [[
-                    'type' => 'input_text',
-                    'text' => implode("\n", [
-                        "Generate {$input['variants']} complete {$contentType} variant(s) in {$localeLabel}.",
-                        "Main idea: {$input['idea']}",
-                        "Target keywords: {$keywordLine}",
-                        "Editorial guidelines: {$guidelines}",
-                        "CMS section: {$input['target_section']}",
-                        $input['target_slug'] !== '' ? "Required slug: {$input['target_slug']}" : 'Choose a clean SEO slug.',
-                        'Each article must be ready to paste into a Laravel CMS form.',
-                        'Use factual, non-hype language, practical examples, and HTML paragraphs/lists in body_html.',
-                        'Include 2 to 4 concise FAQ entries that answer buyer/search-intent questions.',
-                        'Use real-looking Unsplash image URLs when useful, or leave image fields coherent with telecom/business imagery.',
-                    ]),
-                ]],
-            ]],
-            'text' => [
-                'format' => [
-                    'type' => 'json_schema',
-                    'name' => 'dream_digital_article_variants',
-                    'strict' => true,
-                    'schema' => $this->openAiSchema($input),
-                ],
-            ],
-            'max_output_tokens' => (int) config('services.openai.max_output_tokens', 9000),
-        ];
+        return implode("\n", [
+            "Generate {$input['variants']} complete {$contentType} variant(s) in {$localeLabel}.",
+            "Main idea: {$input['idea']}",
+            "Target keywords: {$keywordLine}",
+            "Editorial guidelines: {$guidelines}",
+            "CMS section: {$input['target_section']}",
+            $input['target_slug'] !== '' ? "Required slug: {$input['target_slug']}" : 'Choose a clean SEO slug.',
+            'Each article must be ready to paste into a Laravel CMS form.',
+            'Use factual, non-hype language, practical examples, and HTML paragraphs/lists in body_html.',
+            'Never invent prices, figures, customer names or certifications.',
+            'Include 2 to 4 concise FAQ entries that answer buyer/search-intent questions.',
+            'Never output image URLs: leave meta_image_path, image_credit and image_source_url empty strings.',
+            'Write image_prompt: an English prompt for an illustration of the article (editorial photo style, African business context, no text, no logos), and image_alt: a short description of that image in the article language.',
+        ]);
     }
 
     private function openAiSchema(array $input): array
@@ -217,6 +213,7 @@ class ArticleGeneratorService
                             'image_alt',
                             'image_credit',
                             'image_source_url',
+                            'image_prompt',
                             'faq',
                             'sections',
                         ],
@@ -241,6 +238,7 @@ class ArticleGeneratorService
                             'image_alt' => ['type' => 'string'],
                             'image_credit' => ['type' => 'string'],
                             'image_source_url' => ['type' => 'string'],
+                            'image_prompt' => ['type' => 'string'],
                             'faq' => [
                                 'type' => 'array',
                                 'minItems' => 2,
@@ -275,34 +273,6 @@ class ArticleGeneratorService
                 ],
             ],
         ];
-    }
-
-    private function extractOutputText(array $payload): string
-    {
-        if (data_get($payload, 'status') === 'incomplete') {
-            throw new RuntimeException('OpenAI API response was incomplete.');
-        }
-
-        $direct = data_get($payload, 'output_text');
-        if (is_string($direct) && trim($direct) !== '') {
-            return $direct;
-        }
-
-        foreach ((array) data_get($payload, 'output', []) as $output) {
-            foreach ((array) data_get($output, 'content', []) as $content) {
-                $refusal = data_get($content, 'refusal');
-                if (is_string($refusal) && trim($refusal) !== '') {
-                    throw new RuntimeException('OpenAI API refused the article generation request.');
-                }
-
-                $text = data_get($content, 'text');
-                if (is_string($text) && trim($text) !== '') {
-                    return $text;
-                }
-            }
-        }
-
-        throw new RuntimeException('OpenAI API response did not contain output text.');
     }
 
     private function normalizeArticle(array $article, array $input, int $index): array
@@ -347,9 +317,10 @@ class ArticleGeneratorService
 
         $faq = $this->normalizeFaq($article['faq'] ?? [], $input['idea'], $input['locale']);
 
+        // Seules les images de la médiathèque sont acceptées : jamais d'URL inventée par l'IA.
         $imageUrl = trim((string) ($article['meta_image_path'] ?? ''));
-        if (! Str::startsWith($imageUrl, ['http://', 'https://', '/'])) {
-            $imageUrl = $this->imageUrl($index);
+        if (! Str::startsWith($imageUrl, '/img/')) {
+            $imageUrl = '';
         }
 
         return [
@@ -366,8 +337,9 @@ class ArticleGeneratorService
             'tags' => $tags ?: ($input['keywords'] ?: ['CPaaS', 'SMS A2P', 'Voice', 'B2B']),
             'meta_image_path' => $imageUrl,
             'image_alt' => trim((string) ($article['image_alt'] ?? $title)) ?: $title,
-            'image_credit' => trim((string) ($article['image_credit'] ?? 'Photo Unsplash')) ?: 'Photo Unsplash',
-            'image_source_url' => trim((string) ($article['image_source_url'] ?? 'https://unsplash.com/')) ?: 'https://unsplash.com/',
+            'image_credit' => $imageUrl !== '' ? trim((string) ($article['image_credit'] ?? '')) : '',
+            'image_source_url' => '',
+            'image_prompt' => trim((string) ($article['image_prompt'] ?? '')) ?: $this->imagePrompt($input['idea']),
             'faq' => $faq,
             'sections' => $sections,
         ];
@@ -393,12 +365,13 @@ class ArticleGeneratorService
             'author' => 'Dream Digital',
             'reading_time' => $locale === 'fr' ? '6 min' : '6 min read',
             'tags' => $keywords ?: ['CPaaS', 'SMS A2P', 'Voice', 'B2B'],
-            'meta_image_path' => $this->imageUrl($index),
+            'meta_image_path' => '',
             'image_alt' => $locale === 'fr'
                 ? "Equipe telecom analysant {$idea}"
                 : "Telecom team reviewing {$idea}",
-            'image_credit' => 'Photo Unsplash',
-            'image_source_url' => 'https://unsplash.com/',
+            'image_credit' => '',
+            'image_source_url' => '',
+            'image_prompt' => $this->imagePrompt($idea),
             'faq' => $this->faq($idea, $locale),
             'sections' => $sections,
         ];
@@ -583,16 +556,8 @@ class ArticleGeneratorService
         return $angles[($index - 1) % count($angles)];
     }
 
-    private function imageUrl(int $index): string
+    private function imagePrompt(string $idea): string
     {
-        $images = [
-            'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1600&q=80',
-            'https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=1600&q=80',
-            'https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&w=1600&q=80',
-            'https://images.unsplash.com/photo-1559136555-9303baea8ebd?auto=format&fit=crop&w=1600&q=80',
-            'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=80',
-        ];
-
-        return $images[($index - 1) % count($images)];
+        return "Editorial photograph illustrating \"{$idea}\" for a B2B telecom company in Africa: modern office or network operations setting, natural light, realistic people, no text, no logos, 16:9.";
     }
 }

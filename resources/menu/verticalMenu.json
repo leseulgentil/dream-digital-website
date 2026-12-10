@@ -94,6 +94,13 @@
       "permission": "ai_knowledge.view"
     },
     {
+      "url": "admin/ai-providers",
+      "name": "Fournisseurs IA",
+      "icon": "dd-menu-icon icon-base bx bx-chip",
+      "slug": "admin.ai-providers",
+      "permission": "ai_providers.manage"
+    },
+    {
       "url": "admin/users",
       "name": "Utilisateurs",
       "icon": "dd-menu-icon icon-base bx bx-user",

@@ -33,8 +33,11 @@ class SiteDesignPagesTest extends TestCase
     public function test_every_page_of_the_sitemap_renders_in_both_languages(): void
     {
         $this->seed(\Database\Seeders\LegalPageSeeder::class);
-        $hidden = ['/legal/consentement-messagerie', '/legal/politique-utilisation-acceptable', '/legal/cookies',
-            '/legal/securite', '/legal/conditions-generales-de-vente'];
+        // Pages légales sans texte publié en base : masquées (404). La liste dépend du seeder.
+        $hidden = array_values(array_diff(
+            array_filter(SiteRoutes::PAGES, fn ($p) => str_starts_with($p, '/legal/')),
+            \App\Support\Site\SiteContent::visibleLegalPaths('fr'),
+        ));
 
         foreach (SiteRoutes::PAGES as $canonical) {
             foreach (SiteRoutes::LOCALES as $locale) {

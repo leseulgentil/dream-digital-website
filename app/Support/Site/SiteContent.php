@@ -190,6 +190,7 @@ class SiteContent
         }
 
         $data = $page->content_blocks;
+        unset($data['_draft']); // brouillon de l'admin (Pages du site), jamais affiché
         // Le titre et la description SEO de la fiche admin priment.
         $data['_meta'] = array_merge(self::fromFile($canonical, $locale)['_meta'] ?? self::fromFile($canonical, 'fr')['_meta'] ?? [], $data['_meta'] ?? []);
         $data['_meta']['seo_title'] = $data['_meta']['seo_title'] ?? $page->title;

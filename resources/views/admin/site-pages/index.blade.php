@@ -6,6 +6,7 @@
   $badge = [
     'published' => ['bg-label-success', 'Modifiée, publiée'],
     'draft' => ['bg-label-warning', 'Brouillon'],
+    'pending' => ['bg-label-info', 'Publiée, brouillon en cours'],
     'mockup' => ['bg-label-secondary', 'Maquette'],
     'fallback' => ['bg-label-info', 'Français affiché'],
     'missing' => ['bg-label-danger', 'Absente'],

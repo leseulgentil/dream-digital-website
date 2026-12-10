@@ -153,8 +153,11 @@ class SitePagesEditorTest extends TestCase
 
         $this->post(route('admin.site-pages.restore', ['locale' => 'fr', 'revision' => $first, 'path' => '/services/sms']))->assertRedirect();
         $page = Page::where('section', 'site')->where('slug', '/services/sms')->firstOrFail();
-        $this->assertSame('Première version', $page->content_blocks['hero']['title']);
-        $this->assertFalse($page->is_published);
+        // Page publiée : la version restaurée devient le brouillon, la version en ligne ne change pas.
+        $this->assertTrue($page->is_published);
+        $this->assertSame('Deuxième version', $page->content_blocks['hero']['title']);
+        $this->assertSame('Première version', $page->content_blocks['_draft']['content']['hero']['title']);
+        $this->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/services/sms']))->assertOk()->assertSee('Premi')->assertDontSee('Deuxi');
     }
 
     public function test_viewer_cannot_edit(): void
@@ -185,5 +188,150 @@ class SitePagesEditorTest extends TestCase
 
         auth()->logout();
         $this->get('/fr')->assertOk()->assertSee('Accueil modifié depuis l’admin');
+    }
+
+    public function test_draft_of_a_published_page_keeps_the_published_version_online(): void
+    {
+        $admin = $this->admin();
+        $url = route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']);
+        $content = $this->sms();
+        $content['hero']['title'] = 'Version en ligne';
+        $this->actingAs($admin)->put($url, $this->payload($content))->assertSessionHasNoErrors();
+        $publishedAt = Page::where('section', 'site')->where('slug', '/services/sms')->value('published_at');
+
+        $content['hero']['title'] = 'Brouillon en cours';
+        $this->put($url, $this->payload($content, ['action' => 'draft']))->assertSessionHasNoErrors();
+
+        $page = Page::where('section', 'site')->where('slug', '/services/sms')->firstOrFail();
+        $this->assertTrue($page->is_published);
+        $this->assertEquals($publishedAt, $page->published_at);
+        $this->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/services/sms']))->assertOk()->assertSee('Brouillon en cours');
+        $this->get(route('admin.site-pages.index'))->assertOk()->assertSee('Publiée, brouillon en cours');
+
+        auth()->logout();
+        $this->get('/fr/services/sms')->assertOk()->assertSee('Version en ligne')->assertDontSee('Brouillon en cours');
+
+        $this->actingAs($admin)->put($url, $this->payload($content))->assertSessionHasNoErrors();
+        $page->refresh();
+        $this->assertArrayNotHasKey('_draft', $page->content_blocks);
+        auth()->logout();
+        $this->get('/fr/services/sms')->assertOk()->assertSee('Brouillon en cours')->assertDontSee('Version en ligne');
+    }
+
+    public function test_home_seo_title_is_kept_on_first_save(): void
+    {
+        $this->actingAs($this->admin())->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/']))
+            ->assertOk()->assertSee('value="Dream Digital — Messagerie, voix et connectivité pour l’Afrique"', false);
+
+        // Champ « Titre dans Google » vidé : le titre de la maquette sert de secours, pas « Accueil ».
+        $this->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/']), $this->payload(SiteContent::fromFile('/', 'fr'), ['seo_title' => '']))
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('Dream Digital — Messagerie, voix et connectivité pour l’Afrique', Page::where('section', 'site')->where('slug', '/')->value('title'));
+        auth()->logout();
+        $this->get('/fr')->assertOk()->assertSee('<title>Dream Digital — Messagerie, voix et connectivité pour l’Afrique</title>', false);
+    }
+
+    public function test_gated_legal_pages_are_not_editable_here(): void
+    {
+        $this->actingAs($this->admin())->get(route('admin.site-pages.index'))->assertOk()->assertDontSee('/legal/mentions-legales');
+        $this->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/legal/mentions-legales']))->assertNotFound();
+        $this->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/legal/mentions-legales']), ['content_json' => '{}', 'action' => 'publish'])->assertNotFound();
+    }
+
+    public function test_every_mockup_page_is_accepted_as_is(): void
+    {
+        $editor = app(\App\Services\Site\SiteContentEditor::class);
+        foreach ($editor->paths() as $path) {
+            foreach (['fr', 'en'] as $locale) {
+                $base = collect($editor->base($path, $locale)['data'])->except('_meta')->all();
+                $this->assertSame($base, $editor->sanitize($base, $base), "$path ($locale)");
+            }
+        }
+    }
+
+    public function test_menu_item_without_href_is_refused(): void
+    {
+        $menu = json_decode(file_get_contents(resource_path('site/menu.json')), true);
+        $this->assertArrayHasKey('href', $menu[1]['cats'][0]['items'][0]);
+        unset($menu[1]['cats'][0]['items'][0]['href']);
+
+        $this->actingAs($this->admin())->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/_menu']), ['content_json' => json_encode(['menu' => $menu]), 'action' => 'publish'])
+            ->assertSessionHasErrors('content');
+
+        $bad = $this->sms();
+        $bad['hero']['title'] = ['un', 'tableau'];
+        $bad['hero']['nouveau'] = 'x';
+        $this->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']), $this->payload($bad))->assertSessionHasErrors('content');
+        $this->assertSame(0, Page::where('section', 'site')->count());
+    }
+
+    public function test_colors_must_be_hexadecimal(): void
+    {
+        $url = route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']);
+        $bad = $this->sms();
+        $bad['hero']['color'] = 'red; background: url(https://evil.test/x.png)';
+        $this->actingAs($this->admin())->put($url, $this->payload($bad))->assertSessionHasErrors('content');
+
+        $ok = $this->sms();
+        $ok['hero']['color'] = '#123abc';
+        $this->put($url, $this->payload($ok))->assertSessionHasNoErrors();
+
+        // Valeur invalide déjà en base (import, ancienne version) : couleur par défaut à l'affichage.
+        $this->assertSame(\App\Support\Site\SiteView::ACCENT, \App\Support\Site\SiteView::color('red;x:url(a)'));
+        $this->assertStringNotContainsString('evil', \App\Support\Site\SiteView::tileSt('red; background: url(https://evil.test)'));
+        $page = Page::where('section', 'site')->firstOrFail();
+        $page->content_blocks = array_replace_recursive($page->content_blocks, ['hero' => ['color' => 'red;background:url(https://evil.test/x.png)']]);
+        $page->save();
+        auth()->logout();
+        $this->get('/fr/services/sms')->assertOk()->assertDontSee('evil.test', false);
+    }
+
+    public function test_menu_requires_the_navigation_permission(): void
+    {
+        \App\Models\RoleProfile::updateOrCreate(['role' => User::ROLE_EDITOR], [
+            'label' => 'Editor',
+            'permissions' => array_values(array_diff(\App\Models\RoleProfile::defaultPermissionsFor(User::ROLE_EDITOR), [\App\Models\RoleProfile::PERMISSION_NAVIGATION_MANAGE])),
+        ]);
+        $editor = User::factory()->create(['role' => User::ROLE_EDITOR]);
+        $menu = json_decode(file_get_contents(resource_path('site/menu.json')), true);
+
+        $this->actingAs($editor)->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/_menu']))->assertForbidden();
+        $this->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/_menu']), ['content_json' => json_encode(['menu' => $menu]), 'action' => 'publish'])->assertForbidden();
+        $this->get(route('admin.site-pages.edit', ['locale' => 'fr', 'path' => '/services/sms']))->assertOk();
+    }
+
+    public function test_dangerous_links_and_seo_images_are_refused(): void
+    {
+        $url = route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']);
+        $bad = $this->sms();
+        $bad['hero']['cta1'][1] = "java\tscript:alert(1)";
+        $this->actingAs($this->admin())->put($url, $this->payload($bad))->assertSessionHasErrors('content');
+
+        $this->put($url, $this->payload($this->sms(), ['image' => '//evil.test/x.png']))->assertSessionHasErrors('image');
+        $this->put($url, $this->payload($this->sms(), ['image' => '/img/cms/site/x.png']))->assertSessionHasNoErrors();
+    }
+
+    public function test_search_index_is_refreshed_after_publishing(): void
+    {
+        $this->assertNotEmpty(\App\Support\Site\SiteSearch::index('fr'));
+        $this->assertTrue(\Illuminate\Support\Facades\Cache::has('site-search-index:fr'));
+
+        $this->actingAs($this->admin())->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']), $this->payload($this->sms()))
+            ->assertSessionHasNoErrors();
+
+        $this->assertFalse(\Illuminate\Support\Facades\Cache::has('site-search-index:fr'));
+    }
+
+    public function test_viewer_cannot_save_reset_or_restore(): void
+    {
+        $admin = $this->admin();
+        $this->actingAs($admin)->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']), $this->payload($this->sms()));
+        $revision = \App\Models\PageRevision::query()->firstOrFail();
+
+        $viewer = User::factory()->create(['role' => User::ROLE_VIEWER]);
+        $this->actingAs($viewer)->put(route('admin.site-pages.update', ['locale' => 'fr', 'path' => '/services/sms']), $this->payload($this->sms()))->assertForbidden();
+        $this->delete(route('admin.site-pages.reset', ['locale' => 'fr', 'path' => '/services/sms']))->assertForbidden();
+        $this->post(route('admin.site-pages.restore', ['locale' => 'fr', 'revision' => $revision, 'path' => '/services/sms']))->assertForbidden();
     }
 }

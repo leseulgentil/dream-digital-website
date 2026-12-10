@@ -26,10 +26,24 @@ class SiteContentEditor
     /** Cles de _meta modifiables depuis la fiche SEO. */
     public const META_KEYS = ['seo_title', 'description', 'keywords', 'noindex', 'image'];
 
-    /** @return list<string> */
+    /** Cles dont la valeur finit dans un attribut style : couleur hexadecimale imposee. */
+    public const COLOR_KEYS = ['color', 'c', 'accent'];
+
+    /** Listes de cartes [icone, titre, texte, lien, couleur] (SiteView::cards) : l'indice 4 est une couleur. */
+    public const CARD_LISTS = ['issues', 'svcs', 'proofs', 'cases', 'forms', 'cards', 'links', 'alts'];
+
+    /**
+     * Pages editables. Les pages legales soumises a validation juridique
+     * (SiteContent::isGatedLegal) se gerent dans Admin > Pages (section legal).
+     *
+     * @return list<string>
+     */
     public function paths(): array
     {
-        return array_values(array_unique(['/', ...SiteRoutes::PAGES]));
+        return array_values(array_filter(
+            array_unique(['/', ...SiteRoutes::PAGES]),
+            fn (string $path) => ! SiteContent::isGatedLegal($path),
+        ));
     }
 
     public function isEditable(string $path): bool
@@ -91,6 +105,7 @@ class SiteContentEditor
                     $page = null; // fiche videe : le site affiche la maquette
                 }
                 $state = match (true) {
+                    $page !== null && $page->is_published && isset($page->content_blocks['_draft']) => 'pending',
                     $page !== null && $page->is_published => 'published',
                     $page !== null => 'draft',
                     $path === SiteMenu::ADMIN_SLUG => 'mockup',
@@ -135,30 +150,57 @@ class SiteContentEditor
         return $clean;
     }
 
-    /** @param list<string> $errors */
-    private function walk(mixed $value, mixed $base, string $path, array &$errors): mixed
+    /**
+     * @param  list<string>  $errors
+     * @param  array<string, mixed>|null  $required  cles obligatoires (communes aux elements d'une liste de la maquette)
+     */
+    private function walk(mixed $value, mixed $base, string $path, array &$errors, ?array $required = null): mixed
     {
         if (is_array($value)) {
+            if ($base === null && $path !== '') {
+                // Aucun modele dans la maquette : seuls des textes ou nombres sont acceptes.
+                $errors[] = "« {$path} » doit rester un texte.";
+
+                return null;
+            }
             if ($base !== null && ! is_array($base)) {
                 $errors[] = "« {$path} » doit rester un texte.";
 
                 return $base;
             }
 
-            $out = [];
             $list = array_is_list($value);
+            $object = is_array($base) && $base !== [] && ! array_is_list($base);
+            if (! $list && $object) {
+                $missing = array_filter(
+                    array_keys(array_diff_key($required ?? $base, $value)),
+                    fn ($key) => ! is_string($key) || ! str_starts_with($key, '_'),
+                );
+                foreach ($missing as $key) {
+                    $errors[] = 'Champ manquant : « ' . ltrim($path . '.' . $key, '.') . ' ».';
+                }
+            }
+
+            // Liste d'objets dans la maquette : cles presentes dans tous ses elements.
+            $common = null;
+            if ($list && is_array($base) && $base !== [] && array_is_list($base)) {
+                $objects = array_filter($base, fn ($x) => is_array($x) && $x !== [] && ! array_is_list($x));
+                $common = count($objects) === count($base) ? array_intersect_key(...$objects) : null;
+            }
+
+            $out = [];
             foreach ($value as $key => $item) {
                 if (! $list && is_string($key) && str_starts_with($key, '_')) {
                     continue;
                 }
-                if (! $list && is_array($base) && $base !== [] && ! array_is_list($base) && ! array_key_exists($key, $base)) {
-                    $errors[] = "Champ inconnu : « " . ltrim($path . '.' . $key, '.') . " ».";
+                if (! $list && $object && ! array_key_exists($key, $base)) {
+                    $errors[] = 'Champ inconnu : « ' . ltrim($path . '.' . $key, '.') . ' ».';
 
                     continue;
                 }
                 // Pour une liste, chaque nouvel element suit la forme du premier element de la maquette.
                 $itemBase = is_array($base) ? ($list ? ($base[$key] ?? $base[0] ?? null) : ($base[$key] ?? null)) : null;
-                $out[$key] = $this->walk($item, $itemBase, ltrim($path . '.' . $key, '.'), $errors);
+                $out[$key] = $this->walk($item, $itemBase, ltrim($path . '.' . $key, '.'), $errors, $list ? $common : null);
             }
 
             return $list ? array_values($out) : $out;
@@ -174,7 +216,13 @@ class SiteContentEditor
             if (mb_strlen($value) > self::MAX_STRING) {
                 $errors[] = "« {$path} » est trop long.";
             }
-            if (preg_match('/^\s*(javascript|data|vbscript)\s*:/i', $value)) {
+            if ($this->isColorPath($path) && $value !== '' && ! preg_match(\App\Support\Site\SiteView::COLOR_PATTERN, $value)) {
+                $errors[] = "« {$path} » doit être une couleur (#rrggbb).";
+
+                return '';
+            }
+            // Les navigateurs ignorent les caracteres de controle et espaces dans le schema (« java\tscript: »).
+            if (preg_match('/^(javascript|data|vbscript):/i', (string) preg_replace('/[\x00-\x20]+/', '', $value))) {
                 $errors[] = "Lien refusé dans « {$path} ».";
 
                 return '';
@@ -190,6 +238,18 @@ class SiteContentEditor
         $errors[] = "Valeur invalide dans « {$path} ».";
 
         return null;
+    }
+
+    private function isColorPath(string $path): bool
+    {
+        $segments = explode('.', $path);
+        $key = end($segments);
+        if (in_array($key, self::COLOR_KEYS, true)) {
+            return true;
+        }
+        $n = count($segments);
+
+        return $key === '4' && $n >= 3 && ctype_digit($segments[$n - 2]) && in_array($segments[$n - 3], self::CARD_LISTS, true);
     }
 
     /**

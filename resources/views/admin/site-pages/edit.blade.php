@@ -6,7 +6,9 @@
   @php
     $stateLabel = $page === null || empty($page->content_blocks)
       ? ['bg-label-secondary', 'Contenu de la maquette']
-      : ($page->is_published ? ['bg-label-success', 'Publiée'] : ['bg-label-warning', 'Brouillon non publié']);
+      : ($page->is_published
+          ? ($draft ? ['bg-label-info', 'Publiée · brouillon en cours'] : ['bg-label-success', 'Publiée'])
+          : ['bg-label-warning', 'Brouillon non publié']);
   @endphp
   <div class="row g-6">
     <div class="col-12">
@@ -29,6 +31,9 @@
       </div>
     </div>
 
+    @if($draft)
+      <div class="col-12"><div class="alert alert-info" role="alert">Vous modifiez un brouillon enregistré{{ !empty($draft['saved_at']) ? ' le ' . \Illuminate\Support\Carbon::parse($draft['saved_at'])->format('d/m/Y à H:i') : '' }} : le site affiche toujours la version publiée tant que vous ne cliquez pas sur « Publier ».</div></div>
+    @endif
     @if(session('status'))
       <div class="col-12"><div class="alert alert-success" role="alert">{{ session('status') }}</div></div>
     @endif

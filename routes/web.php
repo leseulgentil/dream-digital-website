@@ -346,6 +346,7 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         Route::middleware('admin.permission:pages.manage')->group(function () {
             Route::get('/create', 'create')->name('create');
             Route::post('/generate-article', 'generateArticle')->middleware('throttle:6,1')->name('generate-article');
+            Route::post('/suggest-keywords', 'suggestKeywords')->middleware('throttle:20,1')->name('suggest-keywords');
             Route::post('/', 'store')->name('store');
             Route::get('/{page}/preview', 'preview')->name('preview');
             Route::post('/{page}/duplicate-locale', 'duplicateLocale')->name('duplicate-locale');

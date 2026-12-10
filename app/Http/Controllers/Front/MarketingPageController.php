@@ -74,6 +74,8 @@ class MarketingPageController extends Controller
         'faq' => $blocks['faq'] ?? [],
         'internal_links' => $blocks['internal_links'] ?? [],
         'sections' => $blocks['sections'] ?? [],
+        'canonical_url' => $blocks['canonical_url'] ?? null,
+        'noindex' => (bool) ($blocks['noindex'] ?? false),
         'source' => 'db',
       ];
     }
@@ -156,6 +158,8 @@ class MarketingPageController extends Controller
       'internal_links' => $blocks['internal_links'] ?? [],
       'sections' => $blocks['sections'] ?? [],
       'product_detail' => $blocks['product_detail'] ?? [],
+      'canonical_url' => $blocks['canonical_url'] ?? null,
+      'noindex' => (bool) ($blocks['noindex'] ?? false),
       'source' => 'db',
     ];
   }

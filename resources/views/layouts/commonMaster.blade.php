@@ -76,7 +76,7 @@
   <title>@yield('title', $ddTitleDefault)</title>
   <meta name="description" content="@yield('page-description', $ddDescResolved)" />
   <meta name="keywords" content="@yield('page-keywords', 'cpaas, itsp, voice api, sms api, esim, programmable telecom, dream digital')" />
-  <meta name="robots" content="{{ filter_var(config('dream-digital.launch.public_indexable', false), FILTER_VALIDATE_BOOLEAN) ? 'index, follow' : 'noindex, nofollow' }}" />
+  <meta name="robots" content="@yield('page-robots', filter_var(config('dream-digital.launch.public_indexable', false), FILTER_VALIDATE_BOOLEAN) ? 'index, follow' : 'noindex, nofollow')" />
   <link rel="canonical" href="@yield('canonical-url', $ddCanonicalDefault)" />
 
   @php
@@ -200,10 +200,15 @@
         null,
         false
     );
-    $ddAiChatVisible = $ddAiChatSettings
+    $ddAiChatVisible = \App\Support\SiteChat::usesLocalAssistant() && $ddAiChatSettings
         ? app(\App\Services\Ai\AiChatVisibility::class)->shouldRender($ddAiChatSettings, request())
         : false;
   @endphp
+
+  @if($isFront === 'Front' && \App\Support\SiteChat::dialoEnabled())
+    {{-- Chat du site Dialo (module « Chat du site », installation par script) --}}
+    <script async src="{{ \App\Support\SiteChat::dialoScriptUrl() }}" data-site="{{ \App\Support\SiteChat::dialoSiteKey() }}"></script>
+  @endif
 
   @if($isFront === 'Front' && $ddAiChatVisible)
     @include('front.components.ai-chat-widget', ['settings' => $ddAiChatSettings])

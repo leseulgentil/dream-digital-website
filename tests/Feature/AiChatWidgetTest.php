@@ -11,6 +11,14 @@ class AiChatWidgetTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+
+        // L'ancien assistant IA local n'est affiché que si le fournisseur de chat est "local".
+        config(['dream-digital.chat.provider' => 'local']);
+    }
+
     public function test_widget_is_hidden_when_disabled(): void
     {
         AiChatSetting::current()->update(['enabled' => false]);

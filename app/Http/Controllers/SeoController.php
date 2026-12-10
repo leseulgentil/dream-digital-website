@@ -133,6 +133,7 @@ class SeoController extends Controller
             ->orderBy('locale')
             ->orderBy('slug')
             ->get()
+            ->reject(fn (Page $page) => (bool) data_get($page->content_blocks, 'noindex', false))
             ->map(fn (Page $page) => [
                 'loc' => "{$base}/{$page->locale}/blog/{$page->slug}",
                 'priority' => '0.6',

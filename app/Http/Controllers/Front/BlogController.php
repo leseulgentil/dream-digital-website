@@ -116,6 +116,8 @@ class BlogController extends Controller
             'published_at' => $page->published_at ?? $page->created_at,
             'updated_at' => $page->updated_at,
             'url' => url('/' . $page->locale . '/blog/' . $page->slug),
+            'canonical_url' => $blocks['canonical_url'] ?? null,
+            'noindex' => (bool) ($blocks['noindex'] ?? false),
         ];
     }
 

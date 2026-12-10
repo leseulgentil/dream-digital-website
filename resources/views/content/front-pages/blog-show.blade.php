@@ -12,7 +12,7 @@
 
     return Str::startsWith($path, ['http://', 'https://']) ? $path : asset(ltrim($path, '/'));
   };
-  $canonicalUrl = $article['url'];
+  $canonicalUrl = $article['canonical_url'] ?? null ?: $article['url'];
   $ogImage = $imageUrl($article['meta_image_path'] ?? null);
   $faqItems = collect($article['faq'] ?? [])
     ->filter(fn ($item) => filled($item['question'] ?? null) && filled($item['answer'] ?? null))
@@ -26,6 +26,12 @@
 @section('og-description', $description)
 @section('og-image', $ogImage)
 @section('canonical-url', $canonicalUrl)
+@if(!empty($article['seo_focus_keywords']))
+@section('page-keywords', implode(', ', $article['seo_focus_keywords']))
+@endif
+@if(!empty($article['noindex']))
+@section('page-robots', 'noindex, follow')
+@endif
 
 @php
   $crumbBase = rtrim(config('app.url'), '/') . "/{$locale}";

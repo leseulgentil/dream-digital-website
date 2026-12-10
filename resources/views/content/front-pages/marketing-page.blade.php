@@ -20,6 +20,15 @@
 @endphp
 
 @section('title', $seoTitle . ' | Dream Digital')
+@if(!empty($pageData['seo_focus_keywords']))
+@section('page-keywords', implode(', ', $pageData['seo_focus_keywords']))
+@endif
+@if(!empty($pageData['canonical_url']))
+@section('canonical-url', $pageData['canonical_url'])
+@endif
+@if(!empty($pageData['noindex']))
+@section('page-robots', 'noindex, follow')
+@endif
 @section('page-description', $ogDescription)
 @section('og-title', $ogTitle)
 @section('og-description', $ogDescription)

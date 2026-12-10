@@ -36,6 +36,9 @@ class PageRequest extends FormRequest
             'image_credit' => ['nullable', 'string', 'max:220'],
             'image_source_url' => ['nullable', 'string', 'max:500'],
             'tags' => ['nullable', 'string', 'max:500'],
+            'seo_keywords' => ['nullable', 'string', 'max:500'],
+            'canonical_url' => ['nullable', 'url:https', 'max:500'],
+            'noindex' => ['nullable', 'boolean'],
             'last_updated' => ['nullable', 'string', 'max:30'],
             'sections_json' => ['nullable', 'string'],
             'faq_json' => ['nullable', 'string'],
@@ -61,6 +64,16 @@ class PageRequest extends FormRequest
             'locale' => $rawLocale ? strtolower($rawLocale) : null,
             'editorial_status' => $this->input('editorial_status') ?: null,
         ]);
+    }
+
+    public function decodedSeoKeywords(): array
+    {
+        return collect(explode(',', (string) $this->input('seo_keywords')))
+            ->map(fn (string $keyword) => trim($keyword))
+            ->filter()
+            ->unique()
+            ->values()
+            ->all();
     }
 
     public function decodedTags(): array

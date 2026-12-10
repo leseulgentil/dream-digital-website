@@ -41,3 +41,22 @@ assignation et notes internes (permission `contact_leads.manage`).
 `contact_leads.manage` (propriétaire, administrateur, rédacteur), `data_deletion.manage` et
 `service_status.manage` (propriétaire, administrateur). La migration
 `2026_12_10_000014` les ajoute aux profils de rôles déjà enregistrés.
+
+## Chat du site Dialo (décision du 10/12/2026)
+
+Le chat public est le module « Chat du site » de Dialo. L'assistant IA local (RAG) n'est plus affiché.
+
+- `DD_CHAT_PROVIDER=dialo` (défaut). `local` réaffiche l'ancien assistant, `none` n'affiche rien.
+- `DD_DIALO_CHAT_SCRIPT_URL` (https obligatoire) et `DD_DIALO_CHAT_SITE_KEY` : valeurs de Dialo
+  (Chat du site > Installation). Sans les deux, aucun script n'est injecté.
+- `DD_DIALO_CSP_*` : lignes CSP données par Dialo, ajoutées à la politique de sécurité.
+- Le code du RAG local (modèles AiChat*, AiKnowledge*, écrans admin IA) sera retiré dans une PR séparée.
+
+## SEO des pages et articles
+
+- Nouveaux champs dans l'éditeur de page : mots-clés SEO (`content_blocks.seo_focus_keywords`),
+  URL canonique, « Ne pas indexer ».
+- Bouton « Suggérer par IA » : `POST /admin/pages/suggest-keywords` (OpenAI si
+  `services.openai.article_provider=openai`, sinon analyse locale sans appel externe).
+- Le gabarit public écrit `meta keywords`, `canonical` et `robots` à partir de ces champs ;
+  le sitemap exclut les articles en « noindex ».

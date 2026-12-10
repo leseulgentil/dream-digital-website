@@ -9,6 +9,7 @@ use App\Models\MediaAsset;
 use App\Models\Page;
 use App\Models\PageRevision;
 use App\Services\Admin\ArticleGeneratorService;
+use App\Services\Admin\SeoKeywordSuggester;
 use App\Services\Admin\PageTranslationService;
 use App\Services\Cms\PageContentNormalizer;
 use Illuminate\Http\JsonResponse;
@@ -218,6 +219,19 @@ class PagesController extends Controller
             ->with('status', "Page supprimee : {$label}");
     }
 
+    public function suggestKeywords(Request $request, SeoKeywordSuggester $suggester): JsonResponse
+    {
+        $validated = $request->validate([
+            'title' => ['required', 'string', 'max:220'],
+            'text' => ['nullable', 'string', 'max:50000'],
+            'locale' => ['nullable', Rule::in(['fr', 'en'])],
+            'existing' => ['nullable', 'array', 'max:30'],
+            'existing.*' => ['string', 'max:120'],
+        ]);
+
+        return response()->json($suggester->suggest($validated));
+    }
+
     public function generateArticle(Request $request): JsonResponse
     {
         $validated = $request->validate([
@@ -283,6 +297,9 @@ class PagesController extends Controller
                 'image_credit' => $validated['image_credit'] ?? null,
                 'image_source_url' => $validated['image_source_url'] ?? null,
                 'tags' => $request->decodedTags(),
+                'seo_focus_keywords' => $request->decodedSeoKeywords() ?: $request->decodedTags(),
+                'canonical_url' => $validated['canonical_url'] ?? null,
+                'noindex' => (bool) ($validated['noindex'] ?? false),
                 'last_updated' => $validated['last_updated'] ?? null,
                 'faq' => $faqArray ?? ($existingBlocks['faq'] ?? []),
                 'product_detail' => $productDetail ?? ($existingBlocks['product_detail'] ?? []),

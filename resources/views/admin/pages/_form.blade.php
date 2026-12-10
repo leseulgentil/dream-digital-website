@@ -104,6 +104,59 @@
     @error('seo_title')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
 
+  <div class="col-12">
+    <label class="form-label" for="seo_keywords">Mots-clés SEO <small class="text-muted">(séparés par des virgules ; le premier est le mot-clé principal)</small></label>
+    <div class="input-group">
+      <input type="text" id="seo_keywords" name="seo_keywords" maxlength="500" class="form-control @error('seo_keywords') is-invalid @enderror" value="{{ old('seo_keywords', implode(', ', $blocks['seo_focus_keywords'] ?? [])) }}" placeholder="sms a2p rdc, api sms, otp">
+      <button type="button" class="btn btn-outline-primary" id="dd-suggest-keywords" data-url="{{ route('admin.pages.suggest-keywords') }}">Suggérer par IA</button>
+    </div>
+    <small class="text-muted d-block mt-1" id="dd-suggest-keywords-status" aria-live="polite"></small>
+    @error('seo_keywords')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
+  </div>
+
+  <div class="col-md-8">
+    <label class="form-label" for="canonical_url">URL canonique <small class="text-muted">(optionnel, https)</small></label>
+    <input type="url" id="canonical_url" name="canonical_url" maxlength="500" class="form-control @error('canonical_url') is-invalid @enderror" value="{{ old('canonical_url', $blocks['canonical_url'] ?? '') }}" placeholder="Laisser vide pour l'URL de la page">
+    @error('canonical_url')<div class="invalid-feedback">{{ $message }}</div>@enderror
+  </div>
+  <div class="col-md-4 d-flex align-items-end">
+    <div class="form-check form-switch">
+      <input type="hidden" name="noindex" value="0">
+      <input class="form-check-input" type="checkbox" id="noindex" name="noindex" value="1" @checked((bool) old('noindex', $blocks['noindex'] ?? false))>
+      <label class="form-check-label" for="noindex">Ne pas indexer (noindex, exclue du sitemap)</label>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      var button = document.getElementById('dd-suggest-keywords');
+      if (!button) return;
+      button.addEventListener('click', function () {
+        var status = document.getElementById('dd-suggest-keywords-status');
+        var field = document.getElementById('seo_keywords');
+        var title = (document.getElementById('title') || {}).value || '';
+        var text = ['lead', 'meta_description', 'sections_json'].map(function (id) { var el = document.getElementById(id); return el ? el.value : ''; }).join('\n');
+        var locale = (document.getElementById('locale') || {}).value || 'fr';
+        var existing = field.value.split(',').map(function (k) { return k.trim(); }).filter(Boolean);
+        if (!title) { status.textContent = 'Saisissez d’abord le titre.'; return; }
+        button.disabled = true;
+        status.textContent = 'Recherche de mots-clés…';
+        fetch(button.dataset.url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': document.querySelector('input[name=_token]').value },
+          body: JSON.stringify({ title: title, text: text, locale: locale, existing: existing })
+        }).then(function (r) { return r.ok ? r.json() : Promise.reject(r); })
+          .then(function (data) {
+            var merged = existing.concat((data.keywords || []).filter(function (k) { return existing.indexOf(k) === -1; }));
+            field.value = merged.join(', ');
+            status.textContent = (data.keywords || []).length + ' mot(s)-clé(s) ajouté(s) (' + (data.provider === 'openai' ? 'IA' : 'analyse locale') + '). Relisez avant d’enregistrer.';
+          })
+          .catch(function () { status.textContent = 'La suggestion a échoué. Réessayez.'; })
+          .finally(function () { button.disabled = false; });
+      });
+    });
+  </script>
+
   <div class="col-12 d-flex flex-wrap gap-2 justify-content-between align-items-center">
     <div>
       <h5 class="mb-1">Assistant IA CMS</h5>

@@ -26,6 +26,8 @@
     ['Société', 'Company', [['À propos', 'About us', '/a-propos'], ['Infrastructure', 'Infrastructure', '/a-propos/infrastructure'], ['Partenariats', 'Partnerships', '/a-propos/partenariats'], ['Carrières', 'Careers', '/a-propos/carrieres'], ['Contact', 'Contact', '/contact']]],
   ];
   $legal = [['Confidentialité', 'Privacy policy', '/legal/confidentialite'], ['Conditions d’utilisation', 'Terms of service', '/legal/conditions-utilisation'], ['Suppression des données', 'Data deletion', '/legal/suppression-des-donnees'], ['Consentement messagerie', 'Messaging consent', '/legal/consentement-messagerie'], ['Utilisation acceptable', 'Acceptable use', '/legal/politique-utilisation-acceptable'], ['Mentions légales', 'Legal notice', '/legal/mentions-legales'], ['Cookies', 'Cookies', '/legal/cookies'], ['Sécurité', 'Security', '/legal/securite'], ['Conditions générales de vente', 'Terms of sale', '/legal/conditions-generales-de-vente']];
+  $legalOk = \App\Support\Site\SiteContent::visibleLegalPaths($locale ?? 'fr');
+  $legal = array_values(array_filter($legal, fn ($l) => in_array($l[2], $legalOk, true)));
   $altHref = $altHref ?? SiteRoutes::url('/', $isEn ? 'fr' : 'en');
 @endphp
 <footer class="dd" style="background: #2d2d2d; color: #FFFFFF; font: 500 15px/1.5 'Montserrat', system-ui, sans-serif">

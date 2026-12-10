@@ -24,8 +24,16 @@ class CookieBannerTest extends TestCase
         $this->get('/en')->assertOk()->assertSee('technical cookies')->assertSee('Accept')->assertSee('Refuse');
     }
 
-    public function test_cookie_banner_links_to_cookie_policy(): void
+    public function test_cookie_banner_links_to_cookie_policy_only_once_published(): void
     {
+        $this->get('/fr')->assertOk()->assertDontSee('/fr/legal/cookies', false);
+
+        \App\Models\Page::create([
+            'slug' => 'cookies', 'section' => 'legal', 'country_id' => null, 'locale' => 'fr',
+            'title' => 'Cookies', 'content_blocks' => ['sections' => [['heading' => 'H', 'body' => '<p>B</p>']]],
+            'is_published' => true, 'published_at' => now(),
+        ]);
+
         $this->get('/fr')->assertOk()->assertSee('/fr/legal/cookies', false);
         $this->get('/en')->assertOk()->assertSee('/en/legal/cookies', false);
     }
@@ -38,6 +46,8 @@ class CookieBannerTest extends TestCase
 
     public function test_cookie_banner_and_settings_button_on_every_public_page(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
         foreach (['/fr', '/fr/services/sms', '/fr/legal/mentions-legales', '/en/pricing'] as $url) {
             $this->get($url)->assertOk()
                 ->assertSee('data-cookie-banner', false)

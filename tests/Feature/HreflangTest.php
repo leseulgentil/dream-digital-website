@@ -28,6 +28,8 @@ class HreflangTest extends TestCase
 
     public function test_legal_page_renders_hreflang_with_full_path(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
         $this->get('/fr/legal/mentions-legales')
             ->assertOk()
             ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/legal/mentions-legales"', false)

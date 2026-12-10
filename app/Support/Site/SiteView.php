@@ -465,7 +465,7 @@ class SiteView
             'others' => array_map(fn ($o) => [
                 't' => $o[0] ?? '', 'href' => $this->url($o[1] ?? null), 'cur' => ($o[1] ?? '') === $route ? 'page' : 'false',
                 'st' => ($o[1] ?? '') === $route ? 'background: #E2E9E9; color: #083433; font-weight: 700' : 'color: #555555',
-            ], $p['others'] ?? []),
+            ], array_values(array_filter($p['others'] ?? [], fn ($o) => ($o[1] ?? '') === $route || SiteContent::legalVisible((string) ($o[1] ?? ''), $this->locale)))),
         ];
     }
 

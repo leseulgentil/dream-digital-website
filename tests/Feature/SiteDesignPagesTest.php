@@ -32,10 +32,19 @@ class SiteDesignPagesTest extends TestCase
 
     public function test_every_page_of_the_sitemap_renders_in_both_languages(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+        $hidden = ['/legal/consentement-messagerie', '/legal/politique-utilisation-acceptable', '/legal/cookies',
+            '/legal/securite', '/legal/conditions-generales-de-vente'];
+
         foreach (SiteRoutes::PAGES as $canonical) {
             foreach (SiteRoutes::LOCALES as $locale) {
                 $url = parse_url(SiteRoutes::url($canonical, $locale), PHP_URL_PATH);
                 $response = $this->get($url);
+                if (in_array($canonical, $hidden, true)) {
+                    $this->assertSame(404, $response->getStatusCode(), "$url : page légale non publiée visible");
+
+                    continue;
+                }
                 $this->assertSame(200, $response->getStatusCode(), "$url ($canonical) ne répond pas 200");
                 $response->assertSee('id="contenu"', false);
             }
@@ -44,6 +53,8 @@ class SiteDesignPagesTest extends TestCase
 
     public function test_every_menu_and_footer_link_leads_to_a_real_page(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
         foreach (['/fr', '/en', '/fr/services/sms'] as $page) {
             $html = $this->get($page)->assertOk()->getContent();
             preg_match_all('#href="(https?://[^"/]+)?(/(?:fr|en)(?:/[^"\#?]*)?)#', $html, $m);

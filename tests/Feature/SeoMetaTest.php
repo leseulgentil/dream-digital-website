@@ -27,6 +27,8 @@ class SeoMetaTest extends TestCase
 
     public function test_legal_page_sets_og_type_article(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
         $this->get('/fr/legal/mentions-legales')
             ->assertOk()
             ->assertSee('<meta property="og:type" content="article"', false);

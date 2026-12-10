@@ -28,6 +28,12 @@ class SiteContent
             return $db;
         }
 
+        // Une page légale n'est visible qu'une fois son texte publié dans l'admin
+        // (validation juridique) : le texte de la maquette n'est jamais montré.
+        if (self::isGatedLegal($canonical)) {
+            return $locale !== 'fr' ? self::fromLegalSection($canonical, 'fr') : null;
+        }
+
         $file = self::fromFile($canonical, $locale);
         if ($file !== null) {
             return ['data' => $file, 'locale' => $locale, 'source' => 'file', 'page' => null];
@@ -61,6 +67,58 @@ class SiteContent
         $name = trim($canonical, '/') ?: 'index';
 
         return resource_path('site/content/'.$locale.'/'.$name.'.json');
+    }
+
+    /** Page légale de formulaire, toujours visible (demande de suppression des données). */
+    public const LEGAL_ALWAYS_VISIBLE = ['/legal/suppression-des-donnees'];
+
+    public static function isGatedLegal(string $canonical): bool
+    {
+        return str_starts_with($canonical, '/legal/') && ! in_array($canonical, self::LEGAL_ALWAYS_VISIBLE, true);
+    }
+
+    /** La page légale (chemin canonique) a-t-elle un texte publié (dans cette langue ou en français) ? */
+    public static function legalVisible(string $canonical, string $locale): bool
+    {
+        if (! self::isGatedLegal($canonical)) {
+            return true;
+        }
+
+        return self::fromDatabase($canonical, $locale) !== null
+            || self::fromLegalSection($canonical, $locale) !== null
+            || ($locale !== 'fr' && self::fromLegalSection($canonical, 'fr') !== null);
+    }
+
+    /**
+     * Chemins canoniques des pages légales visibles, en une requête (pied de page).
+     *
+     * @return list<string>
+     */
+    public static function visibleLegalPaths(string $locale): array
+    {
+        $paths = array_values(array_filter(SiteRoutes::PAGES, fn ($p) => str_starts_with($p, '/legal/')));
+        $rows = rescue(fn () => Schema::hasTable('pages') ? Page::published()
+            ->whereNull('country_id')->whereIn('locale', array_unique([$locale, 'fr']))
+            ->where(fn ($q) => $q->where('section', 'legal')->orWhere(fn ($q) => $q->where('section', self::SECTION)->where('slug', 'like', '/legal/%')))
+            ->get(['section', 'slug', 'locale', 'content_blocks']) : collect(), collect(), false);
+
+        $toDb = array_flip((array) config('dream-digital.legal.public_slugs', [])) + self::LEGAL_SLUGS;
+        $ok = [];
+        foreach ($rows as $row) {
+            $blocks = is_array($row->content_blocks) ? $row->content_blocks : [];
+            if ($row->section === self::SECTION && $row->locale === $locale && $blocks !== []) {
+                $ok[] = $row->slug;
+            } elseif ($row->section === 'legal' && ! empty($blocks['sections'])) {
+                foreach ($paths as $path) {
+                    $public = substr($path, strlen('/legal/'));
+                    if ($row->slug === $public || $row->slug === ($toDb[$public] ?? null)) {
+                        $ok[] = $path;
+                    }
+                }
+            }
+        }
+
+        return array_values(array_filter($paths, fn ($p) => ! self::isGatedLegal($p) || in_array($p, $ok, true)));
     }
 
     /** Chemin public → slug en base des pages légales historiques. */
@@ -100,6 +158,9 @@ class SiteContent
             'version' => '',
             'secs' => array_map(fn ($s) => [$s['heading'] ?? '', [], null, null, 'html' => $s['body'] ?? ($s['body_html'] ?? '')], $blocks['sections']),
         ]);
+        if (! empty($data['crumbs']) && is_array($data['crumbs'])) {
+            $data['crumbs'][array_key_last($data['crumbs'])][0] = $page->title;
+        }
         $data['_meta'] = array_merge($base['_meta'] ?? ['template' => 'TplJuridique'], [
             'seo_title' => $page->title.' — Dream Digital',
             'description' => $page->meta_description ?: null,

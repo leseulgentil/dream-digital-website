@@ -45,11 +45,13 @@ class StructuredDataTest extends TestCase
 
     public function test_breadcrumb_json_ld_on_legal_page(): void
     {
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
         $this->get('/fr/legal/confidentialite')
             ->assertOk()
             ->assertSee('"@type":"BreadcrumbList"', false)
             ->assertSee('"name":"Informations légales"', false)
-            ->assertSee('"name":"Politique de confidentialité"', false);
+            ->assertSee('"name":"Politique de confidentialite et cookies"', false);
     }
 
     public function test_breadcrumb_en_uses_english_labels(): void

@@ -1,0 +1,190 @@
+{
+ "eyebrow": "Contact · Commercial",
+ "title": "Parlons de votre projet",
+ "lead": "Devis, partenariat ou grand compte : décrivez votre besoin, un conseiller vous répond.",
+ "icon": "mail",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Nom et prénom",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "company_name",
+   "label": "Entreprise",
+   "req": true,
+   "ac": "organization"
+  },
+  {
+   "id": "email",
+   "label": "E-mail professionnel",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Téléphone",
+   "type": "tel",
+   "ac": "tel",
+   "ph": "+243 …"
+  },
+  {
+   "id": "country",
+   "label": "Pays",
+   "type": "select",
+   "opts": [
+    [
+     "cd",
+     "RDC"
+    ],
+    [
+     "cg",
+     "Congo"
+    ],
+    [
+     "ci",
+     "Côte d’Ivoire"
+    ],
+    [
+     "ke",
+     "Kenya"
+    ],
+    [
+     "other",
+     "Autre pays"
+    ]
+   ]
+  },
+  {
+   "id": "service_interest",
+   "label": "Service concerné",
+   "type": "select",
+   "opts": [
+    [
+     "",
+     "Choisir un service"
+    ],
+    [
+     "sms",
+     "SMS"
+    ],
+    [
+     "voice",
+     "Voix"
+    ],
+    [
+     "did",
+     "Numéros DID"
+    ],
+    [
+     "sip",
+     "SIP Trunking"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp Business"
+    ],
+    [
+     "ussd",
+     "USSD"
+    ],
+    [
+     "dialo",
+     "Dialo"
+    ],
+    [
+     "esim",
+     "eSIM Zone"
+    ]
+   ]
+  },
+  {
+   "id": "monthly_volume",
+   "label": "Volume mensuel estimé",
+   "type": "select",
+   "opts": [
+    [
+     "unknown",
+     "Je ne sais pas"
+    ],
+    [
+     "lt_10k",
+     "Moins de 10 000"
+    ],
+    [
+     "10k_100k",
+     "10 000 à 100 000"
+    ],
+    [
+     "gt_100k",
+     "Plus de 100 000"
+    ]
+   ]
+  },
+  {
+   "id": "message",
+   "label": "Votre besoin",
+   "type": "area",
+   "ph": "Contexte, pays visés, délais…"
+  }
+ ],
+ "submit": "Envoyer ma demande",
+ "conf": "un conseiller vous recontacte et la demande est enregistrée dans l’outil commercial.",
+ "nextTitle": "Ce qui se passe ensuite",
+ "next": [
+  [
+   "Accusé de réception",
+   "Un e-mail confirme votre demande."
+  ],
+  [
+   "Étude",
+   "Un conseiller analyse vos besoins."
+  ],
+  [
+   "Réponse",
+   "Vous recevez une proposition ou un rendez-vous · [délai à valider]"
+  ]
+ ],
+ "alts": [
+  [
+   "phone",
+   "Nous appeler",
+   "[numéro à valider]",
+   "tel:"
+  ],
+  [
+   "mail",
+   "Écrire",
+   "contact@dream-digital.info",
+   "mailto:contact@dream-digital.info"
+  ],
+  [
+   "pin",
+   "Nos bureaux",
+   "RDC, Congo, Côte d’Ivoire, Kenya",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Contact",
+   "/contact"
+  ],
+  [
+   "Contact commercial",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "contact",
+  "title": "Contact commercial — Dream Digital"
+ },
+ "form": "commercial"
+}

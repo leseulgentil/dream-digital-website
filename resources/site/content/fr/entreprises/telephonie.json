@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Solutions",
+  "title": "Téléphonie d’entreprise",
+  "lead": "Lignes SIP, numéros virtuels et standard dans le cloud : une téléphonie pour tous vos sites, sans matériel à gérer.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "DID",
+   "Cloud"
+  ],
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "SIP Trunking",
+   "/services/sip-trunking"
+  ],
+  "points": [
+   "SIP Trunking",
+   "Numéros virtuels",
+   "Standard dans le cloud"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "cloud",
+   "Sans matériel",
+   "Le standard est hébergé dans le cloud."
+  ],
+  [
+   "globe",
+   "Multi-sites",
+   "Un plan de numérotation commun à tous vos bureaux."
+  ],
+  [
+   "head",
+   "Évolutif",
+   "Passez au centre de contact Dialo quand vous en avez besoin."
+  ]
+ ],
+ "steps": [
+  [
+   "Audit de vos besoins",
+   "Sites, utilisateurs, numéros."
+  ],
+  [
+   "Mise en place",
+   "Trunk, numéros, postes ou standard cloud."
+  ],
+  [
+   "Suivi",
+   "Support et rapports d’appels."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "Siège et filiales",
+   "Une téléphonie commune."
+  ],
+  [
+   "users",
+   "Équipes mobiles",
+   "Application softphone · [à valider]"
+  ],
+  [
+   "phone",
+   "Accueil",
+   "Serveur vocal et files d’attente."
+  ],
+  [
+   "head",
+   "Service client",
+   "Évolution vers Dialo."
+  ]
+ ],
+ "specs": [
+  [
+   "Raccordement",
+   "SIP Trunking ou standard cloud"
+  ],
+  [
+   "Numéros",
+   "DID locaux"
+  ],
+  [
+   "Postes",
+   "Téléphones IP et softphones · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je garder mon IPBX ?",
+   "Oui, avec le SIP Trunking. Sinon nous proposons un standard dans le cloud."
+  ]
+ ],
+ "band": {
+  "title": "Modernisez votre téléphonie",
+  "text": "Décrivez vos sites et vos équipes.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Numéros DID",
+   "/services/numeros-did"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Téléphonie",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "ent",
+  "title": "Téléphonie — Dream Digital"
+ }
+}

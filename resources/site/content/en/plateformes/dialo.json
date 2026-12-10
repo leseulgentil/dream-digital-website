@@ -1,0 +1,179 @@
+{
+ "hero": {
+  "eyebrow": "Platform · Cloud contact centre",
+  "title": "Dialo: your calls and messages in one console",
+  "lead": "Dialo brings voice, WhatsApp, Messenger, email, SMS and website chat together for your agents and supervisors, with nothing to install.",
+  "icon": "head",
+  "color": "#1E3A8A",
+  "brand": "dialo",
+  "badges": [
+   "CCaaS",
+   "Omnichannel",
+   "Cloud"
+  ],
+  "cta1": [
+   "Request a demo",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See plans",
+   "/tarifs"
+  ],
+  "points": [
+   "Voice and digital channels in one agent workspace",
+   "Real-time supervision and wallboard",
+   "IVR, queues and campaigns"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "shotsHead": [
+  "Platform screenshots",
+  "Dialo at a glance"
+ ],
+ "shotsNote": "Real Dialo screens · sample data",
+ "shots": [
+  [
+   "Agent workspace",
+   "Voice and digital channels on the left, conversation in the centre, live calls on the right.",
+   "img/site/dialo-agent.webp"
+  ],
+  [
+   "Supervisor wallboard",
+   "Live overview: agents, queues and conversations by channel.",
+   "img/site/dialo-wallboard.webp"
+  ],
+  [
+   "Call in progress",
+   "Guided script, customer form and one-click call actions.",
+   "img/site/dialo-appel.webp"
+  ],
+  [
+   "Call history",
+   "Every call by channel, with filters, playback and export.",
+   "img/site/dialo-historique.webp"
+  ]
+ ],
+ "featHead": [
+  "Features",
+  "What Dialo brings to your contact centre"
+ ],
+ "feats": [
+  {
+   "i": "users",
+   "t": "Omnichannel agent workspace",
+   "d": "One screen for calls, WhatsApp, email and chat.",
+   "k": [
+    "Customer record and history",
+    "Canned replies",
+    "Transfer between agents"
+   ]
+  },
+  {
+   "i": "chart",
+   "t": "Supervision",
+   "d": "Follow your centre in real time.",
+   "k": [
+    "Live wallboard",
+    "Listen and whisper",
+    "Queue alerts"
+   ]
+  },
+  {
+   "i": "ivr",
+   "t": "IVR and queues",
+   "d": "Route each call to the right agent.",
+   "k": [
+    "Interactive voice response",
+    "Skills-based routing",
+    "Automatic call-back · [to be confirmed]"
+   ]
+  },
+  {
+   "i": "news",
+   "t": "Campaigns",
+   "d": "Outbound calls and bulk messages.",
+   "k": [
+    "Auto-dialler",
+    "WhatsApp and SMS campaigns",
+    "Results tracking"
+   ]
+  },
+  {
+   "i": "doc",
+   "t": "History and analytics",
+   "d": "Measure service quality.",
+   "k": [
+    "Full history",
+    "Exportable reports",
+    "Metrics by channel"
+   ]
+  }
+ ],
+ "cases": [
+  [
+   "head",
+   "Customer service",
+   "Answer on every channel."
+  ],
+  [
+   "bank",
+   "Collections",
+   "Call and reminder campaigns."
+  ],
+  [
+   "tool",
+   "Technical support",
+   "Tickets and follow-up."
+  ],
+  [
+   "cart",
+   "Sales",
+   "Prospecting and follow-ups."
+  ]
+ ],
+ "faq": [
+  [
+   "Do I need to install software?",
+   "No, Dialo runs in the browser. Agents only need a headset."
+  ],
+  [
+   "What is the minimum number of agents?",
+   "[to be confirmed] Dialo suits small teams and large centres alike."
+  ],
+  [
+   "Can we use our own numbers?",
+   "Yes, your DID numbers or SIP trunk can be connected to Dialo."
+  ]
+ ],
+ "band": {
+  "title": "See Dialo in action",
+  "text": "Book a demo with an expert.",
+  "cta1": [
+   "Request a demo",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "WhatsApp Business",
+   "/services/whatsapp-business"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Platforms",
+   "/services"
+  ],
+  [
+   "Dialo",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplPlateforme",
+  "menu": "svc",
+  "title": "Dialo — Dream Digital"
+ }
+}

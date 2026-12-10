@@ -29,6 +29,7 @@ use App\Http\Controllers\front_pages\HelpCenterArticle;
 use App\Http\Controllers\Front\BlogController;
 use App\Http\Controllers\Front\ContactLeadController;
 use App\Http\Controllers\Front\MarketingPageController;
+use App\Http\Controllers\Front\SitePageController;
 use App\Http\Controllers\Admin\CompanyProfileController as AdminCompanyProfileController;
 use App\Http\Controllers\Admin\ContactLeadController as AdminContactLeadController;
 use App\Http\Controllers\Admin\DataDeletionRequestsController as AdminDataDeletionRequestsController;
@@ -192,7 +193,8 @@ Route::get('/healthz', HealthController::class)->name('healthz');
 Route::get('/readyz', [HealthController::class, 'ready'])->name('readyz');
 Route::get('/.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
 Route::get('/_reset-country', [GeoDetectController::class, 'resetToGlobal'])->name('reset-country');
-Route::get('/{locale}', [Landing::class, 'index'])
+// Accueil du nouveau design (Proposition C · style Dialo).
+Route::get('/{locale}', [SitePageController::class, 'home'])
   ->whereIn('locale', ['fr', 'en'])
   ->name('front.localized.home');
 Route::get('/{locale}/test', [Sprint1TestController::class, 'global'])
@@ -206,23 +208,10 @@ Route::prefix('{country}/{locale}')
     Route::get('/test', [Sprint1TestController::class, 'test'])->name('sprint1.country.test');
   });
 
-Route::get('/products/{service}', [MarketingPageController::class, 'product'])
-  ->name('front.product');
-Route::get('/{locale}/products/{service}', [MarketingPageController::class, 'localizedProduct'])
-  ->whereIn('locale', ['fr', 'en'])
-  ->name('front.localized.product');
-
-Route::get('/blog', [BlogController::class, 'index'])->name('front.blog.index');
-Route::get('/blog/{slug}', [BlogController::class, 'show'])
-  ->where('slug', '[a-z0-9-]+')
-  ->name('front.blog.show');
-Route::get('/{locale}/blog', [BlogController::class, 'localizedIndex'])
-  ->whereIn('locale', ['fr', 'en'])
-  ->name('front.localized.blog.index');
-Route::get('/{locale}/blog/{slug}', [BlogController::class, 'localizedShow'])
-  ->whereIn('locale', ['fr', 'en'])
-  ->where('slug', '[a-z0-9-]+')
-  ->name('front.localized.blog.show');
+// Anciennes URL sans langue : redirection 301 vers les pages du nouveau site.
+Route::get('/{path}', [SitePageController::class, 'legacy'])
+  ->where('path', '(products(/[a-z0-9-]+)?|blog(/[a-z0-9-]+)?|developers|solutions|coverage|pricing|company|contact)')
+  ->name('front.legacy');
 
 Route::post('/{locale}/contact', [ContactLeadController::class, 'store'])
   ->whereIn('locale', ['fr', 'en'])
@@ -243,19 +232,12 @@ Route::get('/api/status', [ServiceStatusController::class, 'index'])
   ->middleware('throttle:60,1')
   ->name('front.service-status');
 
-Route::get('/{page}', [MarketingPageController::class, 'show'])
-  ->whereIn('page', ['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact'])
-  ->name('front.page');
-Route::get('/{locale}/{page}', [MarketingPageController::class, 'localized'])
+// Toutes les pages du site public (FR/EN), les articles du blog et les
+// anciennes URL localisées (redirigées en 301) : voir SitePageController.
+Route::get('/{locale}/{path}', [SitePageController::class, 'show'])
   ->whereIn('locale', ['fr', 'en'])
-  ->whereIn('page', ['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact'])
-  ->name('front.localized.page');
-
-// Pages legales (avant DD_PUBLIC_INDEXABLE=true)
-Route::get('/{locale}/legal/{slug}', [\App\Http\Controllers\Front\LegalController::class, 'show'])
-  ->whereIn('locale', ['fr', 'en'])
-  ->whereIn('slug', array_keys(config('dream-digital.legal.pages', [])))
-  ->name('front.localized.legal');
+  ->where('path', '[a-z0-9/-]+')
+  ->name('front.site.page');
 
 // locale
 Route::get('/lang/{locale}', [LanguageController::class, 'swap']);

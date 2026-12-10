@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Solutions",
+  "title": "Messagerie d’entreprise : SMS, WhatsApp et USSD",
+  "lead": "Parlez à vos clients sur le canal qu’ils utilisent : SMS professionnels, OTP, WhatsApp Business et USSD, depuis une seule API et un seul contrat.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "SMS",
+   "WhatsApp",
+   "USSD"
+  ],
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "Expéditeur à votre marque",
+   "Campagnes et notifications",
+   "Rapports de livraison"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "layers",
+   "Plusieurs canaux, une API",
+   "Basculez du WhatsApp vers le SMS si le message n’est pas lu · [à valider]"
+  ],
+  [
+   "eye",
+   "Rapports par canal",
+   "Livraison, lecture et réponses au même endroit."
+  ],
+  [
+   "shield",
+   "Consentement géré",
+   "Opt-in, désinscription et listes d’exclusion."
+  ]
+ ],
+ "steps": [
+  [
+   "Choisissez vos canaux",
+   "SMS, WhatsApp, USSD selon vos clients."
+  ],
+  [
+   "Intégrez",
+   "API, fichier ou plateforme web."
+  ],
+  [
+   "Mesurez",
+   "Rapports de livraison et de réponse."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "Vérification",
+   "Codes OTP par SMS ou WhatsApp."
+  ],
+  [
+   "alert",
+   "Notifications",
+   "Alertes de compte et de service."
+  ],
+  [
+   "news",
+   "Campagnes",
+   "Promotions aux clients qui ont accepté."
+  ],
+  [
+   "ussd",
+   "Self-service",
+   "Menus USSD sans Internet."
+  ]
+ ],
+ "specs": [
+  [
+   "Canaux",
+   "SMS, WhatsApp Business, USSD"
+  ],
+  [
+   "Intégration",
+   "API REST, SMPP, fichiers"
+  ],
+  [
+   "Rapports",
+   "Webhooks, export CSV"
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je utiliser plusieurs canaux dans un même contrat ?",
+   "Oui, un contrat unique couvre les canaux que vous activez."
+  ]
+ ],
+ "band": {
+  "title": "Choisissez vos canaux",
+  "text": "Un conseiller construit l’offre adaptée à vos volumes.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "SMS",
+   "/services/sms"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Messagerie",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "ent",
+  "title": "Messagerie — Dream Digital"
+ }
+}

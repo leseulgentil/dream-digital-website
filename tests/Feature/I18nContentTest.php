@@ -9,48 +9,35 @@ class I18nContentTest extends TestCase
 {
     use RefreshDatabase;
 
-    public function test_en_home_meta_description_is_english(): void
+    public function test_en_page_renders_english_content(): void
     {
-        $response = $this->get('/en');
-        $response->assertOk();
-        $response->assertSee('The telecom operator connecting modern enterprises', false);
-        $response->assertDontSee('L\'opérateur télécom qui connecte les entreprises modernes', false);
-    }
-
-    public function test_fr_home_meta_description_is_french(): void
-    {
-        $response = $this->get('/fr');
-        $response->assertOk();
-        $response->assertSee('L&#039;opérateur télécom qui connecte les entreprises modernes', false);
-    }
-
-    public function test_en_product_page_renders_english_description(): void
-    {
-        $this->get('/en/products/sms-a2p')
+        $this->get('/en/services/sms')
             ->assertOk()
-            ->assertSee('Application-to-person messaging', false)
-            ->assertDontSee('Messagerie applicatif-à-personne', false);
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('Business SMS, OTP and campaigns', false)
+            ->assertDontSee('SMS professionnels, OTP et campagnes', false);
     }
 
-    public function test_en_coverage_page_renders_english_lead(): void
+    public function test_fr_page_keeps_french_content(): void
     {
-        $this->get('/en/coverage')
+        $this->get('/fr/services/sms')
             ->assertOk()
-            ->assertSee('Our infrastructure covers 200+ destinations worldwide', false);
+            ->assertSee('<html lang="fr">', false)
+            ->assertSee('SMS professionnels, OTP et campagnes', false);
     }
 
-    public function test_en_solutions_page_renders_english_industries(): void
+    public function test_untranslated_en_page_falls_back_to_french_and_says_so(): void
     {
-        $this->get('/en/solutions')
+        // Tant que la traduction n'existe pas, le contenu FR est servi avec lang="fr".
+        $this->get('/en/carriers')
             ->assertOk()
-            ->assertSee('Transactional OTP, fraud alerts', false)
-            ->assertSee('Order confirmations, delivery notifications', false);
+            ->assertSee('<html lang="fr">', false);
     }
 
-    public function test_fr_product_page_keeps_french_description(): void
+    public function test_en_menu_is_english(): void
     {
-        $this->get('/fr/products/voice')
+        $this->get('/en/services')
             ->assertOk()
-            ->assertSee('Terminaisons voix grossiste', false);
+            ->assertSee('href="http://127.0.0.1:8888/en/carriers', false);
     }
 }

@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Interconnexion",
+  "title": "Interconnexion SMPP et SIP",
+  "lead": "Reliez votre plateforme à la nôtre par des binds SMPP et des trunks SIP dédiés, testés avec vous avant la mise en production.",
+  "icon": "plug",
+  "color": "#0B4847",
+  "badges": [
+   "SMPP",
+   "SIP",
+   "VPN"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Paramètres techniques",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "Binds dédiés",
+   "Tests d’interopérabilité",
+   "Contact technique dédié"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "lock",
+   "Connexions sécurisées",
+   "Liste blanche d’IP et VPN IPsec sur demande."
+  ],
+  [
+   "tool",
+   "Tests encadrés",
+   "Plan de tests partagé, résultats documentés."
+  ],
+  [
+   "user",
+   "Interlocuteur dédié",
+   "Un ingénieur suit votre interconnexion."
+  ]
+ ],
+ "steps": [
+  [
+   "Formulaire technique",
+   "Destinations, volumes, protocole, adresses IP."
+  ],
+  [
+   "Échange des paramètres",
+   "Identifiants, ports, codecs, numérotation."
+  ],
+  [
+   "Tests et recette",
+   "Validation du trafic et des rapports avant production."
+  ]
+ ],
+ "cases": [
+  [
+   "sms",
+   "SMS A2P",
+   "Bind SMPP pour votre trafic de messages."
+  ],
+  [
+   "voice",
+   "Voix",
+   "Trunk SIP pour terminaison et transit."
+  ],
+  [
+   "did",
+   "Numéros",
+   "Livraison des appels entrants."
+  ],
+  [
+   "refresh",
+   "Redondance",
+   "Binds et trunks sur plusieurs points d’accès · [à valider]"
+  ]
+ ],
+ "specs": [
+  [
+   "SMPP",
+   "Version 3.4, binds TRX, TX et RX"
+  ],
+  [
+   "SIP",
+   "UDP, TCP, TLS"
+  ],
+  [
+   "Sécurité",
+   "Liste blanche d’IP, VPN IPsec"
+  ],
+  [
+   "Supervision",
+   "Alertes et rapports partagés"
+  ]
+ ],
+ "faq": [
+  [
+   "Quelles informations fournir ?",
+   "Vos adresses IP, les destinations visées, vos volumes estimés et le protocole souhaité."
+  ],
+  [
+   "Proposez-vous un VPN ?",
+   "Oui, sur demande pour les volumes importants."
+  ]
+ ],
+ "band": {
+  "title": "Démarrons l’interconnexion",
+  "text": "Remplissez le formulaire technique, un ingénieur vous recontacte.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Statut des services",
+   "/developpeurs/statut"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "Interconnexion SMPP et SIP",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Interconnexion SMPP et SIP — Dream Digital"
+ }
+}

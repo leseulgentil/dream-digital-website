@@ -1,0 +1,114 @@
+{
+ "eyebrow": "Développeurs · Démarrage",
+ "title": "Envoyez votre premier SMS en quelques minutes",
+ "lead": "Ce guide utilise la sandbox : aucun message n’est réellement envoyé et rien n’est facturé.",
+ "badges": [
+  "Sandbox",
+  "Quickstart"
+ ],
+ "secs": [
+  {
+   "id": "cle",
+   "title": "1. Obtenez une clé de test",
+   "paras": [
+    "Demandez l’accès développeur à votre conseiller ou depuis l’espace client. La clé de test commence par dd_test_ · [format à valider]."
+   ]
+  },
+  {
+   "id": "appel",
+   "title": "2. Faites votre premier appel",
+   "paras": [
+    "Remplacez $DD_API_KEY par votre clé de test."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl -X POST https://api.dream-digital.info/v1/sms \\\n  -H \"Authorization: Bearer $DD_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"DREAMDIGI\", \"to\": \"+243XXXXXXXXX\", \"text\": \"Votre code : 482913\"}'"
+    ],
+    [
+     "Python",
+     "import os, requests\n\nr = requests.post(\n    \"https://api.dream-digital.info/v1/sms\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DD_API_KEY']}\"},\n    json={\"from\": \"DREAMDIGI\", \"to\": \"+243XXXXXXXXX\", \"text\": \"Votre code : 482913\"},\n    timeout=10,\n)\nprint(r.json()[\"status\"])"
+    ],
+    [
+     "PHP",
+     "<?php\n$ch = curl_init(\"https://api.dream-digital.info/v1/sms\");\ncurl_setopt_array($ch, [\n  CURLOPT_POST => true,\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\"Authorization: Bearer \" . getenv(\"DD_API_KEY\"), \"Content-Type: application/json\"],\n  CURLOPT_POSTFIELDS => json_encode([\"from\" => \"DREAMDIGI\", \"to\" => \"+243XXXXXXXXX\", \"text\" => \"Votre code : 482913\"]),\n]);\necho curl_exec($ch);"
+    ],
+    [
+     "JavaScript",
+     "const r = await fetch(\"https://api.dream-digital.info/v1/sms\", {\n  method: \"POST\",\n  headers: { Authorization: `Bearer ${process.env.DD_API_KEY}`, \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ from: \"DREAMDIGI\", to: \"+243XXXXXXXXX\", text: \"Votre code : 482913\" }),\n});\nconsole.log((await r.json()).status);"
+    ]
+   ]
+  },
+  {
+   "id": "webhook",
+   "title": "3. Recevez le statut",
+   "paras": [
+    "Exposez une URL HTTPS qui accepte une requête POST en JSON et renvoie 200."
+   ],
+   "bul": [
+    "La sandbox renvoie delivered après quelques secondes",
+    "Les numéros +243XXXXXXXXX sont acceptés en test"
+   ]
+  },
+  {
+   "id": "prod",
+   "title": "4. Passez en production",
+   "paras": [
+    "Votre conseiller active la clé de production après validation de votre expéditeur et de vos modèles."
+   ]
+  }
+ ],
+ "docs": [
+  [
+   "API et documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox et Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP et SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "API eSIM",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Statut des services",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Testez dans la sandbox",
+  "text": "Clé de test, numéros fictifs, aucun message réellement envoyé ni facturé.",
+  "cta": "Ouvrir le Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#4338ca",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Développeurs",
+   "/developpeurs/api"
+  ],
+  [
+   "Sandbox et Quickstart",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "svc",
+  "title": "Sandbox et Quickstart — Dream Digital"
+ }
+}

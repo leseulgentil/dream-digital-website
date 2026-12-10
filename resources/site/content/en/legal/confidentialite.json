@@ -1,0 +1,153 @@
+{
+ "eyebrow": "Legal information",
+ "title": "Privacy policy",
+ "lead": "How Dream Digital collects, uses and protects the personal data of its customers, website visitors and service users.",
+ "updated": "[date to be confirmed]",
+ "version": "version 0.1 · template",
+ "others": [
+  [
+   "Privacy policy",
+   "/legal/confidentialite"
+  ],
+  [
+   "Terms of service",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Data deletion",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Messaging consent",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Acceptable use",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Legal notice",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Security",
+   "/legal/securite"
+  ],
+  [
+   "Terms of sale",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "secs": [
+  [
+   "Who we are",
+   [
+    "The data controller is Dream Digital SARL, [head office address to be confirmed], company reg. [to be confirmed], nat. ID [to be confirmed]. Contact for data questions: privacy@dream-digital.info · [address to be confirmed]."
+   ]
+  ],
+  [
+   "Data we collect",
+   [
+    "We only collect the data our services need."
+   ],
+   [
+    "Identity and contact data: name, company, email, phone",
+    "Account and billing data",
+    "Technical data: IP address, connection logs, delivery statuses",
+    "Content of messages carried for our customers, kept only as long as needed to deliver them · [period to be confirmed]"
+   ]
+  ],
+  [
+   "Why we use it",
+   [],
+   [
+    "Provide and bill our services",
+    "Answer your requests",
+    "Keep services secure and prevent fraud",
+    "Meet our legal and regulatory obligations"
+   ]
+  ],
+  [
+   "Data received from Meta platforms",
+   [
+    "When you use our WhatsApp Business services, we process data sent by Meta (number, profile name, messages) only to carry our customers’ conversations. We do not sell it or use it for advertising."
+   ]
+  ],
+  [
+   "Recipients",
+   [
+    "Authorised staff, our technical processors (cloud hosting, telecom carriers) and authorities where the law requires it."
+   ]
+  ],
+  [
+   "Retention periods",
+   [],
+   null,
+   [
+    [
+     "Category",
+     "Period"
+    ],
+    [
+     "Account data",
+     "Contract term then [to be confirmed]"
+    ],
+    [
+     "Technical logs and CDRs",
+     "[to be confirmed]"
+    ],
+    [
+     "Contact requests",
+     "[to be confirmed]"
+    ]
+   ]
+  ],
+  [
+   "Your rights",
+   [
+    "You can ask to access, correct, delete or port your data, and object to some processing."
+   ]
+  ],
+  [
+   "How to ask for your data to be deleted",
+   [
+    "Use the form on the Data deletion page or write to privacy@dream-digital.info. We answer within [period to be confirmed]."
+   ]
+  ],
+  [
+   "Transfers outside your country",
+   [
+    "Our platforms are hosted in the cloud; some data may be processed outside your country with appropriate safeguards · [to be confirmed]."
+   ]
+  ],
+  [
+   "Contact and complaints",
+   [
+    "For any question: privacy@dream-digital.info. You can also contact your country’s data protection authority."
+   ]
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Legal information",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Privacy policy",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Privacy policy — Dream Digital"
+ }
+}

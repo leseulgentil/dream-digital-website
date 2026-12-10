@@ -1,0 +1,157 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "SMS professionnels, OTP et campagnes",
+  "lead": "Envoyez des SMS à votre marque vers les mobiles d’Afrique et du monde : codes de vérification, alertes, rappels et campagnes, avec un rapport de livraison pour chaque message.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "A2P",
+   "OTP",
+   "SMPP 3.4",
+   "API REST"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Lire la documentation",
+   "/developpeurs/api"
+  ],
+  "points": [
+   "Expéditeur alphanumérique à votre marque · selon les pays",
+   "Rapports de livraison (DLR) en temps réel",
+   "API REST, SMPP ou interface web"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "bolt",
+   "Livraison rapide des OTP",
+   "Des routes choisies pour les messages urgents, avec priorité sur les codes de vérification."
+  ],
+  [
+   "eye",
+   "Suivi message par message",
+   "Chaque SMS reçoit un statut : accepté, livré, échoué, avec le motif de l’échec."
+  ],
+  [
+   "shield",
+   "Expéditeur protégé",
+   "Enregistrement de votre nom d’expéditeur auprès des opérateurs, là où la réglementation l’exige."
+  ]
+ ],
+ "steps": [
+  [
+   "Créez votre compte",
+   "Votre conseiller ouvre l’accès et vous remet une clé API de test."
+  ],
+  [
+   "Enregistrez votre expéditeur",
+   "Nous déclarons votre nom d’expéditeur et vos modèles là où c’est requis."
+  ],
+  [
+   "Envoyez et suivez",
+   "Envoyez par API, SMPP ou fichier ; suivez les livraisons en temps réel."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "Codes OTP",
+   "Connexion, paiement, réinitialisation de mot de passe."
+  ],
+  [
+   "alert",
+   "Alertes",
+   "Transactions bancaires, incidents, sécurité."
+  ],
+  [
+   "cal",
+   "Rappels",
+   "Rendez-vous, échéances, livraisons."
+  ],
+  [
+   "news",
+   "Campagnes",
+   "Promotions envoyées aux clients qui ont donné leur accord."
+  ]
+ ],
+ "specs": [
+  [
+   "Protocoles",
+   "API REST (JSON), SMPP 3.4, envoi par fichier"
+  ],
+  [
+   "Expéditeur",
+   "Alphanumérique ou numérique, selon la réglementation de chaque pays"
+  ],
+  [
+   "Encodage",
+   "GSM 7 bits et Unicode (UCS-2), messages longs concaténés"
+  ],
+  [
+   "Accusés de réception",
+   "DLR par webhook ou SMPP deliver_sm"
+  ],
+  [
+   "Débit",
+   "[débit par seconde à valider]"
+  ],
+  [
+   "Couverture",
+   "Voir la page Disponibilité par pays · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je envoyer avec le nom de ma marque ?",
+   "Oui, dans les pays qui l’autorisent. Certains pays imposent un enregistrement préalable de l’expéditeur ; nous nous en chargeons avec vous."
+  ],
+  [
+   "Comment suis-je facturé ?",
+   "Au message livré ou envoyé selon la destination et votre contrat. La grille est publiée sur la page Tarifs pour les destinations courantes."
+  ],
+  [
+   "Quelle différence entre SMS pro et SMS wholesale ?",
+   "Le SMS pro s’adresse aux entreprises qui envoient leurs propres messages. Le wholesale s’adresse aux opérateurs et agrégateurs qui revendent du trafic."
+  ],
+  [
+   "Les campagnes marketing sont-elles autorisées ?",
+   "Oui, uniquement vers des destinataires qui ont donné leur accord et avec une option de désinscription (STOP). Voir notre politique de consentement."
+  ]
+ ],
+ "band": {
+  "title": "Prêt à envoyer vos premiers SMS ?",
+  "text": "Obtenez un tarif pour vos destinations ou testez l’API dans la sandbox.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Ouvrir le Quickstart",
+   "/developpeurs/quickstart"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "SMS",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "SMS — Dream Digital"
+ }
+}

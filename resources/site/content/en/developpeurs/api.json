@@ -1,0 +1,157 @@
+{
+ "eyebrow": "Developers · Reference",
+ "title": "Dream Digital REST API",
+ "lead": "Send SMS, receive delivery receipts and track your messages from your application. URL and examples are mock-up values · [to be confirmed].",
+ "badges": [
+  "REST",
+  "JSON",
+  "Webhooks",
+  "v1"
+ ],
+ "docs": [
+  [
+   "API and documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox and Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP and SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "eSIM API",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Service status",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Try it in the sandbox",
+  "text": "Test key, dummy numbers, nothing actually sent or billed.",
+  "cta": "Open the Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#4338ca",
+ "secs": [
+  {
+   "id": "auth",
+   "title": "Authentication",
+   "paras": [
+    "Every request carries your API key in the Authorization header as a Bearer token. Keep the key on your server, never in a mobile app or web page."
+   ],
+   "bul": [
+    "One test key and one live key per account",
+    "Key rotation from the customer area · [to be confirmed]"
+   ]
+  },
+  {
+   "id": "send",
+   "title": "Send an SMS",
+   "paras": [
+    "POST /v1/sms creates a message. The response holds the message ID and its initial status."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl -X POST https://api.dream-digital.info/v1/sms \\\n  -H \"Authorization: Bearer $DD_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\"from\": \"DREAMDIGI\", \"to\": \"+243XXXXXXXXX\", \"text\": \"Your code : 482913\"}'"
+    ],
+    [
+     "Python",
+     "import os, requests\n\nr = requests.post(\n    \"https://api.dream-digital.info/v1/sms\",\n    headers={\"Authorization\": f\"Bearer {os.environ['DD_API_KEY']}\"},\n    json={\"from\": \"DREAMDIGI\", \"to\": \"+243XXXXXXXXX\", \"text\": \"Your code : 482913\"},\n    timeout=10,\n)\nprint(r.json()[\"status\"])"
+    ],
+    [
+     "PHP",
+     "<?php\n$ch = curl_init(\"https://api.dream-digital.info/v1/sms\");\ncurl_setopt_array($ch, [\n  CURLOPT_POST => true,\n  CURLOPT_RETURNTRANSFER => true,\n  CURLOPT_HTTPHEADER => [\"Authorization: Bearer \" . getenv(\"DD_API_KEY\"), \"Content-Type: application/json\"],\n  CURLOPT_POSTFIELDS => json_encode([\"from\" => \"DREAMDIGI\", \"to\" => \"+243XXXXXXXXX\", \"text\" => \"Your code : 482913\"]),\n]);\necho curl_exec($ch);"
+    ],
+    [
+     "JavaScript",
+     "const r = await fetch(\"https://api.dream-digital.info/v1/sms\", {\n  method: \"POST\",\n  headers: { Authorization: `Bearer ${process.env.DD_API_KEY}`, \"Content-Type\": \"application/json\" },\n  body: JSON.stringify({ from: \"DREAMDIGI\", to: \"+243XXXXXXXXX\", text: \"Your code : 482913\" }),\n});\nconsole.log((await r.json()).status);"
+    ]
+   ]
+  },
+  {
+   "id": "status",
+   "title": "Statuses and webhooks",
+   "paras": [
+    "Set a callback_url to receive every status change."
+   ],
+   "table": [
+    [
+     "Status",
+     "Meaning"
+    ],
+    [
+     "accepted",
+     "Accepted by the platform"
+    ],
+    [
+     "delivered",
+     "Delivered to the handset"
+    ],
+    [
+     "failed",
+     "Failed, with an error code"
+    ],
+    [
+     "expired",
+     "Not delivered within the validity period"
+    ]
+   ]
+  },
+  {
+   "id": "errors",
+   "title": "Error codes",
+   "table": [
+    [
+     "HTTP code",
+     "Case"
+    ],
+    [
+     "400",
+     "Missing or invalid parameter"
+    ],
+    [
+     "401",
+     "Missing or invalid API key"
+    ],
+    [
+     "402",
+     "Insufficient credit"
+    ],
+    [
+     "429",
+     "Too many requests"
+    ]
+   ]
+  }
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Developers",
+   "/developpeurs/api"
+  ],
+  [
+   "API and documentation",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "svc",
+  "title": "API and documentation — Dream Digital"
+ }
+}

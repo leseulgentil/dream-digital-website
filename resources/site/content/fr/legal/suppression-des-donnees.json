@@ -1,0 +1,164 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Suppression des données",
+ "lead": "Comment demander la suppression de vos données personnelles, y compris celles reçues via WhatsApp, Facebook ou Instagram.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Ce que vous pouvez demander",
+   [
+    "Vous pouvez demander la suppression des données personnelles que Dream Digital détient sur vous : données de contact, de compte, historiques de conversation traités pour nos clients."
+   ]
+  ],
+  [
+   "Comment faire",
+   [],
+   [
+    "Remplir le formulaire ci-dessous",
+    "Ou écrire à privacy@dream-digital.info avec l’objet « Suppression de données »",
+    "Ou répondre STOP à un message reçu pour cesser de recevoir des messages (cela ne supprime pas les données)"
+   ]
+  ],
+  [
+   "Vérification de votre identité",
+   [
+    "Pour protéger vos données, nous pouvons vous demander de confirmer votre identité, par exemple par un code envoyé au numéro concerné."
+   ]
+  ],
+  [
+   "Délai de traitement",
+   [
+    "Nous confirmons la réception sous [délai à valider] et réalisons la suppression sous [délai à valider], sauf obligation légale de conservation."
+   ]
+  ],
+  [
+   "Données que nous devons conserver",
+   [
+    "Certaines données (facturation, CDR, obligations réglementaires des opérateurs) peuvent être conservées pendant la durée imposée par la loi, puis supprimées."
+   ]
+  ],
+  [
+   "Suivi de votre demande",
+   [
+    "Un numéro de demande vous est communiqué ; vous pouvez l’utiliser pour suivre le traitement."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Nom et prénom",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "email",
+   "label": "E-mail",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Numéro de téléphone concerné",
+   "type": "tel",
+   "ph": "+243 …",
+   "ac": "tel"
+  },
+  {
+   "id": "scopes",
+   "label": "Données concernées",
+   "type": "checks",
+   "opts": [
+    [
+     "account",
+     "Compte client"
+    ],
+    [
+     "whatsapp",
+     "Conversations WhatsApp"
+    ],
+    [
+     "sms",
+     "Messages SMS"
+    ],
+    [
+     "contact_requests",
+     "Demandes de contact"
+    ],
+    [
+     "all",
+     "Toutes mes données"
+    ]
+   ]
+  },
+  {
+   "id": "message",
+   "label": "Précisions",
+   "type": "area"
+  }
+ ],
+ "formTitle": "Formulaire de demande de suppression",
+ "formLead": "Les demandes sont suivies dans l’administration Dream Digital.",
+ "submit": "Envoyer ma demande de suppression",
+ "conf": "vous recevez un e-mail avec le numéro de votre demande.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Suppression des données",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Suppression des données — Dream Digital"
+ },
+ "form": "data-deletion"
+}

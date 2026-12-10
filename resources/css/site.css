@@ -1,0 +1,120 @@
+/*
+ * Site public Dream Digital — maquette « Proposition C · style Dialo ».
+ * Règles communes reprises de la maquette (bloc <helmet> de chaque écran)
+ * + classes des composants interactifs (méga-menu, menu mobile, filtres).
+ * Polices : Montserrat (texte) et JetBrains Mono (code), chargées dans le layout.
+ */
+:root {
+  --dd-accent: #0B4847;
+  --dd-accent-dark: #083433;
+  --dd-mint: #BEEFCE;
+  --dd-ink: #2d2d2d;
+  --dd-muted: #6e6e6e;
+  --dd-line: #e6e6e6;
+  --dd-bg: #f4f4f4;
+  --dd-soft: #E2E9E9;
+}
+
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body.site { margin: 0; background: var(--dd-bg); color: var(--dd-ink); font: 500 15px/1.55 'Montserrat', system-ui, sans-serif; }
+body.site.is-locked { overflow: hidden; }
+[hidden] { display: none !important; }
+
+.dd, .dd * { box-sizing: border-box; }
+.dd a { color: var(--dd-accent-dark); text-decoration: none; }
+.dd a:hover { color: var(--dd-accent); text-decoration: underline; }
+.dd button, .dd input, .dd select, .dd textarea { font-family: inherit; }
+.dd button { cursor: pointer; }
+.dd { container-type: inline-size; font-variant-numeric: tabular-nums; }
+.dd img { max-width: 100%; }
+.dd code, .dd pre, .dd kbd { font-family: 'JetBrains Mono', ui-monospace, monospace; }
+
+.mb { display: none !important; }
+@container (max-width: 1300px) { .nvi { display: none !important; } }
+@container (max-width: 960px) { .dk { display: none !important; } .mb { display: flex !important; } }
+.g2, .g3, .g4 { display: grid; gap: 12px; }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@container (max-width: 1100px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 960px) { .g3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@container (max-width: 640px) { .g2, .g3, .g4 { grid-template-columns: minmax(0, 1fr); } }
+
+.lift { transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.lift:hover { transform: translateY(-2px); border-color: var(--dd-accent) !important; box-shadow: 0 6px 20px rgba(20, 20, 20, .08); text-decoration: none !important; }
+.row { transition: background .12s ease; }
+.row:hover { background: #fafafa; text-decoration: none !important; }
+.fade { animation: ddfade .16s ease-out; }
+@keyframes ddfade { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.dd :focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(11, 72, 71, .35); }
+.tbl { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tbl th { text-align: left; font-size: 12px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--dd-muted); background: #fafafa; padding: 10px 14px; border-bottom: 1px solid var(--dd-line); }
+.tbl td { padding: 12px 14px; border-bottom: 1px solid var(--dd-line); vertical-align: top; }
+.fld { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #d0d0d0; border-radius: 10px; background: #FFFFFF; color: var(--dd-ink); font-size: 14.5px; }
+.fld:focus { border-color: var(--dd-accent); }
+.fld[aria-invalid="true"] { border-color: #b42318; }
+@media (prefers-reduced-motion: reduce) { .dd * { animation: none !important; transition: none !important; } html { scroll-behavior: auto; } }
+@media print { .noprint, .site-header, footer.dd, .site-cookie { display: none !important; } }
+
+/* Lien d'évitement */
+.site-skip { position: absolute; left: 12px; top: -60px; z-index: 100; padding: 10px 14px; border-radius: 10px; background: #FFFFFF; color: var(--dd-accent-dark); font-weight: 700; }
+.site-skip:focus { top: 12px; }
+
+/* ---------- En-tête ---------- */
+.site-nav-link { height: 64px; padding: 0 9px; border: 0; background: transparent; display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none !important; color: rgba(255, 255, 255, .84) !important; }
+.site-nav-link:hover { color: #FFFFFF !important; }
+.site-nav-link.is-current { color: #FFFFFF !important; box-shadow: inset 0 -3px 0 var(--dd-mint); }
+.site-nav-link[aria-expanded="true"] { color: #FFFFFF !important; background: rgba(255, 255, 255, .14); box-shadow: inset 0 -3px 0 var(--dd-mint); }
+.site-chev { opacity: .8; transition: transform .15s ease; }
+.site-nav-link[aria-expanded="true"] .site-chev { transform: rotate(180deg); }
+.site-hbtn { height: 40px; padding: 0 10px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid rgba(255, 255, 255, .35); border-radius: 10px; background: rgba(255, 255, 255, .08); color: #FFFFFF !important; font-size: 13px; font-weight: 600; text-decoration: none !important; }
+.site-hbtn:hover { background: rgba(255, 255, 255, .16); }
+.site-mega-item { display: flex; gap: 12px; align-items: center; padding: 8px 10px; border-radius: 10px; text-decoration: none !important; background: transparent; color: var(--dd-ink) !important; }
+.site-mega-item.is-on { background: var(--dd-soft); color: var(--dd-accent-dark) !important; }
+.site-pill-dark { padding: 1px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .35); background: rgba(255, 255, 255, .12); font-size: 12px; font-weight: 600; }
+.site-benefit { display: flex; gap: 8px; font-size: 13.5px; font-weight: 600; }
+.site-benefit::before { content: ""; width: 18px; height: 18px; flex-shrink: 0; margin-top: 1px; border-radius: 50%; background: #e6f5f0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230b8b6b' stroke-width='3.4'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center / 11px no-repeat; }
+.site-m-row { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 12px; text-align: left; padding: 0 14px; border: 0; border-bottom: 1px solid var(--dd-line); background: #FFFFFF; color: var(--dd-ink) !important; text-decoration: none !important; font: inherit; }
+.site-m-ico { width: 32px; height: 32px; border-radius: 9px; background: var(--dd-soft); display: grid; place-items: center; }
+.site-m-item { width: 100%; min-height: 54px; display: flex; align-items: center; gap: 12px; text-align: left; padding: 8px 14px; border: 0; border-top: 1px solid var(--dd-line); background: #FFFFFF; color: var(--dd-ink); font: inherit; }
+.site-mobile:not([hidden]) { display: flex !important; }
+
+/* ---------- Composants des gabarits ---------- */
+.site-faq-sign { transition: transform .15s ease; }
+.site-flexcol:not([hidden]) { display: flex; }
+.site-chip { min-height: 38px; padding: 0 14px; border: 1px solid #d0d0d0; border-radius: 999px; font-size: 13.5px; font-weight: 700; }
+.site-alert { border-radius: 12px; padding: 12px 16px; font-weight: 600; }
+.site-alert--ok { background: #e6f5f0; color: #075c46; border: 1px solid #9fd7c4; }
+.site-alert--err { background: #fdecea; color: #8a1c13; border: 1px solid #f3b4ad; }
+.site-field-error { color: #b42318; font-size: 13px; font-weight: 600; }
+.site-prose p { margin: 0 0 12px; }
+.site-prose ul, .site-prose ol { margin: 0 0 12px; padding-left: 22px; }
+.site-prose img { height: auto; border-radius: 12px; }
+.site-prose h2, .site-prose h3 { margin: 18px 0 8px; line-height: 1.25; }
+
+/* ---------- Bandeau cookies ---------- */
+.site-cookie { position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 90; max-width: 760px; margin: 0 auto; padding: 16px 18px; border-radius: 16px; background: #FFFFFF; border: 1px solid var(--dd-line); box-shadow: 0 20px 60px rgba(20, 20, 20, .2); display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; font: 500 14px/1.5 'Montserrat', system-ui, sans-serif; color: var(--dd-ink); }
+.site-cookie p { margin: 0; flex: 1 1 320px; }
+.site-cookie a { color: var(--dd-accent-dark); text-decoration: underline; }
+.site-cookie button { min-height: 42px; padding: 0 16px; border-radius: 10px; font-weight: 700; font-family: inherit; cursor: pointer; }
+.site-cookie .is-primary { border: 0; background: var(--dd-accent); color: #FFFFFF; }
+.site-cookie .is-ghost { border: 1px solid #d0d0d0; background: #FFFFFF; color: var(--dd-ink); }
+
+/* ---- Accueil (DialoStyle.dc.html) ---- */
+.ctab { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) 100px; }
+.rtab { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) 70px 110px; }
+@container (max-width: 1480px) { .xl { display: none !important; } }
+@container (max-width: 1280px) { .xxl { display: none !important; } }
+@container (max-width: 960px) {
+  .ctab { grid-template-columns: minmax(0, 1fr) auto; }
+  .rtab { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; }
+}
+.flow { stroke-dasharray: 3 9; animation: ddflow 2.2s linear infinite; }
+@keyframes ddflow { to { stroke-dashoffset: -48; } }
+.pulse { animation: ddpulse 2.4s ease-out infinite; }
+@keyframes ddpulse { 0% { box-shadow: 0 0 0 0 rgba(11, 72, 71, .45); } 100% { box-shadow: 0 0 0 16px rgba(11, 72, 71, 0); } }
+.site-flexrow:not([hidden]) { display: flex; }
+@media (prefers-reduced-motion: reduce) { .flow, .pulse { animation: none !important; } }
+
+/* Un élément masqué l'emporte toujours sur les classes d'affichage responsive (.mb, .dk…). */
+.dd [hidden], .dd[hidden], [hidden] { display: none !important; }

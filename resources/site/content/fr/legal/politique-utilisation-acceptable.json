@@ -1,0 +1,103 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Politique d’utilisation acceptable",
+ "lead": "Ce qui est interdit sur nos réseaux et plateformes de messagerie et de voix.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Contenus interdits",
+   [],
+   [
+    "Messages non sollicités (spam)",
+    "Contenus illicites, frauduleux ou trompeurs",
+    "Hameçonnage et usurpation d’identité",
+    "Contenus haineux ou violents"
+   ]
+  ],
+  [
+   "Trafic interdit",
+   [],
+   [
+    "Trafic détourné ou artificiellement gonflé",
+    "Usurpation de numéro d’appelant",
+    "Contournement des règles des opérateurs"
+   ]
+  ],
+  [
+   "Contrôles",
+   [
+    "Nous surveillons le trafic pour détecter les abus et pouvons bloquer un envoi suspect."
+   ]
+  ],
+  [
+   "Sanctions",
+   [
+    "Suspension immédiate du compte en cas d’abus grave · [à valider]."
+   ]
+  ],
+  [
+   "Signaler un abus",
+   [
+    "abuse@dream-digital.info · [adresse à valider]"
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Politique d’utilisation acceptable",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Politique d’utilisation acceptable — Dream Digital"
+ }
+}

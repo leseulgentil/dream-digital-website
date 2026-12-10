@@ -36,7 +36,7 @@ class PageRequest extends FormRequest
             'reading_time' => ['nullable', 'string', 'max:40'],
             'image_alt' => ['nullable', 'string', 'max:220'],
             'image_credit' => ['nullable', 'string', 'max:220'],
-            'image_source_url' => ['nullable', 'string', 'max:500'],
+            'image_source_url' => ['nullable', 'string', 'max:500', 'url:http,https'],
             'tags' => ['nullable', 'string', 'max:500'],
             'seo_keywords' => ['nullable', 'string', 'max:500'],
             'canonical_url' => ['nullable', 'url:https', 'max:500'],

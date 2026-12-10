@@ -1,0 +1,136 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Banques et fintechs",
+  "title": "Banques et fintechs : sécuriser et informer vos clients",
+  "lead": "Codes OTP, alertes de transaction et centre de contact pour accompagner vos clients en toute sécurité.",
+  "icon": "bank",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS et OTP",
+   "WhatsApp Business",
+   "Dialo"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "lock",
+   "Sécurité des accès",
+   "Des codes OTP qui arrivent vite, même aux heures de pointe."
+  ],
+  [
+   "alert",
+   "Alertes en temps réel",
+   "Informer chaque client de chaque opération."
+  ],
+  [
+   "head",
+   "Relation client",
+   "Répondre vite sur le canal choisi par le client."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS et OTP",
+   "Codes de vérification et alertes.",
+   "/services/sms"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Notifications et service client.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Centre de contact omnicanal.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "ussd",
+   "USSD",
+   "Services sans Internet.",
+   "/services/ussd",
+   "#6366f1"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Le client se connecte",
+   "Votre application demande un code OTP par API."
+  ],
+  [
+   "Le code est livré",
+   "Par SMS, avec bascule possible vers un autre canal."
+  ],
+  [
+   "Le conseiller prend le relais",
+   "En cas de question, la conversation arrive dans Dialo."
+  ]
+ ],
+ "faq": [
+  [
+   "Vos routes OTP sont-elles prioritaires ?",
+   "Nous choisissons des routes adaptées aux messages urgents. [engagements à valider]"
+  ]
+ ],
+ "band": {
+  "title": "Sécurisez vos parcours",
+  "text": "Parlez à un expert de vos volumes OTP.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "SMS et OTP",
+   "/services/sms"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Banques et fintechs",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Banques et fintechs — Dream Digital"
+ }
+}

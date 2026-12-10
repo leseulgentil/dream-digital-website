@@ -1,0 +1,100 @@
+{
+ "eyebrow": "Developers · Status",
+ "title": "Service status",
+ "lead": "The state of our platforms and the incident history for the last 30 days.",
+ "overall": "All services operational",
+ "demo": "Demo data: this page will be fed by our monitoring tool.",
+ "svcs": [
+  [
+   "SMS API",
+   "Sending and delivery receipts",
+   "ok",
+   "Operational",
+   [
+    12
+   ]
+  ],
+  [
+   "SMPP",
+   "Carrier binds",
+   "ok",
+   "Operational",
+   []
+  ],
+  [
+   "Voice and SIP",
+   "Termination and trunks",
+   "ok",
+   "Operational",
+   [
+    21,
+    22
+   ]
+  ],
+  [
+   "WhatsApp Business",
+   "API and webhooks",
+   "ok",
+   "Operational",
+   []
+  ],
+  [
+   "Dialo",
+   "Contact centre",
+   "ok",
+   "Operational",
+   []
+  ],
+  [
+   "eSIM Zone",
+   "App and API",
+   "ok",
+   "Operational",
+   [
+    5
+   ]
+  ],
+  [
+   "Website and customer area",
+   "dream-digital.info",
+   "ok",
+   "Operational",
+   []
+  ]
+ ],
+ "incidents": [
+  [
+   "[date · example]",
+   "SMS delivery delays to one destination",
+   "Resolved",
+   "Demo example: a partner carrier slowed deliveries; traffic was moved to a backup route.",
+   "done"
+  ],
+  [
+   "[date · example]",
+   "Planned SIP trunk maintenance",
+   "Completed",
+   "Demo example: maintenance announced 48 hours ahead, no outage.",
+   "done"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Developers",
+   "/developpeurs/api"
+  ],
+  [
+   "Service status",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplStatut",
+  "menu": "svc",
+  "title": "Service status — Dream Digital"
+ }
+}

@@ -2,8 +2,6 @@
 
 namespace Tests\Feature;
 
-use Database\Seeders\CountrySeeder;
-use Database\Seeders\ServiceSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -20,35 +18,33 @@ class HreflangTest extends TestCase
             ->assertSee('hreflang="x-default" href="http://127.0.0.1:8888/fr"', false);
     }
 
-    public function test_en_marketing_page_renders_hreflang_alternates(): void
+    public function test_inner_page_alternates_use_translated_segments(): void
     {
-        $this->get('/en/products')
+        $this->get('/en/carriers/numbering')
             ->assertOk()
-            ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/products"', false)
-            ->assertSee('hreflang="en" href="http://127.0.0.1:8888/en/products"', false);
+            ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/operateurs/numerotation"', false)
+            ->assertSee('hreflang="en" href="http://127.0.0.1:8888/en/carriers/numbering"', false);
     }
 
     public function test_legal_page_renders_hreflang_with_full_path(): void
     {
-        $this->get('/fr/legal/cgu')
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
+        $this->get('/fr/legal/mentions-legales')
             ->assertOk()
-            ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/legal/cgu"', false)
-            ->assertSee('hreflang="en" href="http://127.0.0.1:8888/en/legal/cgu"', false);
+            ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/legal/mentions-legales"', false)
+            ->assertSee('hreflang="en" href="http://127.0.0.1:8888/en/legal/legal-notice"', false);
     }
 
-    public function test_product_detail_page_renders_hreflang(): void
+    public function test_not_found_page_has_no_alternates(): void
     {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
-
-        $this->get('/fr/products/sms-a2p')
-            ->assertOk()
-            ->assertSee('hreflang="fr" href="http://127.0.0.1:8888/fr/products/sms-a2p"', false)
-            ->assertSee('hreflang="en" href="http://127.0.0.1:8888/en/products/sms-a2p"', false);
+        $this->get('/fr/page-qui-nexiste-pas')
+            ->assertNotFound()
+            ->assertDontSee('rel="alternate" hreflang', false);
     }
 
     public function test_login_page_does_not_render_hreflang(): void
     {
-        // /login n'est pas une page localisee -> pas d'alternates
         $this->get('/login')
             ->assertOk()
             ->assertDontSee('rel="alternate" hreflang', false);

@@ -1,0 +1,70 @@
+{
+ "eyebrow": "Ressources",
+ "title": "Études de cas",
+ "lead": "Des projets menés avec nos clients. Chaque étude est publiée avec l’accord du client.",
+ "items": [
+  {
+   "cat": "Finance",
+   "title": "[Client à valider] : des OTP livrés plus vite",
+   "text": "Modèle d’étude de cas à compléter avec un client réel.",
+   "meta": "Banque · [pays à valider]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "bank",
+   "big": "",
+   "badge": "Modèle à valider",
+   "color": "#0B4847"
+  },
+  {
+   "cat": "Retail",
+   "title": "[Client à valider] : le suivi de commande sur WhatsApp",
+   "text": "Modèle d’étude de cas à compléter.",
+   "meta": "E-commerce · [pays à valider]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "cart",
+   "big": "",
+   "badge": "Modèle à valider",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "Centre de contact",
+   "title": "[Client à valider] : un centre de contact dans le cloud",
+   "text": "Modèle d’étude de cas à compléter.",
+   "meta": "Services · [pays à valider]",
+   "href": "/ressources/etudes-de-cas/article",
+   "icon": "head",
+   "big": "",
+   "badge": "Modèle à valider",
+   "color": "#1E3A8A"
+  }
+ ],
+ "band": {
+  "title": "Votre projet pourrait être le prochain",
+  "text": "Parlons de vos besoins.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "accent": "#0B4847",
+ "note": "Toutes les études sont des modèles tant qu’un client n’a pas donné son accord.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Études de cas",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Études de cas — Dream Digital"
+ }
+}

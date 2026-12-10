@@ -1,0 +1,125 @@
+{
+ "hero": {
+  "eyebrow": "Company",
+  "title": "About Dream Digital",
+  "lead": "Dream Digital is a telecommunications and digital services operator founded in 2019. Our platforms are in the cloud; our teams are in Africa.",
+  "icon": "ent",
+  "color": "#0B4847",
+  "cta1": [
+   "Sales contact",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Our offices",
+   "/contact"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Our story",
+   "title": "Since 2019",
+   "paras": [
+    "Dream Digital SARL was founded to make business communications simple and reliable for companies and carriers in Africa.",
+    "[Detailed history to be written and approved.]"
+   ]
+  },
+  {
+   "eyebrow": "What we do",
+   "title": "Our businesses",
+   "cards": [
+    [
+     "sms",
+     "Messaging",
+     "SMS, WhatsApp Business, USSD."
+    ],
+    [
+     "voice",
+     "Voice and numbers",
+     "Termination, SIP Trunking, DID."
+    ],
+    [
+     "head",
+     "Dialo",
+     "Cloud contact centre.",
+     null,
+     "#1E3A8A"
+    ],
+    [
+     "mob",
+     "eSIM Zone",
+     "International mobile connectivity.",
+     null,
+     "#0E9F6E"
+    ],
+    [
+     "op",
+     "Wholesale",
+     "Interconnection for carriers."
+    ],
+    [
+     "code",
+     "API",
+     "Developer tools.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Where to find us",
+   "title": "Teams in four countries",
+   "lead": "DR Congo, Congo, Côte d’Ivoire and Kenya. Addresses are on the Contact page.",
+   "cards": [
+    [
+     "pin",
+     "DR Congo",
+     "Dream Digital office."
+    ],
+    [
+     "pin",
+     "Congo",
+     "Dream Digital office."
+    ],
+    [
+     "pin",
+     "Côte d’Ivoire",
+     "Dream Digital office."
+    ],
+    [
+     "pin",
+     "Kenya",
+     "Dream Digital office."
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Let’s work together",
+  "text": "A project or a partnership? Write to us.",
+  "cta1": [
+   "Sales contact",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Careers",
+   "/a-propos/carrieres"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "About us",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "About us — Dream Digital"
+ }
+}

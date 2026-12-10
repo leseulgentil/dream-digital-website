@@ -1,0 +1,144 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "USSD : des services accessibles sans Internet",
+  "lead": "Proposez des menus interactifs sur tous les téléphones, même sans smartphone ni connexion Internet : solde, inscription, paiement, sondage.",
+  "icon": "ussd",
+  "color": "#6366f1",
+  "badges": [
+   "USSD",
+   "Menus",
+   "Tous téléphones"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ],
+  "points": [
+   "Fonctionne sur tous les téléphones",
+   "Sans connexion Internet",
+   "Menus construits avec vous"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "phone",
+   "Tous les mobiles",
+   "Les téléphones basiques comme les smartphones."
+  ],
+  [
+   "bolt",
+   "Réponse immédiate",
+   "Une session interactive en temps réel."
+  ],
+  [
+   "plug",
+   "Relié à vos systèmes",
+   "Le menu interroge votre application par API."
+  ]
+ ],
+ "steps": [
+  [
+   "Concevez le parcours",
+   "Les écrans du menu, les choix et les messages."
+  ],
+  [
+   "Obtenez le code court",
+   "Demande auprès des opérateurs mobiles du pays · [délais à valider]"
+  ],
+  [
+   "Mettez en service",
+   "Tests, puis ouverture au public."
+  ]
+ ],
+ "cases": [
+  [
+   "pay",
+   "Paiement",
+   "Payer une facture ou un abonnement."
+  ],
+  [
+   "user",
+   "Inscription",
+   "Enregistrer un client ou un bénéficiaire."
+  ],
+  [
+   "chart",
+   "Consultation",
+   "Solde, points de fidélité, statut d’un dossier."
+  ],
+  [
+   "list",
+   "Sondage",
+   "Questions courtes à choix multiples."
+  ]
+ ],
+ "specs": [
+  [
+   "Accès",
+   "Code court *XXX# selon les opérateurs · [à valider]"
+  ],
+  [
+   "Intégration",
+   "API HTTP vers votre application"
+  ],
+  [
+   "Session",
+   "Durée limitée fixée par l’opérateur"
+  ],
+  [
+   "Pays",
+   "[liste des pays à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Faut-il un code court par opérateur ?",
+   "Souvent oui : chaque opérateur mobile attribue son propre code. Nous coordonnons les démarches."
+  ],
+  [
+   "Combien de temps dure une session ?",
+   "La durée est fixée par chaque opérateur ; les menus doivent rester courts."
+  ],
+  [
+   "Puis-je combiner USSD et SMS ?",
+   "Oui, par exemple pour envoyer un reçu par SMS à la fin d’une session USSD."
+  ]
+ ],
+ "band": {
+  "title": "Un service accessible à tous",
+  "text": "Décrivez votre projet USSD, nous vous répondons avec une proposition.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "USSD",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "USSD — Dream Digital"
+ }
+}

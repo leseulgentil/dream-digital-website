@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "WhatsApp Business : conversations à grande échelle",
+  "lead": "Parlez à vos clients sur WhatsApp avec l’API officielle de Meta : notifications, service client et chatbots, reliés à Dialo pour vos agents.",
+  "icon": "wa",
+  "color": "#0b8b6b",
+  "badges": [
+   "API WhatsApp",
+   "Modèles",
+   "Chatbot"
+  ],
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Découvrir Dialo",
+   "/plateformes/dialo"
+  ],
+  "points": [
+   "Modèles de messages validés par Meta",
+   "Conversations reprises par vos agents dans Dialo",
+   "Opt-in et désinscription gérés"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "check",
+   "API officielle",
+   "Accès à la plateforme WhatsApp Business de Meta, sans application à installer sur des téléphones."
+  ],
+  [
+   "dialo",
+   "Connecté à Dialo",
+   "Vos agents répondent depuis le même espace que la voix et le SMS."
+  ],
+  [
+   "shield",
+   "Consentement respecté",
+   "Envoi uniquement aux clients qui ont accepté, avec un STOP simple."
+  ]
+ ],
+ "steps": [
+  [
+   "Préparez votre compte",
+   "Vérification d’entreprise Meta, numéro dédié, nom d’affichage."
+  ],
+  [
+   "Faites valider vos modèles",
+   "Notifications, rappels et messages de service soumis à Meta."
+  ],
+  [
+   "Lancez vos conversations",
+   "Envoi par API, chatbot et reprise par un agent dans Dialo."
+  ]
+ ],
+ "cases": [
+  [
+   "cart",
+   "Suivi de commande",
+   "Confirmation, expédition, livraison."
+  ],
+  [
+   "bank",
+   "Alertes bancaires",
+   "Opérations et rappels d’échéance."
+  ],
+  [
+   "head",
+   "Service client",
+   "Questions traitées par un chatbot puis par un agent."
+  ],
+  [
+   "cal",
+   "Rendez-vous",
+   "Confirmation et rappel la veille."
+  ]
+ ],
+ "specs": [
+  [
+   "Accès",
+   "API WhatsApp Business de Meta (Cloud API) · [partenariat à valider]"
+  ],
+  [
+   "Messages",
+   "Texte, images, documents, boutons, listes"
+  ],
+  [
+   "Modèles",
+   "Soumis à la validation de Meta"
+  ],
+  [
+   "Intégration",
+   "API REST, webhooks, Dialo"
+  ],
+  [
+   "Facturation",
+   "Par conversation selon la grille de Meta, plus nos frais · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Faut-il un numéro dédié ?",
+   "Oui. Le numéro utilisé avec l’API ne peut pas être utilisé en même temps dans l’application WhatsApp classique."
+  ],
+  [
+   "Qu’est-ce que la vérification d’entreprise Meta ?",
+   "Meta vérifie votre raison sociale, votre adresse et votre site web. Nous vous guidons dans cette démarche."
+  ],
+  [
+   "Puis-je envoyer des promotions ?",
+   "Oui, avec des modèles marketing validés et uniquement aux clients qui ont donné leur accord."
+  ]
+ ],
+ "band": {
+  "title": "Lancez WhatsApp Business",
+  "text": "Nous vous accompagnons de la vérification Meta jusqu’aux premières conversations.",
+  "cta1": [
+   "Demander un tarif",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "WhatsApp Business",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "WhatsApp Business — Dream Digital"
+ }
+}

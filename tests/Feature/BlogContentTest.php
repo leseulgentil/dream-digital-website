@@ -24,9 +24,9 @@ class BlogContentTest extends TestCase
     {
         $this->seed(BlogContentSeeder::class);
 
-        $this->get('/fr/blog')
+        $this->get('/fr/ressources/blog')
             ->assertOk()
-            ->assertSee('Blog telecom B2B et CPaaS')
+            ->assertSee('Blog et actualités')
             ->assertSee('SMS A2P et OTP en Afrique francophone');
     }
 
@@ -34,7 +34,7 @@ class BlogContentTest extends TestCase
     {
         $this->seed(BlogContentSeeder::class);
 
-        $response = $this->get('/fr/blog/sms-a2p-otp-afrique-francophone');
+        $response = $this->get('/fr/ressources/blog/sms-a2p-otp-afrique-francophone');
 
         $response
             ->assertOk()
@@ -42,7 +42,7 @@ class BlogContentTest extends TestCase
             ->assertSee('Guide SEO Dream Digital sur la delivrabilite SMS A2P', false)
             ->assertSee('<meta property="og:type" content="article"', false)
             ->assertSee('"@type":"FAQPage"', false)
-            ->assertSee('Questions frequentes')
+            ->assertSee('Questions fréquentes')
             ->assertSee('Photo Unsplash / Markus Stickling');
     }
 
@@ -117,7 +117,7 @@ class BlogContentTest extends TestCase
             'published_at' => now(),
         ]);
 
-        $this->get('/fr/blog/rich-body')
+        $this->get('/fr/ressources/blog/rich-body')
             ->assertOk()
             ->assertSee('<strong>Texte riche</strong>', false)
             ->assertSee('<li>Point SEO</li>', false);

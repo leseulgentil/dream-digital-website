@@ -1,0 +1,86 @@
+{
+ "cat": "Étude de cas · Finance",
+ "title": "[Client à valider] : des OTP livrés plus vite",
+ "lead": "Modèle d’étude de cas. Le contenu sera rédigé avec le client et publié uniquement avec son accord.",
+ "author": "[Auteur à valider]",
+ "date": "[date à valider]",
+ "reading": 5,
+ "icon": "bank",
+ "color": "#0B4847",
+ "secs": [
+  [
+   "Le contexte",
+   [
+    "[Situation du client à rédiger avec lui.]"
+   ]
+  ],
+  [
+   "Le besoin",
+   [
+    "[Problème rencontré, à rédiger.]"
+   ]
+  ],
+  [
+   "La solution",
+   [
+    "[Services mis en place : SMS, OTP, Dialo…]"
+   ]
+  ],
+  [
+   "Les résultats",
+   [
+    "[Résultats mesurés et validés par le client.]"
+   ]
+  ]
+ ],
+ "tags": [
+  "Finance",
+  "OTP"
+ ],
+ "related": [
+  [
+   "Banques et fintechs",
+   "Secteur",
+   "/entreprises/secteurs/finance"
+  ],
+  [
+   "SMS et OTP",
+   "Service",
+   "/services/sms"
+  ]
+ ],
+ "band": {
+  "title": "Un projet similaire ?",
+  "text": "Parlons-en.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "consentNote": "Publiée avec l’accord du client · [à valider]",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Études de cas",
+   "/ressources/etudes-de-cas"
+  ],
+  [
+   "Étude de cas",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "noindex": true,
+  "title": "Étude de cas — Dream Digital"
+ }
+}

@@ -4,6 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Page;
 use App\Support\Redirects;
+use App\Support\Site\SiteContent;
+use App\Support\Site\SiteRoutes;
 use App\Support\SiteSettings;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\Schema;
@@ -39,12 +41,13 @@ class SeoController extends Controller
     }
 
     /**
-     * sitemap.xml dynamique listant les URLs publiques :
-     *  - homes locale (fr, en)
-     *  - hubs marketing (products, developers, solutions, coverage, pricing,
-     *    company, contact) x 2 locales
-     *  - pages produit detail (services actifs) x 2 locales
-     *  - pages CMS publiees (produit, marketing, legal), hors noindex
+     * sitemap.xml dynamique, aligné sur le site public du design C :
+     *  - accueil de chaque langue ;
+     *  - pages de App\Support\Site\SiteRoutes::PAGES qui ont un contenu propre
+     *    à la langue (pas de repli FR), hors noindex et hors pages légales non
+     *    publiées ;
+     *  - articles de blog publiés (/ressources/blog/{slug}, /resources/blog/{slug}) ;
+     *  - chemins ajoutés en config ou dans Admin > SEO.
      *
      * Renvoie un 410 Gone si DD_PUBLIC_INDEXABLE=false, pour aligner avec
      * la posture noindex (rien a indexer tant que le site n'est pas
@@ -59,36 +62,19 @@ class SeoController extends Controller
         }
 
         $base = rtrim(config('app.url'), '/');
-        $locales = ['fr', 'en'];
-        $hubs = ['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact', 'blog'];
-        $serviceSlugs = collect(config('dream-digital.services.items', []))
-            ->where('active', true)
-            ->pluck('slug')
-            ->filter()
-            ->values()
-            ->all();
-
         $urls = [];
         $today = now()->toDateString();
 
-        foreach ($locales as $locale) {
+        foreach (SiteRoutes::LOCALES as $locale) {
             $urls[] = ['loc' => "{$base}/{$locale}", 'priority' => '1.0', 'changefreq' => 'weekly', 'lastmod' => $today];
 
-            foreach ($hubs as $hub) {
-                $urls[] = ['loc' => "{$base}/{$locale}/{$hub}", 'priority' => '0.8', 'changefreq' => 'weekly', 'lastmod' => $today];
-            }
-
-            foreach ($serviceSlugs as $slug) {
-                $urls[] = ['loc' => "{$base}/{$locale}/products/{$slug}", 'priority' => '0.7', 'changefreq' => 'monthly', 'lastmod' => $today];
+            foreach ($this->sitePageUrls($base, $locale, $today) as $pageUrl) {
+                $urls[] = $pageUrl;
             }
         }
 
         foreach ($this->blogUrls($base, $today) as $blogUrl) {
             $urls[] = $blogUrl;
-        }
-
-        foreach ($this->cmsPageUrls($base) as $pageUrl) {
-            $urls[] = $pageUrl;
         }
 
         foreach ($this->extraUrls($base, $today) as $extraUrl) {
@@ -118,32 +104,34 @@ class SeoController extends Controller
     }
 
     /**
-     * Pages CMS publiées (hors blog, déjà listé) : produit, marketing, légal.
-     * Les pages « help » n'ont pas de route publique : jamais listées.
+     * Pages du site public dans une langue : seulement celles qui ont leur propre
+     * contenu dans cette langue (fichier ou admin), indexables, et pour les pages
+     * légales, seulement celles dont le texte est publié.
      */
-    private function cmsPageUrls(string $base): array
+    private function sitePageUrls(string $base, string $locale, string $today): array
     {
-        if (! Schema::hasTable('pages')) {
-            return [];
+        $urls = [];
+        foreach (SiteRoutes::PAGES as $canonical) {
+            if ($canonical === '/recherche') {
+                continue;
+            }
+
+            $found = SiteContent::find($canonical, $locale);
+            if ($found === null || $found['locale'] !== $locale || ! empty($found['data']['_meta']['noindex'])) {
+                continue;
+            }
+
+            $isLegal = str_starts_with($canonical, '/legal/');
+            $depth = substr_count($canonical, '/');
+            $urls[] = [
+                'loc' => $base.'/'.$locale.SiteRoutes::localizedPath($canonical, $locale),
+                'priority' => $isLegal ? '0.3' : ($depth === 1 ? '0.8' : '0.7'),
+                'changefreq' => $isLegal ? 'yearly' : 'monthly',
+                'lastmod' => optional($found['page']?->updated_at)->toDateString() ?? $today,
+            ];
         }
 
-        return Page::published()
-            ->whereIn('section', ['product', 'marketing', 'legal'])
-            ->whereNull('country_id')
-            ->get()
-            ->reject(fn (Page $page) => (bool) data_get($page->content_blocks, 'noindex', false))
-            ->map(fn (Page $page) => [
-                'loc' => $base . '/' . $page->locale . match ($page->section) {
-                    'product' => '/products/' . $page->slug,
-                    'legal' => '/legal/' . (config('dream-digital.legal.public_slugs.' . $page->slug) ?? $page->slug),
-                    default => '/' . $page->slug,
-                },
-                'priority' => $page->section === 'legal' ? '0.3' : '0.7',
-                'changefreq' => $page->section === 'legal' ? 'yearly' : 'monthly',
-                'lastmod' => optional($page->updated_at)->toDateString() ?? now()->toDateString(),
-            ])
-            ->values()
-            ->all();
+        return $urls;
     }
 
     /**
@@ -185,7 +173,12 @@ class SeoController extends Controller
             ->reject(function (array $url) use ($excluded, $base): bool {
                 $path = Redirects::normalize(substr($url['loc'], strlen($base)) ?: '/');
 
-                return $excluded->has($path);
+                // Anciennes URL du site précédent : redirigées en 301 par le front.
+                $withoutLocale = preg_replace('#^/(fr|en)(?=/|$)#', '', $path) ?: '/';
+
+                $legacyTarget = SiteRoutes::legacy($withoutLocale);
+
+                return $excluded->has($path) || ($legacyTarget !== null && $legacyTarget !== $withoutLocale);
             })
             ->values()
             ->all();
@@ -205,7 +198,7 @@ class SeoController extends Controller
             ->get()
             ->reject(fn (Page $page) => (bool) data_get($page->content_blocks, 'noindex', false))
             ->map(fn (Page $page) => [
-                'loc' => "{$base}/{$page->locale}/blog/{$page->slug}",
+                'loc' => $base.'/'.$page->locale.SiteRoutes::localizedPath('/ressources/blog/'.$page->slug, $page->locale),
                 'priority' => '0.6',
                 'changefreq' => 'monthly',
                 'lastmod' => optional($page->updated_at)->toDateString() ?? $fallback,

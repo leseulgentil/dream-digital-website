@@ -1,0 +1,101 @@
+{
+ "hero": {
+  "eyebrow": "Société",
+  "title": "Notre infrastructure",
+  "lead": "Des plateformes télécoms hébergées dans le cloud, supervisées par une équipe technique.",
+  "icon": "server",
+  "color": "#0B4847",
+  "cta1": [
+   "Nous contacter",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Architecture",
+   "title": "Des plateformes dans le cloud",
+   "paras": [
+    "Nos plateformes de messagerie, de voix, Dialo et eSIM Zone sont hébergées dans le cloud. Cela nous permet d’ajouter de la capacité rapidement et de ne pas dépendre d’un seul site physique.",
+    "[Fournisseurs et régions d’hébergement à valider avant publication.]"
+   ]
+  },
+  {
+   "eyebrow": "Exploitation",
+   "title": "Supervision et sécurité",
+   "cards": [
+    [
+     "eye",
+     "Supervision",
+     "Suivi des routes et des plateformes · [horaires à valider]"
+    ],
+    [
+     "lock",
+     "Sécurité",
+     "Accès contrôlés, chiffrement, journalisation."
+    ],
+    [
+     "refresh",
+     "Continuité",
+     "Redondance des composants critiques · [à valider]"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Protocoles",
+   "title": "Des standards d’opérateur",
+   "cards": [
+    [
+     "plug",
+     "SMPP 3.4",
+     "Pour le SMS A2P."
+    ],
+    [
+     "sip",
+     "SIP",
+     "Pour la voix."
+    ],
+    [
+     "code",
+     "REST",
+     "Pour les développeurs.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Des questions techniques ?",
+  "text": "Nos ingénieurs vous répondent.",
+  "cta1": [
+   "Support technique",
+   "/contact/support"
+  ],
+  "cta2": [
+   "Statut des services",
+   "/developpeurs/statut"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "À propos",
+   "/a-propos"
+  ],
+  [
+   "Infrastructure",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Infrastructure — Dream Digital"
+ }
+}

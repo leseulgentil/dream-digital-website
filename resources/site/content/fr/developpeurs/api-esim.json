@@ -1,0 +1,109 @@
+{
+ "eyebrow": "Développeurs · eSIM",
+ "title": "API eSIM Zone",
+ "lead": "Proposez des forfaits eSIM dans votre site ou votre application : catalogue, commande, QR code d’installation et suivi de consommation.",
+ "badges": [
+  "REST",
+  "eSIM",
+  "Partenaires"
+ ],
+ "secs": [
+  {
+   "id": "catalogue",
+   "title": "Catalogue",
+   "paras": [
+    "GET /v1/esim/plans renvoie les forfaits disponibles par destination, avec volume, durée et prix partenaire."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl https://api.dream-digital.info/v1/esim/plans?country=KE \\\n  -H \"Authorization: Bearer $DD_API_KEY\""
+    ]
+   ]
+  },
+  {
+   "id": "commande",
+   "title": "Commande",
+   "paras": [
+    "POST /v1/esim/orders crée une commande et renvoie le QR code d’installation (LPA)."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl -X POST https://api.dream-digital.info/v1/esim/orders \\\n  -H \"Authorization: Bearer $DD_API_KEY\" \\\n  -d '{\"plan_id\": \"ke-5gb-30d\", \"email\": \"client@exemple.com\"}'"
+    ]
+   ]
+  },
+  {
+   "id": "suivi",
+   "title": "Suivi de consommation",
+   "paras": [
+    "GET /v1/esim/{iccid}/usage renvoie la data consommée et restante."
+   ]
+  },
+  {
+   "id": "acces",
+   "title": "Accès partenaire",
+   "paras": [
+    "L’API eSIM est réservée aux partenaires sous contrat."
+   ],
+   "bul": [
+    "Demande via la page Partenaires",
+    "Conditions commerciales · [à valider]"
+   ]
+  }
+ ],
+ "docs": [
+  [
+   "API et documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox et Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP et SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "API eSIM",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Statut des services",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Testez dans la sandbox",
+  "text": "Clé de test, numéros fictifs, aucun message réellement envoyé ni facturé.",
+  "cta": "Ouvrir le Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#0E9F6E",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Développeurs",
+   "/developpeurs/api"
+  ],
+  [
+   "API eSIM",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "mob",
+  "title": "API eSIM — Dream Digital"
+ }
+}

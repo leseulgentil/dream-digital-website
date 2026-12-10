@@ -1,0 +1,157 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "Business SMS, OTP and campaigns",
+  "lead": "Send SMS under your brand to mobiles in Africa and worldwide: verification codes, alerts, reminders and campaigns, with a delivery report for every message.",
+  "icon": "sms",
+  "color": "#0B4847",
+  "badges": [
+   "A2P",
+   "OTP",
+   "SMPP 3.4",
+   "REST API"
+  ],
+  "cta1": [
+   "Request a price",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Read the documentation",
+   "/developpeurs/api"
+  ],
+  "points": [
+   "Alphanumeric sender ID under your brand · country rules apply",
+   "Real-time delivery reports (DLR)",
+   "REST API, SMPP or web interface"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "bolt",
+   "Fast OTP delivery",
+   "Routes chosen for urgent messages, with priority on verification codes."
+  ],
+  [
+   "eye",
+   "Per-message tracking",
+   "Every SMS gets a status: accepted, delivered, failed, with the reason."
+  ],
+  [
+   "shield",
+   "Protected sender ID",
+   "We register your sender ID with carriers where regulation requires it."
+  ]
+ ],
+ "steps": [
+  [
+   "Open your account",
+   "Your account manager gives you a test API key."
+  ],
+  [
+   "Register your sender ID",
+   "We declare your sender ID and templates where required."
+  ],
+  [
+   "Send and track",
+   "Send by API, SMPP or file; track delivery in real time."
+  ]
+ ],
+ "cases": [
+  [
+   "lock",
+   "OTP codes",
+   "Log-in, payment, password reset."
+  ],
+  [
+   "alert",
+   "Alerts",
+   "Bank transactions, incidents, security."
+  ],
+  [
+   "cal",
+   "Reminders",
+   "Appointments, due dates, deliveries."
+  ],
+  [
+   "news",
+   "Campaigns",
+   "Offers sent to customers who opted in."
+  ]
+ ],
+ "specs": [
+  [
+   "Protocols",
+   "REST API (JSON), SMPP 3.4, file upload"
+  ],
+  [
+   "Sender ID",
+   "Alphanumeric or numeric, depending on each country’s rules"
+  ],
+  [
+   "Encoding",
+   "GSM 7-bit and Unicode (UCS-2), concatenated long messages"
+  ],
+  [
+   "Delivery receipts",
+   "DLR by webhook or SMPP deliver_sm"
+  ],
+  [
+   "Throughput",
+   "[messages per second to be confirmed]"
+  ],
+  [
+   "Coverage",
+   "See Availability by country · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "Can I send under my brand name?",
+   "Yes, in countries that allow it. Some countries require prior sender registration; we handle it with you."
+  ],
+  [
+   "How am I billed?",
+   "Per message, by destination and contract. The price list is published on the Pricing page for common destinations."
+  ],
+  [
+   "What is the difference between business SMS and wholesale SMS?",
+   "Business SMS is for companies sending their own messages. Wholesale is for carriers and aggregators reselling traffic."
+  ],
+  [
+   "Are marketing campaigns allowed?",
+   "Yes, only to recipients who opted in and with an opt-out (STOP). See our consent policy."
+  ]
+ ],
+ "band": {
+  "title": "Ready to send your first SMS?",
+  "text": "Get a price for your destinations or try the API in the sandbox.",
+  "cta1": [
+   "Request a price",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Open the Quickstart",
+   "/developpeurs/quickstart"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "SMS",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "SMS — Dream Digital"
+ }
+}

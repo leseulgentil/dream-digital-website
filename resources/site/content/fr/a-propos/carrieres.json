@@ -1,0 +1,91 @@
+{
+ "hero": {
+  "eyebrow": "Société",
+  "title": "Carrières",
+  "lead": "Rejoignez une équipe télécom en Afrique. Les offres publiées ici sont des exemples tant qu’elles n’ont pas été validées.",
+  "icon": "brief",
+  "color": "#0B4847",
+  "cta1": [
+   "Nous contacter",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Pourquoi nous rejoindre",
+   "title": "Travailler chez Dream Digital",
+   "cards": [
+    [
+     "users",
+     "Équipes multi-pays",
+     "RDC, Congo, Côte d’Ivoire, Kenya."
+    ],
+    [
+     "code",
+     "Projets techniques",
+     "Télécoms, cloud, API."
+    ],
+    [
+     "star",
+     "Responsabilités",
+     "Des rôles où chacun compte."
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Offres",
+   "title": "Postes ouverts",
+   "jobs": [
+    [
+     "[Intitulé à valider] · Ingénieur VoIP",
+     "Kinshasa ou à distance · [à valider]",
+     "Exemple",
+     "/contact/commercial"
+    ],
+    [
+     "[Intitulé à valider] · Développeur back-end",
+     "[Lieu à valider]",
+     "Exemple",
+     "/contact/commercial"
+    ],
+    [
+     "[Intitulé à valider] · Commercial grands comptes",
+     "[Lieu à valider]",
+     "Exemple",
+     "/contact/commercial"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Candidature spontanée",
+  "text": "Envoyez votre CV à [adresse à valider].",
+  "cta1": [
+   "Nous écrire",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "À propos",
+   "/a-propos"
+  ],
+  [
+   "Carrières",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Carrières — Dream Digital"
+ }
+}

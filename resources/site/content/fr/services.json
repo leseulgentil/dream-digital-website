@@ -1,0 +1,74 @@
+{
+ "menu": "svc",
+ "hero": {
+  "eyebrow": "Services",
+  "title": "Tous nos services télécoms",
+  "lead": "Messagerie, voix, numéros, centre de contact, connectivité mobile et outils pour développeurs : choisissez le service dont vous avez besoin.",
+  "icon": "grid",
+  "color": "#0B4847",
+  "cta1": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "cta2": [
+   "Parler à un expert",
+   "/contact/commercial"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "Dream Digital",
+  "Un seul interlocuteur télécom",
+  "Des services pensés pour les entreprises et les opérateurs d’Afrique et d’ailleurs."
+ ],
+ "proofs": [
+  [
+   "cloud",
+   "Plateformes cloud",
+   "Nos plateformes sont hébergées dans le cloud."
+  ],
+  [
+   "users",
+   "Équipes en Afrique",
+   "RDC, Congo, Côte d’Ivoire et Kenya."
+  ],
+  [
+   "code",
+   "API documentées",
+   "REST, webhooks, SMPP et SIP."
+  ],
+  [
+   "head",
+   "Support bilingue",
+   "Français et anglais."
+  ]
+ ],
+ "band": {
+  "title": "Pas sûr du service qu’il vous faut ?",
+  "text": "Décrivez votre projet : un expert vous oriente.",
+  "cta1": [
+   "Parler à un expert",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Services",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "svc",
+  "title": "Services — Dream Digital"
+ }
+}

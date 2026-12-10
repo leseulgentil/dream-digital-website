@@ -69,32 +69,35 @@ class SeoIndexableTest extends TestCase
         $response->assertSee('/en</loc>', false);
     }
 
-    public function test_sitemap_contains_marketing_hubs_both_locales(): void
+    public function test_sitemap_lists_design_pages_with_localized_paths(): void
     {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
         config(['dream-digital.launch.public_indexable' => true]);
 
-        $response = $this->get('/sitemap.xml');
-        $response->assertOk();
-        foreach (['products', 'developers', 'solutions', 'coverage', 'pricing', 'company', 'contact'] as $hub) {
-            $response->assertSee("/fr/{$hub}</loc>", false);
-            $response->assertSee("/en/{$hub}</loc>", false);
-        }
+        $response = $this->get('/sitemap.xml')->assertOk();
+        $response->assertSee('/fr/services/sms</loc>', false);
+        $response->assertSee('/fr/plateformes/dialo</loc>', false);
+        $response->assertSee('/fr/contact</loc>', false);
+        $response->assertSee('/en/platforms/dialo</loc>', false);
+        // Anciennes URL (301) et page de recherche : jamais listées.
+        $response->assertDontSee('/products', false);
+        $response->assertDontSee('/fr/pricing</loc>', false);
+        $response->assertDontSee('/fr/recherche</loc>', false);
+        // Articles de démonstration en noindex.
+        $response->assertDontSee('/fr/ressources/guides/article</loc>', false);
+        // Pas d'URL anglaise pour une page sans contenu anglais (repli FR).
+        $response->assertDontSee('/en/services/voice</loc>', false);
     }
 
-    public function test_sitemap_contains_legal_pages_both_locales(): void
+    public function test_sitemap_contains_published_legal_pages(): void
     {
         $this->seed([CountrySeeder::class, ServiceSeeder::class, LegalPageSeeder::class]);
         config(['dream-digital.launch.public_indexable' => true]);
 
-        $response = $this->get('/sitemap.xml');
-        $response->assertOk();
-        // Chemins publics des pages historiques (config dream-digital.legal.public_slugs).
-        foreach (['mentions-legales', 'conditions-utilisation', 'confidentialite'] as $slug) {
+        $response = $this->get('/sitemap.xml')->assertOk();
+        foreach (['mentions-legales', 'conditions-utilisation', 'confidentialite', 'cookies', 'securite', 'suppression-des-donnees'] as $slug) {
             $response->assertSee("/fr/legal/{$slug}</loc>", false);
-            $response->assertSee("/en/legal/{$slug}</loc>", false);
         }
-        // Plus de doublon avec l'ancienne liste codee en dur.
+        $response->assertSee('/en/legal/legal-notice</loc>', false);
         $response->assertDontSee('/fr/legal/mentions</loc>', false);
     }
 
@@ -104,27 +107,12 @@ class SeoIndexableTest extends TestCase
         config(['dream-digital.launch.public_indexable' => true]);
 
         Page::where('section', 'legal')->where('slug', 'cgu')->where('locale', 'fr')->update(['is_published' => false]);
-        Page::where('section', 'legal')->where('slug', 'rgpd')->where('locale', 'fr')->first()
-            ->update(['content_blocks' => ['noindex' => true]]);
         Page::create(['slug' => 'faq-interne', 'section' => 'help', 'locale' => 'fr', 'title' => 'FAQ', 'content_blocks' => [], 'is_published' => true, 'published_at' => now()]);
 
         $response = $this->get('/sitemap.xml')->assertOk();
         $response->assertDontSee('/fr/legal/conditions-utilisation</loc>', false);
-        $response->assertDontSee('/fr/legal/confidentialite</loc>', false);
         $response->assertDontSee('faq-interne', false);
-        $response->assertSee('/en/legal/conditions-utilisation</loc>', false);
-    }
-
-    public function test_sitemap_contains_active_service_product_pages(): void
-    {
-        $this->seed([CountrySeeder::class, ServiceSeeder::class]);
-        config(['dream-digital.launch.public_indexable' => true]);
-
-        $response = $this->get('/sitemap.xml');
-        $response->assertOk();
-        // 6 services config (sms-a2p, voice, did, sip, dialo, esim)
-        $response->assertSee('/fr/products/sms-a2p</loc>', false);
-        $response->assertSee('/en/products/voice</loc>', false);
+        $response->assertSee('/fr/legal/confidentialite</loc>', false);
     }
 
     public function test_sitemap_contains_blog_index_and_articles(): void
@@ -134,10 +122,10 @@ class SeoIndexableTest extends TestCase
 
         $response = $this->get('/sitemap.xml');
         $response->assertOk();
-        $response->assertSee('/fr/blog</loc>', false);
-        $response->assertSee('/en/blog</loc>', false);
-        $response->assertSee('/fr/blog/sms-a2p-otp-afrique-francophone</loc>', false);
-        $response->assertSee('/en/blog/sms-a2p-otp-afrique-francophone</loc>', false);
+        $response->assertSee('/fr/ressources/blog</loc>', false);
+        $response->assertSee('/fr/ressources/blog/sms-a2p-otp-afrique-francophone</loc>', false);
+        $response->assertSee('/en/resources/blog/sms-a2p-otp-afrique-francophone</loc>', false);
+        $response->assertDontSee('/fr/blog/', false);
     }
 
     protected function tearDown(): void

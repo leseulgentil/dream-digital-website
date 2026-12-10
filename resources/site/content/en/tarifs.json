@@ -1,0 +1,122 @@
+{
+ "eyebrow": "Pricing",
+ "title": "Which service would you like a price for?",
+ "lead": "Choose a service: you will see the price list when it is published, otherwise a pre-filled request form.",
+ "profileLabel": "Profile",
+ "profiles": [
+  [
+   "all",
+   "All"
+  ],
+  [
+   "ent",
+   "Business"
+  ],
+  [
+   "op",
+   "Carriers"
+  ]
+ ],
+ "cards": [
+  {
+   "icon": "sms",
+   "color": "#0B4847",
+   "t": "SMS",
+   "d": "Business, OTP, marketing and A2P wholesale",
+   "s": "Published list · to be confirmed",
+   "see": "/tarifs/sms",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "voice",
+   "color": "#0B4847",
+   "t": "Voice",
+   "d": "Termination, SIP, cloud telephony",
+   "s": "On quotation",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "did",
+   "color": "#0B4847",
+   "t": "DID numbers",
+   "d": "Local and international",
+   "s": "On quotation",
+   "aud": [
+    "ent",
+    "op"
+   ]
+  },
+  {
+   "icon": "sip",
+   "color": "#2d7ad9",
+   "t": "SIP Trunking",
+   "d": "Connect your IP PBX",
+   "s": "On quotation",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "icon": "wa",
+   "color": "#0b8b6b",
+   "t": "WhatsApp Business",
+   "d": "Conversations and templates",
+   "s": "On quotation",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "icon": "ussd",
+   "color": "#6366f1",
+   "t": "USSD",
+   "d": "Interactive services",
+   "s": "On quotation",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "brand": "dialo",
+   "t": "Dialo",
+   "d": "Cloud contact centre, per agent",
+   "s": "Published plans · to be confirmed",
+   "see": "/plateformes/dialo",
+   "aud": [
+    "ent"
+   ]
+  },
+  {
+   "brand": "esim",
+   "t": "eSIM Zone",
+   "d": "Data plans by destination",
+   "s": "Prices in the app",
+   "see": "/plateformes/esim-zone",
+   "aud": [
+    "ent"
+   ]
+  }
+ ],
+ "note": "Displayed prices are not contractual until approved. Carriers receive a dedicated price list once the interconnection agreement is signed.",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Pricing",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplTarifs",
+  "menu": "tarifs",
+  "title": "Pricing — Dream Digital"
+ }
+}

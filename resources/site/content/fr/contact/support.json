@@ -1,0 +1,156 @@
+{
+ "eyebrow": "Contact · Support",
+ "title": "Support technique",
+ "lead": "Vous êtes client Dream Digital : décrivez l’incident, le support ouvre un ticket.",
+ "icon": "tool",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Nom et prénom",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "email",
+   "label": "E-mail",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "account_id",
+   "label": "Identifiant de compte",
+   "ph": "[format à valider]"
+  },
+  {
+   "id": "service_interest",
+   "label": "Service concerné",
+   "type": "select",
+   "opts": [
+    [
+     "",
+     "Choisir un service"
+    ],
+    [
+     "sms",
+     "SMS"
+    ],
+    [
+     "voice",
+     "Voix"
+    ],
+    [
+     "did",
+     "Numéros DID"
+    ],
+    [
+     "sip",
+     "SIP Trunking"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp Business"
+    ],
+    [
+     "ussd",
+     "USSD"
+    ],
+    [
+     "dialo",
+     "Dialo"
+    ],
+    [
+     "esim",
+     "eSIM Zone"
+    ]
+   ]
+  },
+  {
+   "id": "urgency",
+   "label": "Urgence",
+   "type": "select",
+   "opts": [
+    [
+     "normal",
+     "Normale"
+    ],
+    [
+     "high",
+     "Haute"
+    ],
+    [
+     "outage",
+     "Service interrompu"
+    ]
+   ]
+  },
+  {
+   "id": "reference",
+   "label": "Référence (ID de message, d’appel…)",
+   "ph": "msg_…"
+  },
+  {
+   "id": "message",
+   "label": "Description de l’incident",
+   "type": "area",
+   "req": true
+  }
+ ],
+ "submit": "Ouvrir un ticket",
+ "conf": "vous recevez un numéro de ticket par e-mail.",
+ "nextTitle": "Ce qui se passe ensuite",
+ "next": [
+  [
+   "Accusé de réception",
+   "Un e-mail confirme votre demande."
+  ],
+  [
+   "Étude",
+   "Un conseiller analyse vos besoins."
+  ],
+  [
+   "Réponse",
+   "Vous recevez une proposition ou un rendez-vous · [délai à valider]"
+  ]
+ ],
+ "alts": [
+  [
+   "pulse",
+   "Statut des services",
+   "Incidents en cours",
+   "/developpeurs/statut"
+  ],
+  [
+   "help",
+   "Centre d’aide",
+   "Réponses fréquentes",
+   "/ressources/aide"
+  ],
+  [
+   "phone",
+   "Urgence",
+   "[numéro à valider]",
+   "tel:"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Contact",
+   "/contact"
+  ],
+  [
+   "Support technique",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "contact",
+  "title": "Support technique — Dream Digital"
+ },
+ "form": "support"
+}

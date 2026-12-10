@@ -1,0 +1,413 @@
+{
+ "hero": {
+  "eyebrow": "Couverture",
+  "title": "Couverture mondiale",
+  "lead": "Une vue d’ensemble des destinations accessibles par service, depuis nos plateformes cloud.",
+  "icon": "globe",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [],
+  "badges": [
+   "SMS",
+   "Voix",
+   "DID",
+   "eSIM"
+  ]
+ },
+ "focus": "map",
+ "demo": "Illustratif : la carte, les pays et les corridors seront confirmés par l’équipe réseau avant publication.",
+ "mapImg": "img/site/world-dots.svg",
+ "mapHead": [
+  "Carte",
+  "Présence et destinations",
+  "Les équipes Dream Digital sont en Afrique ; les plateformes sont hébergées dans le cloud."
+ ],
+ "regions": [
+  [
+   "Afrique centrale",
+   "Équipes en RDC et au Congo",
+   true
+  ],
+  [
+   "Afrique de l’Ouest",
+   "Équipe en Côte d’Ivoire",
+   true
+  ],
+  [
+   "Afrique de l’Est",
+   "Équipe au Kenya",
+   true
+  ],
+  [
+   "Afrique australe",
+   "Destinations accessibles · illustratif",
+   false
+  ],
+  [
+   "Europe",
+   "Destinations accessibles · illustratif",
+   false
+  ],
+  [
+   "Moyen-Orient",
+   "Destinations accessibles · illustratif",
+   false
+  ],
+  [
+   "Asie",
+   "Destinations accessibles · illustratif",
+   false
+  ],
+  [
+   "Amériques",
+   "Destinations accessibles · illustratif",
+   false
+  ]
+ ],
+ "countryHead": [
+  "Recherche",
+  "Disponibilité par pays",
+  "Filtrez par service ou cherchez un pays."
+ ],
+ "searchPh": "Rechercher un pays ou une région",
+ "chips": [
+  [
+   "all",
+   "Tous"
+  ],
+  [
+   "sms",
+   "SMS"
+  ],
+  [
+   "voice",
+   "Voix"
+  ],
+  [
+   "did",
+   "DID"
+  ],
+  [
+   "esim",
+   "eSIM"
+  ]
+ ],
+ "svcNames": {
+  "sms": "SMS",
+  "voice": "Voix",
+  "did": "DID",
+  "esim": "eSIM"
+ },
+ "countries": [
+  [
+   "RDC",
+   "Afrique centrale",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Congo",
+   "Afrique centrale",
+   [
+    "sms",
+    "voice",
+    "did"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Cameroun",
+   "Afrique centrale",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Gabon",
+   "Afrique centrale",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Côte d’Ivoire",
+   "Afrique de l’Ouest",
+   [
+    "sms",
+    "voice",
+    "did"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Sénégal",
+   "Afrique de l’Ouest",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Nigeria",
+   "Afrique de l’Ouest",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Ghana",
+   "Afrique de l’Ouest",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Kenya",
+   "Afrique de l’Est",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Ouganda",
+   "Afrique de l’Est",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Tanzanie",
+   "Afrique de l’Est",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Afrique du Sud",
+   "Afrique australe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "France",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Belgique",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Royaume-Uni",
+   "Europe",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Émirats arabes unis",
+   "Moyen-Orient",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Inde",
+   "Asie",
+   [
+    "sms",
+    "voice"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Chine",
+   "Asie",
+   [
+    "sms",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "États-Unis",
+   "Amériques",
+   [
+    "sms",
+    "voice",
+    "did",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Canada",
+   "Amériques",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Brésil",
+   "Amériques",
+   [
+    "sms",
+    "voice",
+    "esim"
+   ],
+   "Illustratif · à valider"
+  ]
+ ],
+ "corrHead": [
+  "Corridors",
+  "Corridors internationaux",
+  "Les principaux axes de trafic suivis par notre équipe."
+ ],
+ "corridors": [
+  [
+   "Afrique centrale",
+   "Europe",
+   "Diaspora, entreprises et transferts d’argent.",
+   [
+    "SMS",
+    "Voix"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Afrique de l’Ouest",
+   "Europe",
+   "Notifications et appels internationaux.",
+   [
+    "SMS",
+    "Voix"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Afrique de l’Est",
+   "Moyen-Orient",
+   "Trafic professionnel et voyageurs.",
+   [
+    "SMS",
+    "Voix"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Afrique centrale",
+   "Afrique de l’Est",
+   "Échanges intra-africains.",
+   [
+    "SMS",
+    "Voix"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Europe",
+   "Afrique australe",
+   "Notifications d’entreprises.",
+   [
+    "SMS"
+   ],
+   "Illustratif · à valider"
+  ],
+  [
+   "Asie",
+   "Afrique",
+   "OTP d’applications et commerce.",
+   [
+    "SMS"
+   ],
+   "Illustratif · à valider"
+  ]
+ ],
+ "band": {
+  "title": "Une destination manque ?",
+  "text": "Demandez-nous la disponibilité à jour.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Couverture mondiale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCouverture",
+  "menu": "svc",
+  "title": "Couverture mondiale — Dream Digital"
+ }
+}

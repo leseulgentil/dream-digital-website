@@ -1,0 +1,227 @@
+{
+ "EN_ITEMS": {
+  "/services/sms": [
+   "SMS",
+   "Business, OTP, marketing, A2P wholesale"
+  ],
+  "/services/voix": [
+   "Voice",
+   "Termination, SIP, cloud telephony"
+  ],
+  "/services/numeros-did": [
+   "DID numbers",
+   "Local and international"
+  ],
+  "/services/sip-trunking": [
+   "SIP Trunking",
+   "Connect your IP PBX"
+  ],
+  "/services/whatsapp-business": [
+   "WhatsApp Business",
+   "Conversations at scale"
+  ],
+  "/services/ussd": [
+   "USSD",
+   "Services without Internet"
+  ],
+  "/plateformes/dialo": [
+   "Dialo",
+   "Cloud contact centre"
+  ],
+  "/plateformes/esim-zone": [
+   "eSIM Zone",
+   "International mobile connectivity"
+  ],
+  "/developpeurs/api": [
+   "API and documentation",
+   "REST, webhooks, examples"
+  ],
+  "/developpeurs/quickstart": [
+   "Sandbox and Quickstart",
+   "Your first SMS in minutes"
+  ],
+  "/developpeurs/smpp-sip": [
+   "SMPP and SIP",
+   "Interconnection settings"
+  ],
+  "/developpeurs/statut": [
+   "Service status",
+   "Real-time availability"
+  ],
+  "/couverture": [
+   "Global coverage",
+   "Map and corridors"
+  ],
+  "/couverture/corridors": [
+   "International corridors",
+   "Africa and the world"
+  ],
+  "/couverture/pays": [
+   "Availability by country",
+   "By service"
+  ],
+  "/ressources/blog": [
+   "Blog and news",
+   "Updates and announcements"
+  ],
+  "/ressources/guides": [
+   "Technical guides",
+   "Step-by-step integrations"
+  ],
+  "/ressources/etudes-de-cas": [
+   "Case studies",
+   "Published with customer consent"
+  ],
+  "/ressources/aide": [
+   "Help centre and FAQ",
+   "Answers and procedures"
+  ],
+  "/operateurs/sms-wholesale": [
+   "SMS Wholesale",
+   "A2P, SMPP, premium routes, DLR"
+  ],
+  "/operateurs/voice-wholesale": [
+   "Voice Wholesale",
+   "SIP voice termination and transit"
+  ],
+  "/operateurs/numerotation": [
+   "DID numbering",
+   "Number ranges, SIP routing"
+  ],
+  "/operateurs/interconnexion": [
+   "SMPP and SIP interconnection",
+   "Dedicated binds, interoperability tests"
+  ],
+  "/operateurs/corridors": [
+   "International corridors",
+   "Africa, Europe, Middle East, Asia"
+  ],
+  "/operateurs/agregateurs": [
+   "Aggregators",
+   "Volume-based offers"
+  ],
+  "/entreprises/messagerie": [
+   "Messaging",
+   "Business SMS, OTP, WhatsApp, USSD"
+  ],
+  "/entreprises/telephonie": [
+   "Telephony",
+   "SIP Trunking, numbers, cloud"
+  ],
+  "/entreprises/secteurs/finance": [
+   "Banks and fintechs",
+   "OTP, alerts, contact centre"
+  ],
+  "/entreprises/secteurs/retail": [
+   "Retail and e-commerce",
+   "Orders and campaigns"
+  ],
+  "/entreprises/secteurs/tourisme-transport": [
+   "Travel and transport",
+   "Bookings, eSIM for travellers"
+  ],
+  "/entreprises/secteurs/sante-assurances": [
+   "Healthcare and insurance",
+   "Reminders, assistance"
+  ],
+  "/entreprises/secteurs/administrations": [
+   "Public sector",
+   "Citizen information"
+  ],
+  "/entreprises/secteurs/saas": [
+   "SaaS platforms",
+   "APIs built into your product"
+  ],
+  "/mobilite/voyageurs": [
+   "Travellers",
+   "Data plans by destination"
+  ],
+  "/mobilite/entreprises": [
+   "Business",
+   "Fleets and usage tracking"
+  ],
+  "/mobilite/partenaires": [
+   "Partners",
+   "Resale, distribution, API"
+  ],
+  "/mobilite/forfaits/locaux": [
+   "Local plans",
+   "One country"
+  ],
+  "/mobilite/forfaits/regionaux": [
+   "Regional plans",
+   "Several countries"
+  ],
+  "/mobilite/forfaits/globaux": [
+   "Global plans",
+   "Multi-continent"
+  ],
+  "/developpeurs/api-esim": [
+   "eSIM API",
+   "For your applications"
+  ],
+  "/contact/commercial": [
+   "Sales contact",
+   "Quotes, partnerships, key accounts"
+  ],
+  "/contact/interconnexion": [
+   "Interconnection request",
+   "Carriers and aggregators"
+  ],
+  "/contact/support": [
+   "Technical support",
+   "Dream Digital customers"
+  ],
+  "tel:": [
+   "Call us",
+   "[number to be confirmed]"
+  ],
+  "/contact#rdc": [
+   "DR Congo",
+   "Kinshasa · [address to be confirmed]"
+  ],
+  "/contact#congo": [
+   "Congo",
+   "[city and address to be confirmed]"
+  ],
+  "/contact#cote-divoire": [
+   "Côte d’Ivoire",
+   "[city and address to be confirmed]"
+  ],
+  "/contact#kenya": [
+   "Kenya",
+   "[city and address to be confirmed]"
+  ]
+ },
+ "EN_LABELS": {
+  "Accueil": "Home",
+  "Services": "Services",
+  "Opérateurs": "Carriers",
+  "Entreprises": "Business",
+  "Mobilité": "Mobility",
+  "Tarifs": "Pricing",
+  "Contact": "Contact",
+  "Communications": "Communications",
+  "Plateformes": "Platforms",
+  "Développeurs": "Developers",
+  "Couverture et réseau": "Coverage and network",
+  "Ressources": "Resources",
+  "Wholesale": "Wholesale",
+  "Interconnexion": "Interconnection",
+  "Solutions": "Solutions",
+  "Par secteur": "By industry",
+  "eSIM Zone": "eSIM Zone",
+  "Forfaits": "Plans",
+  "Nous écrire": "Write to us",
+  "Nos bureaux": "Our offices",
+  "Demander un tarif": "Request a price",
+  "Demander une interconnexion": "Request an interconnection",
+  "Demander un devis": "Request a quote",
+  "Découvrir eSIM Zone": "Discover eSIM Zone",
+  "Voir tous les services": "See all services",
+  "Page Contact": "Contact page",
+  "Tous nos services sont aussi listés sur la page Tarifs, avec un bouton « Demander un tarif » pour chacun.": "Every service is also listed on the Pricing page, each with a “Request a price” button.",
+  "Les adresses complètes et le plan d’accès sont sur la page Contact.": "Full addresses and directions are on the Contact page.",
+  "Centre de contact · Dialo": "Contact centre · Dialo"
+ }
+}

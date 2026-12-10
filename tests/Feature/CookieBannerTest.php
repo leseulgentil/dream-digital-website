@@ -5,68 +5,54 @@ namespace Tests\Feature;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
+/** Bandeau cookies du nouveau design (partial site.partials.cookie-banner, piloté par site.js). */
 class CookieBannerTest extends TestCase
 {
     use RefreshDatabase;
 
     public function test_cookie_banner_rendered_on_fr_home(): void
     {
-        $this->get('/fr')
-            ->assertOk()
-            ->assertSee('dd-cookie-banner', false)
-            ->assertSee('ddCookieBanner', false)
-            ->assertSee('ddCookieAck', false);
+        $this->get('/fr')->assertOk()
+            ->assertSee('data-cookie-banner', false)
+            ->assertSee('data-cookie-choice="accepted"', false)
+            ->assertSee('data-cookie-choice="refused"', false);
     }
 
-    public function test_cookie_banner_has_french_copy_on_fr_route(): void
+    public function test_cookie_banner_has_french_and_english_copy(): void
     {
-        $this->get('/fr')
-            ->assertOk()
-            ->assertSee('cookies necessaires a son fonctionnement', false)
-            ->assertSee('Compris');
+        $this->get('/fr')->assertOk()->assertSee('cookies techniques')->assertSee('Accepter')->assertSee('Refuser');
+        $this->get('/en')->assertOk()->assertSee('technical cookies')->assertSee('Accept')->assertSee('Refuse');
     }
 
-    public function test_cookie_banner_has_english_copy_on_en_route(): void
+    public function test_cookie_banner_links_to_cookie_policy_only_once_published(): void
     {
-        $this->get('/en')
-            ->assertOk()
-            ->assertSee('cookies strictly necessary', false)
-            ->assertSee('Got it');
-    }
+        $this->get('/fr')->assertOk()->assertDontSee('/fr/legal/cookies', false);
 
-    public function test_cookie_banner_links_to_legal_rgpd(): void
-    {
-        $this->get('/fr')
-            ->assertOk()
-            ->assertSee('/fr/legal/rgpd', false);
+        \App\Models\Page::create([
+            'slug' => 'cookies', 'section' => 'legal', 'country_id' => null, 'locale' => 'fr',
+            'title' => 'Cookies', 'content_blocks' => ['sections' => [['heading' => 'H', 'body' => '<p>B</p>']]],
+            'is_published' => true, 'published_at' => now(),
+        ]);
 
-        $this->get('/en')
-            ->assertOk()
-            ->assertSee('/en/legal/rgpd', false);
+        $this->get('/fr')->assertOk()->assertSee('/fr/legal/cookies', false);
+        $this->get('/en')->assertOk()->assertSee('/en/legal/cookies', false);
     }
 
     public function test_cookie_banner_starts_hidden_for_js_to_unhide(): void
     {
-        // Le banner a l'attribut `hidden` au render initial. C'est le JS
-        // qui le revele si l'utilisateur n'a pas deja acknowledge.
-        $this->get('/fr')
-            ->assertOk()
-            ->assertSee('id="ddCookieBanner"', false)
-            ->assertSee('hidden>', false);
+        $html = $this->get('/fr')->assertOk()->getContent();
+        $this->assertMatchesRegularExpression('/<div class="site-cookie[^"]*" data-cookie-banner[^>]* hidden>/', $html);
     }
 
-    public function test_cookie_banner_loaded_via_vite_on_front_pages(): void
+    public function test_cookie_banner_and_settings_button_on_every_public_page(): void
     {
-        $this->get('/fr')
-            ->assertOk()
-            ->assertSee('dd-cookie-consent', false);
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
 
-        $this->get('/fr/products')
-            ->assertOk()
-            ->assertSee('dd-cookie-consent', false);
-
-        $this->get('/fr/legal/mentions')
-            ->assertOk()
-            ->assertSee('dd-cookie-consent', false);
+        foreach (['/fr', '/fr/services/sms', '/fr/legal/mentions-legales', '/en/pricing'] as $url) {
+            $this->get($url)->assertOk()
+                ->assertSee('data-cookie-banner', false)
+                ->assertSee('data-cookie-settings', false)
+                ->assertSee('build/assets/site-', false);
+        }
     }
 }

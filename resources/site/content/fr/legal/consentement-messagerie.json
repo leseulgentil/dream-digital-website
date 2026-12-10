@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Consentement et opt-in messagerie",
+ "lead": "Comment nous recueillons le consentement avant d’envoyer des messages par SMS ou WhatsApp, et comment vous désabonner.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Principe",
+   [
+    "Nos clients ne peuvent envoyer des messages qu’aux personnes qui ont donné leur accord, conformément à la WhatsApp Business Messaging Policy et aux règles locales."
+   ]
+  ],
+  [
+   "Recueil du consentement",
+   [],
+   [
+    "Case à cocher non pré-cochée sur un formulaire",
+    "Message initié par la personne elle-même",
+    "Mention claire du canal (SMS, WhatsApp) et du type de messages"
+   ]
+  ],
+  [
+   "Se désabonner",
+   [
+    "Répondez STOP à tout message marketing. La désinscription est prise en compte sous [délai à valider]."
+   ]
+  ],
+  [
+   "Messages de service",
+   [
+    "Les messages liés à un service demandé (code OTP, confirmation de commande) restent envoyés tant que le service est utilisé."
+   ]
+  ],
+  [
+   "Obligations de nos clients",
+   [
+    "Nos clients conservent la preuve du consentement et respectent les listes de désinscription."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Consentement et opt-in messagerie",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Consentement et opt-in messagerie — Dream Digital"
+ }
+}

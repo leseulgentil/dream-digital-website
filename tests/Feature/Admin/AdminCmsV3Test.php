@@ -69,6 +69,16 @@ class AdminCmsV3Test extends TestCase
             ->assertSee('Lead test');
     }
 
+    public function test_image_source_url_must_be_http_or_https(): void
+    {
+        $this->post(route('admin.pages.store'), array_merge($this->payload(), [
+            'image_credit' => 'Photo',
+            'image_source_url' => 'javascript:alert(1)',
+        ]))->assertSessionHasErrors('image_source_url');
+
+        $this->assertSame(0, Page::count());
+    }
+
     private function payload(): array
     {
         return [

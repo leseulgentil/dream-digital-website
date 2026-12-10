@@ -1,0 +1,147 @@
+{
+ "eyebrow": "Tarifs · SMS",
+ "title": "Grille tarifaire SMS",
+ "lead": "Prix par SMS envoyé vers chaque destination, hors taxes. Les volumes importants bénéficient d’une grille dédiée.",
+ "download": "Télécharger la grille (CSV)",
+ "searchPh": "Rechercher un pays",
+ "demo": "Données de démonstration : les prix seront chargés depuis l’administration Tarifs après validation.",
+ "rows": [
+  [
+   "RDC",
+   "+243",
+   "Afrique centrale",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Congo",
+   "+242",
+   "Afrique centrale",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Cameroun",
+   "+237",
+   "Afrique centrale",
+   "SMS",
+   "[prix à valider]",
+   "Sur devis",
+   "q"
+  ],
+  [
+   "Côte d’Ivoire",
+   "+225",
+   "Afrique de l’Ouest",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Sénégal",
+   "+221",
+   "Afrique de l’Ouest",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Nigeria",
+   "+234",
+   "Afrique de l’Ouest",
+   "SMS",
+   "[prix à valider]",
+   "Sur devis",
+   "q"
+  ],
+  [
+   "Kenya",
+   "+254",
+   "Afrique de l’Est",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Ouganda",
+   "+256",
+   "Afrique de l’Est",
+   "SMS",
+   "[prix à valider]",
+   "Sur devis",
+   "q"
+  ],
+  [
+   "Afrique du Sud",
+   "+27",
+   "Afrique australe",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "France",
+   "+33",
+   "Europe",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Belgique",
+   "+32",
+   "Europe",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ],
+  [
+   "Émirats arabes unis",
+   "+971",
+   "Moyen-Orient",
+   "SMS",
+   "[prix à valider]",
+   "Sur devis",
+   "q"
+  ],
+  [
+   "États-Unis",
+   "+1",
+   "Amériques",
+   "SMS",
+   "[prix à valider]",
+   "Publié",
+   "ok"
+  ]
+ ],
+ "note": "Prix indicatifs, non contractuels · [à valider]. Facturation au SMS envoyé ; un message long compte pour plusieurs SMS.",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Tarifs",
+   "/tarifs"
+  ],
+  [
+   "Grille SMS",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplGrille",
+  "menu": "tarifs",
+  "title": "Grille SMS — Dream Digital"
+ }
+}

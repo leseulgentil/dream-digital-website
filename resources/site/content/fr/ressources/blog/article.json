@@ -1,0 +1,102 @@
+{
+ "cat": "Conseils",
+ "title": "OTP : cinq bonnes pratiques pour des codes qui arrivent",
+ "lead": "Un code de vérification qui arrive en retard, c’est un client qui abandonne. Voici ce qui fait la différence.",
+ "author": "[Auteur à valider]",
+ "date": "[date à valider]",
+ "reading": 6,
+ "icon": "lock",
+ "color": "#2d7ad9",
+ "secs": [
+  [
+   "1. Choisir un expéditeur reconnaissable",
+   [
+    "Le nom de votre marque rassure le client et limite les signalements comme spam."
+   ]
+  ],
+  [
+   "2. Écrire un message court",
+   [
+    "Un code, la durée de validité et rien d’autre."
+   ],
+   [
+    "Pas de lien dans un SMS OTP",
+    "Pas de données personnelles",
+    "Le code au début du message"
+   ]
+  ],
+  [
+   "3. Prévoir un autre canal",
+   [
+    "Si le SMS n’arrive pas, proposez un appel vocal ou WhatsApp."
+   ]
+  ],
+  [
+   "4. Limiter la validité",
+   [
+    "Cinq à dix minutes suffisent dans la plupart des cas."
+   ]
+  ],
+  [
+   "5. Suivre les accusés de réception",
+   [
+    "Les DLR montrent quelles destinations posent problème."
+   ]
+  ]
+ ],
+ "tags": [
+  "OTP",
+  "SMS",
+  "Sécurité"
+ ],
+ "related": [
+  [
+   "Envoyer un SMS avec l’API REST",
+   "Guide technique",
+   "/ressources/guides/article"
+  ],
+  [
+   "SMS professionnels et OTP",
+   "Service",
+   "/services/sms"
+  ],
+  [
+   "Statut des services",
+   "Développeurs",
+   "/developpeurs/statut"
+  ]
+ ],
+ "band": {
+  "title": "Testez l’API SMS",
+  "text": "Premier envoi en sandbox en quelques minutes.",
+  "cta1": [
+   "Ouvrir le Quickstart",
+   "/developpeurs/quickstart"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Blog et actualités",
+   "/ressources/blog"
+  ],
+  [
+   "Article",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "title": "Article — Dream Digital"
+ }
+}

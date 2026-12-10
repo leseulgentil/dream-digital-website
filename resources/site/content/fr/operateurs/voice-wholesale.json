@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Opérateurs · Wholesale",
+  "title": "Voice Wholesale : terminaison et transit",
+  "lead": "Terminez et faites transiter votre trafic voix par SIP, avec une supervision de la qualité par destination et des CDR pour la facturation.",
+  "icon": "voice",
+  "color": "#0B4847",
+  "badges": [
+   "SIP",
+   "CDR",
+   "ASR · ACD"
+  ],
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Voir les corridors",
+   "/operateurs/corridors"
+  ],
+  "points": [
+   "Interconnexion SIP",
+   "Supervision ASR et ACD",
+   "CDR et facturation"
+  ],
+  "pointsTitle": "Points clés"
+ },
+ "proofs": [
+  [
+   "gauge",
+   "Qualité suivie",
+   "ASR, ACD, PDD et taux de fraude surveillés par destination."
+  ],
+  [
+   "route",
+   "Routage par qualité",
+   "Choix de route selon la qualité ou le coût, au choix du client."
+  ],
+  [
+   "doc",
+   "CDR détaillés",
+   "Pour le rapprochement de facturation entre opérateurs."
+  ]
+ ],
+ "steps": [
+  [
+   "Échange commercial",
+   "Destinations, volumes, qualité attendue."
+  ],
+  [
+   "Interconnexion SIP",
+   "Adresses IP, codecs, numérotation."
+  ],
+  [
+   "Tests et ouverture",
+   "Appels de test, puis montée en charge."
+  ]
+ ],
+ "cases": [
+  [
+   "globe",
+   "Terminaison Afrique",
+   "Destinations d’Afrique centrale, de l’Ouest et de l’Est."
+  ],
+  [
+   "route",
+   "Transit",
+   "Acheminement vers d’autres opérateurs · [à valider]"
+  ],
+  [
+   "refresh",
+   "Route de secours",
+   "Capacité de débordement."
+  ],
+  [
+   "phone",
+   "Appels entrants",
+   "Livraison vers vos numéros DID."
+  ]
+ ],
+ "specs": [
+  [
+   "Signalisation",
+   "SIP"
+  ],
+  [
+   "Codecs",
+   "G.711, G.729 · [à valider]"
+  ],
+  [
+   "Indicateurs",
+   "ASR, ACD, PDD, NER"
+  ],
+  [
+   "Facturation",
+   "CDR quotidiens et relevés mensuels"
+  ],
+  [
+   "Lutte contre la fraude",
+   "Détection d’appels anormaux · [à valider]"
+  ]
+ ],
+ "faq": [
+  [
+   "Proposez-vous des routes CLI ?",
+   "Selon les destinations. La qualité de chaque route est indiquée dans l’offre."
+  ],
+  [
+   "Comment se fait le rapprochement ?",
+   "Par échange de CDR et de relevés mensuels entre nos équipes de facturation."
+  ],
+  [
+   "Quel délai pour être interconnecté ?",
+   "Quelques jours une fois les paramètres techniques échangés. [délai à valider]"
+  ]
+ ],
+ "band": {
+  "title": "Échangeons du trafic voix",
+  "text": "Notre équipe wholesale étudie vos destinations.",
+  "cta1": [
+   "Demander une interconnexion",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Contact commercial",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Opérateurs",
+   "/operateurs"
+  ],
+  [
+   "Voice Wholesale",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Voice Wholesale — Dream Digital"
+ }
+}

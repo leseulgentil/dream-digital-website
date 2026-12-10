@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Retail et e-commerce",
+  "title": "Retail et e-commerce : de la commande à la livraison",
+  "lead": "Confirmations, suivi de livraison, campagnes et service client pour vendre plus et rassurer vos acheteurs.",
+  "icon": "cart",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "WhatsApp Business",
+   "Dialo"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "cart",
+   "Parcours d’achat",
+   "Informer à chaque étape de la commande."
+  ],
+  [
+   "news",
+   "Campagnes ciblées",
+   "Promotions aux clients qui ont accepté."
+  ],
+  [
+   "head",
+   "Service après-vente",
+   "Répondre vite aux questions."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Confirmations et promotions.",
+   "/services/sms"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Suivi de commande.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Service client omnicanal.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "did",
+   "Numéros DID",
+   "Un numéro local par marché.",
+   "/services/numeros-did"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Commande validée",
+   "Message de confirmation automatique."
+  ],
+  [
+   "Colis expédié",
+   "Lien de suivi par WhatsApp ou SMS."
+  ],
+  [
+   "Question du client",
+   "Réponse par un agent dans Dialo."
+  ]
+ ],
+ "faq": [
+  [
+   "Puis-je envoyer des promotions par WhatsApp ?",
+   "Oui, avec des modèles marketing validés par Meta et aux clients qui ont accepté."
+  ]
+ ],
+ "band": {
+  "title": "Engagez vos clients",
+  "text": "Un conseiller construit votre parcours.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "WhatsApp Business",
+   "/services/whatsapp-business"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Retail et e-commerce",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Retail et e-commerce — Dream Digital"
+ }
+}

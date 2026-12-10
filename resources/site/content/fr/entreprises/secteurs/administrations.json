@@ -1,0 +1,135 @@
+{
+ "hero": {
+  "eyebrow": "Entreprises · Administrations",
+  "title": "Administrations : informer les citoyens",
+  "lead": "Alertes, campagnes d’information et services accessibles sans Internet pour toucher tous les citoyens.",
+  "icon": "gov",
+  "color": "#0B4847",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "Voir les tarifs",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "USSD",
+   "Dialo"
+  ],
+  "pointsTitle": "Services recommandés"
+ },
+ "issuesHead": [
+  "Enjeux",
+  "Ce qui compte dans votre secteur"
+ ],
+ "issues": [
+  [
+   "users",
+   "Toucher tout le monde",
+   "Y compris sans smartphone."
+  ],
+  [
+   "alert",
+   "Alertes",
+   "Informer vite en cas d’urgence."
+  ],
+  [
+   "shield",
+   "Confiance",
+   "Des messages identifiables et sécurisés."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Les services recommandés"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Campagnes d’information.",
+   "/services/sms"
+  ],
+  [
+   "ussd",
+   "USSD",
+   "Services publics sans Internet.",
+   "/services/ussd",
+   "#6366f1"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Centre d’appels citoyen.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ],
+  [
+   "voice",
+   "Voix",
+   "Messages vocaux.",
+   "/services/voix"
+  ]
+ ],
+ "scenHead": [
+  "Scénario type",
+  "Comment cela se passe"
+ ],
+ "scen": [
+  [
+   "Préparation",
+   "Message validé par le service."
+  ],
+  [
+   "Diffusion",
+   "Envoi par SMS aux personnes concernées."
+  ],
+  [
+   "Suivi",
+   "Questions traitées par le centre d’appels."
+  ]
+ ],
+ "faq": [
+  [
+   "Pouvez-vous diffuser en plusieurs langues ?",
+   "Oui, chaque message peut être rédigé dans plusieurs langues."
+  ]
+ ],
+ "band": {
+  "title": "Informez les citoyens",
+  "text": "Parlons de votre programme.",
+  "cta1": [
+   "Demander un devis",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "USSD",
+   "/services/ussd"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Entreprises",
+   "/entreprises"
+  ],
+  [
+   "Secteurs",
+   "/entreprises"
+  ],
+  [
+   "Administrations",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Administrations — Dream Digital"
+ }
+}

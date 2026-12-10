@@ -1,0 +1,99 @@
+{
+ "eyebrow": "Informations légales",
+ "title": "Sécurité et protection des données",
+ "lead": "Les mesures que nous appliquons pour protéger les données et les communications de nos clients.",
+ "updated": "[date à valider]",
+ "version": "version 0.1 · gabarit",
+ "secs": [
+  [
+   "Hébergement",
+   [
+    "Plateformes hébergées dans le cloud, avec séparation des environnements de test et de production."
+   ]
+  ],
+  [
+   "Accès",
+   [],
+   [
+    "Accès aux données limité aux personnes habilitées",
+    "Authentification forte pour l’administration · [à valider]",
+    "Journalisation des accès"
+   ]
+  ],
+  [
+   "Chiffrement",
+   [
+    "HTTPS pour les sites et API ; TLS disponible pour SMPP et SIP ; chiffrement des données au repos · [à valider]."
+   ]
+  ],
+  [
+   "Gestion des incidents",
+   [
+    "Procédure de réponse aux incidents et information des clients concernés · [délais à valider]."
+   ]
+  ],
+  [
+   "Signaler une vulnérabilité",
+   [
+    "security@dream-digital.info · fichier security.txt publié sur le site."
+   ]
+  ]
+ ],
+ "others": [
+  [
+   "Politique de confidentialité",
+   "/legal/confidentialite"
+  ],
+  [
+   "Conditions d’utilisation",
+   "/legal/conditions-utilisation"
+  ],
+  [
+   "Suppression des données",
+   "/legal/suppression-des-donnees"
+  ],
+  [
+   "Consentement messagerie",
+   "/legal/consentement-messagerie"
+  ],
+  [
+   "Utilisation acceptable",
+   "/legal/politique-utilisation-acceptable"
+  ],
+  [
+   "Mentions légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Cookies",
+   "/legal/cookies"
+  ],
+  [
+   "Sécurité",
+   "/legal/securite"
+  ],
+  [
+   "Conditions générales de vente",
+   "/legal/conditions-generales-de-vente"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Informations légales",
+   "/legal/mentions-legales"
+  ],
+  [
+   "Sécurité et protection des données",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplJuridique",
+  "menu": "",
+  "title": "Sécurité et protection des données — Dream Digital"
+ }
+}

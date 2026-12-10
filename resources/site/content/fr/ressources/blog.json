@@ -1,0 +1,101 @@
+{
+ "eyebrow": "Ressources",
+ "title": "Blog et actualités",
+ "lead": "Nouveautés produits, annonces et regards sur les télécoms en Afrique.",
+ "items": [
+  {
+   "cat": "Produits",
+   "title": "WhatsApp Business arrive dans Dialo",
+   "text": "Vos agents répondent aux messages WhatsApp depuis le même espace que les appels.",
+   "meta": "[date à valider] · 4 min",
+   "href": "/ressources/blog/article",
+   "icon": "wa",
+   "big": "",
+   "badge": "",
+   "color": "#0b8b6b"
+  },
+  {
+   "cat": "Annonces",
+   "title": "Dream Digital ouvre un bureau au Kenya",
+   "text": "Une équipe à Nairobi pour accompagner nos clients d’Afrique de l’Est · [à valider].",
+   "meta": "[date à valider] · 3 min",
+   "href": "/ressources/blog/article",
+   "icon": "pin",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "Conseils",
+   "title": "OTP : cinq bonnes pratiques pour des codes qui arrivent",
+   "text": "Expéditeur, contenu, durée de validité : ce qui fait la différence.",
+   "meta": "[date à valider] · 6 min",
+   "href": "/ressources/blog/article",
+   "icon": "lock",
+   "big": "",
+   "badge": "",
+   "color": "#2d7ad9"
+  },
+  {
+   "cat": "Produits",
+   "title": "eSIM Zone accepte le Mobile Money",
+   "text": "Payez votre forfait data avec votre portefeuille mobile · [moyens à valider].",
+   "meta": "[date à valider] · 3 min",
+   "href": "/ressources/blog/article",
+   "icon": "mob",
+   "big": "",
+   "badge": "",
+   "color": "#0E9F6E"
+  },
+  {
+   "cat": "Conseils",
+   "title": "Consentement : envoyer des campagnes dans les règles",
+   "text": "Opt-in, désinscription et listes d’exclusion expliqués simplement.",
+   "meta": "[date à valider] · 5 min",
+   "href": "/ressources/blog/article",
+   "icon": "shield",
+   "big": "",
+   "badge": ""
+  },
+  {
+   "cat": "Annonces",
+   "title": "Nouvelle documentation développeurs",
+   "text": "Exemples en cURL, Python, PHP et JavaScript.",
+   "meta": "[date à valider] · 2 min",
+   "href": "/ressources/blog/article",
+   "icon": "code",
+   "big": "",
+   "badge": "",
+   "color": "#6366f1"
+  }
+ ],
+ "band": {
+  "title": "Recevez nos actualités",
+  "text": "Inscription à la lettre d’information · [à brancher].",
+  "cta1": [
+   "Nous écrire",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "accent": "#0B4847",
+ "note": "",
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Ressources",
+   "/ressources/blog"
+  ],
+  [
+   "Blog et actualités",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplListe",
+  "menu": "svc",
+  "title": "Blog et actualités — Dream Digital"
+ }
+}

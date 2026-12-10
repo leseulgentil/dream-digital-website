@@ -1,0 +1,74 @@
+{
+ "menu": "mob",
+ "hero": {
+  "eyebrow": "Mobilité · eSIM Zone",
+  "title": "La data mobile partout où vous allez",
+  "lead": "eSIM Zone propose des forfaits data locaux, régionaux et globaux pour les voyageurs, les entreprises et les partenaires revendeurs.",
+  "icon": "mob",
+  "color": "#0B4847",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Devenir partenaire",
+   "/mobilite/partenaires"
+  ],
+  "points": [],
+  "badges": []
+ },
+ "proofsHead": [
+  "eSIM Zone",
+  "Pourquoi choisir eSIM Zone",
+  "Une application simple et des forfaits adaptés à chaque voyage."
+ ],
+ "proofs": [
+  [
+   "qr",
+   "QR code",
+   "Installation en quelques minutes."
+  ],
+  [
+   "pay",
+   "Paiement local",
+   "Carte ou Mobile Money · [à valider]"
+  ],
+  [
+   "globe",
+   "Destinations",
+   "Plus de 200 destinations · [à valider]"
+  ],
+  [
+   "sync",
+   "Recharge",
+   "Depuis l’application."
+  ]
+ ],
+ "band": {
+  "title": "Prêt à partir ?",
+  "text": "Téléchargez l’application et choisissez votre forfait.",
+  "cta1": [
+   "Découvrir eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "API eSIM",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Accueil",
+   "/"
+  ],
+  [
+   "Mobilité",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplLanding",
+  "menu": "mob",
+  "title": "Mobilité — Dream Digital"
+ }
+}

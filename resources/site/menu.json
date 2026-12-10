@@ -1,0 +1,815 @@
+[
+ {
+  "id": "home",
+  "label": "Accueil",
+  "icon": "home",
+  "link": "/"
+ },
+ {
+  "id": "svc",
+  "label": "Services",
+  "icon": "grid",
+  "link": "/services",
+  "w": 1384,
+  "off": 0,
+  "foot": "Tous nos services sont aussi listés sur la page Tarifs, avec un bouton « Demander un tarif » pour chacun.",
+  "footLink": [
+   "Voir tous les services",
+   "/services"
+  ],
+  "cta": "Demander un tarif",
+  "ctaHref": "/tarifs",
+  "cats": [
+   {
+    "label": "Communications",
+    "items": [
+     {
+      "t": "SMS",
+      "d": "Pro, OTP, marketing, A2P wholesale",
+      "i": "sms",
+      "c": "#0B4847",
+      "href": "/services/sms",
+      "b": [
+       "A2P",
+       "OTP",
+       "SMPP 3.4"
+      ],
+      "k": [
+       "SMS professionnels et OTP",
+       "Wholesale pour opérateurs",
+       "Rapports DLR en temps réel"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Voix",
+      "d": "Terminaison, SIP, téléphonie cloud",
+      "i": "voice",
+      "c": "#0B4847",
+      "href": "/services/voix",
+      "b": [
+       "SIP",
+       "Cloud"
+      ],
+      "k": [
+       "Terminaison internationale",
+       "Téléphonie d’entreprise",
+       "Supervision de la qualité"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Numéros DID",
+      "d": "Locaux et internationaux",
+      "i": "did",
+      "c": "#0B4847",
+      "href": "/services/numeros-did",
+      "b": [
+       "DID",
+       "SIP"
+      ],
+      "k": [
+       "Numéros locaux",
+       "Numéros internationaux",
+       "Routage vers votre SIP"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "SIP Trunking",
+      "d": "Raccordez votre IPBX",
+      "i": "sip",
+      "c": "#2d7ad9",
+      "href": "/services/sip-trunking",
+      "b": [
+       "SIP",
+       "IPBX"
+      ],
+      "k": [
+       "Lignes SIP pour votre IPBX",
+       "Appels nationaux et internationaux",
+       "Support technique"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "WhatsApp Business",
+      "d": "Conversations à grande échelle",
+      "i": "wa",
+      "c": "#0b8b6b",
+      "href": "/services/whatsapp-business",
+      "b": [
+       "API",
+       "Modèles"
+      ],
+      "k": [
+       "Modèles de messages",
+       "Chatbots",
+       "Connecté à Dialo"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "USSD",
+      "d": "Services sans Internet",
+      "i": "ussd",
+      "c": "#6366f1",
+      "href": "/services/ussd",
+      "b": [
+       "USSD"
+      ],
+      "k": [
+       "Menus interactifs",
+       "Tous les téléphones",
+       "Sans connexion Internet"
+      ],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Plateformes",
+    "col": 1,
+    "items": [
+     {
+      "t": "Dialo",
+      "d": "Centre de contact cloud",
+      "i": "head",
+      "c": "#1E3A8A",
+      "href": "/plateformes/dialo",
+      "b": [
+       "CCaaS",
+       "Omnicanal"
+      ],
+      "k": [
+       "Voix et canaux digitaux",
+       "Supervision en temps réel",
+       "IVR et campagnes"
+      ],
+      "brand": "dialo"
+     },
+     {
+      "t": "eSIM Zone",
+      "d": "Connectivité mobile internationale",
+      "i": "mob",
+      "c": "#0E9F6E",
+      "href": "/plateformes/esim-zone",
+      "b": [
+       "eSIM"
+      ],
+      "k": [
+       "Plus de 200 destinations · à valider",
+       "Carte ou Mobile Money",
+       "Installation par QR code"
+      ],
+      "brand": "esim"
+     }
+    ]
+   },
+   {
+    "label": "Développeurs",
+    "col": 1,
+    "compact": true,
+    "items": [
+     {
+      "t": "API et documentation",
+      "d": "REST, webhooks, exemples",
+      "i": "code",
+      "c": "#6366f1",
+      "href": "/developpeurs/api",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Sandbox et Quickstart",
+      "d": "Premier SMS en quelques minutes",
+      "i": "flask",
+      "c": "#6366f1",
+      "href": "/developpeurs/quickstart",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "SMPP et SIP",
+      "d": "Paramètres d’interconnexion",
+      "i": "plug",
+      "c": "#6366f1",
+      "href": "/developpeurs/smpp-sip",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Statut des services",
+      "d": "Disponibilité en temps réel",
+      "i": "pulse",
+      "c": "#6366f1",
+      "href": "/developpeurs/statut",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Couverture et réseau",
+    "col": 2,
+    "compact": true,
+    "items": [
+     {
+      "t": "Couverture mondiale",
+      "d": "Carte et corridors",
+      "i": "globe",
+      "c": "#0B4847",
+      "href": "/couverture",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Corridors internationaux",
+      "d": "Afrique et monde",
+      "i": "route",
+      "c": "#0B4847",
+      "href": "/couverture/corridors",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Disponibilité par pays",
+      "d": "Par service",
+      "i": "map",
+      "c": "#0B4847",
+      "href": "/couverture/pays",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Ressources",
+    "col": 2,
+    "compact": true,
+    "items": [
+     {
+      "t": "Blog et actualités",
+      "d": "Nouveautés et annonces",
+      "i": "news",
+      "c": "#2d7ad9",
+      "href": "/ressources/blog",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Guides techniques",
+      "d": "Intégrations pas à pas",
+      "i": "book",
+      "c": "#2d7ad9",
+      "href": "/ressources/guides",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Études de cas",
+      "d": "Publiées avec l’accord des clients",
+      "i": "case",
+      "c": "#2d7ad9",
+      "href": "/ressources/etudes-de-cas",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Centre d’aide et FAQ",
+      "d": "Réponses et procédures",
+      "i": "help",
+      "c": "#2d7ad9",
+      "href": "/ressources/aide",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "op",
+  "label": "Opérateurs",
+  "icon": "op",
+  "link": "/operateurs",
+  "w": 1060,
+  "off": 150,
+  "cta": "Demander une interconnexion",
+  "ctaHref": "/contact/interconnexion",
+  "cats": [
+   {
+    "label": "Wholesale",
+    "items": [
+     {
+      "t": "SMS Wholesale",
+      "d": "A2P, SMPP, routes premium, DLR",
+      "i": "sms",
+      "c": "#0B4847",
+      "href": "/operateurs/sms-wholesale",
+      "b": [
+       "SMPP 3.4",
+       "DLR",
+       "A2P"
+      ],
+      "k": [
+       "Interconnexion SMPP",
+       "Supervision des routes",
+       "Tarification au volume"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Voice Wholesale",
+      "d": "Terminaison et transit voix SIP",
+      "i": "voice",
+      "c": "#0B4847",
+      "href": "/operateurs/voice-wholesale",
+      "b": [
+       "SIP",
+       "CDR"
+      ],
+      "k": [
+       "Interconnexion SIP",
+       "Supervision ASR et ACD",
+       "CDR et facturation"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Numérotation DID",
+      "d": "Plages de numéros, routage SIP",
+      "i": "did",
+      "c": "#0B4847",
+      "href": "/operateurs/numerotation",
+      "b": [
+       "DID",
+       "E.164"
+      ],
+      "k": [
+       "Plages de numéros",
+       "Routage SIP",
+       "Gestion centralisée"
+      ],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Interconnexion",
+    "items": [
+     {
+      "t": "Interconnexion SMPP et SIP",
+      "d": "Binds dédiés, tests d’interopérabilité",
+      "i": "plug",
+      "c": "#0B4847",
+      "href": "/operateurs/interconnexion",
+      "b": [
+       "SMPP",
+       "SIP"
+      ],
+      "k": [
+       "Binds dédiés",
+       "Tests d’interopérabilité",
+       "Contact technique dédié"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Corridors internationaux",
+      "d": "Afrique, Europe, Moyen-Orient, Asie",
+      "i": "route",
+      "c": "#0B4847",
+      "href": "/operateurs/corridors",
+      "b": [
+       "Corridors"
+      ],
+      "k": [
+       "Afrique centrale, de l’Ouest et de l’Est",
+       "Europe et Moyen-Orient",
+       "Asie et Amériques"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Agrégateurs",
+      "d": "Offres adaptées aux volumes",
+      "i": "layers",
+      "c": "#0B4847",
+      "href": "/operateurs/agregateurs",
+      "b": [
+       "SMS",
+       "Voix"
+      ],
+      "k": [
+       "Tarifs au volume",
+       "Routes dédiées",
+       "Accompagnement technique"
+      ],
+      "brand": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "ent",
+  "label": "Entreprises",
+  "icon": "ent",
+  "link": "/entreprises",
+  "w": 1060,
+  "off": 260,
+  "cta": "Demander un devis",
+  "ctaHref": "/contact/commercial",
+  "cats": [
+   {
+    "label": "Solutions",
+    "items": [
+     {
+      "t": "Messagerie",
+      "d": "SMS pro, OTP, WhatsApp, USSD",
+      "i": "sms",
+      "c": "#0B4847",
+      "href": "/entreprises/messagerie",
+      "b": [
+       "SMS",
+       "WhatsApp",
+       "USSD"
+      ],
+      "k": [
+       "Expéditeur à votre marque",
+       "Campagnes et notifications",
+       "Rapports de livraison"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Téléphonie",
+      "d": "SIP Trunking, numéros, cloud",
+      "i": "voice",
+      "c": "#0B4847",
+      "href": "/entreprises/telephonie",
+      "b": [
+       "SIP",
+       "DID",
+       "Cloud"
+      ],
+      "k": [
+       "SIP Trunking",
+       "Numéros virtuels",
+       "Standard dans le cloud"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Centre de contact · Dialo",
+      "d": "Voix et canaux digitaux",
+      "i": "head",
+      "c": "#1E3A8A",
+      "href": "/plateformes/dialo",
+      "b": [
+       "CCaaS"
+      ],
+      "k": [
+       "Espace agent omnicanal",
+       "Wallboard superviseur",
+       "Historique et analytics"
+      ],
+      "brand": "dialo"
+     }
+    ]
+   },
+   {
+    "label": "Par secteur",
+    "compact": true,
+    "items": [
+     {
+      "t": "Banques et fintechs",
+      "d": "OTP, alertes, centre de contact",
+      "i": "bank",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/finance",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Retail et e-commerce",
+      "d": "Commandes et campagnes",
+      "i": "cart",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/retail",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Tourisme et transport",
+      "d": "Réservations, eSIM voyageurs",
+      "i": "plane",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/tourisme-transport",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Santé et assurances",
+      "d": "Rappels, assistance",
+      "i": "heart",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/sante-assurances",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Administrations",
+      "d": "Information citoyenne",
+      "i": "gov",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/administrations",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Plateformes SaaS",
+      "d": "API intégrées au produit",
+      "i": "cloud",
+      "c": "#0B4847",
+      "href": "/entreprises/secteurs/saas",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "mob",
+  "label": "Mobilité",
+  "icon": "mob",
+  "link": "/mobilite",
+  "w": 900,
+  "off": 380,
+  "cta": "Découvrir eSIM Zone",
+  "ctaHref": "/plateformes/esim-zone",
+  "cats": [
+   {
+    "label": "eSIM Zone",
+    "items": [
+     {
+      "t": "Voyageurs",
+      "d": "Forfaits data par destination",
+      "i": "plane",
+      "c": "#0E9F6E",
+      "href": "/mobilite/voyageurs",
+      "b": [
+       "Local",
+       "Régional",
+       "Global"
+      ],
+      "k": [
+       "Plus de 200 destinations · à valider",
+       "Carte ou Mobile Money",
+       "Installation par QR code"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Entreprises",
+      "d": "Flottes et suivi de consommation",
+      "i": "layers",
+      "c": "#0E9F6E",
+      "href": "/mobilite/entreprises",
+      "b": [
+       "Flottes"
+      ],
+      "k": [
+       "Équipez vos collaborateurs",
+       "Suivi de consommation",
+       "Facturation centralisée"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Partenaires",
+      "d": "Revente, distribution, API",
+      "i": "cart",
+      "c": "#0E9F6E",
+      "href": "/mobilite/partenaires",
+      "b": [
+       "Revente",
+       "API"
+      ],
+      "k": [
+       "Programme de revente",
+       "Outils de distribution",
+       "Intégration API"
+      ],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Forfaits",
+    "compact": true,
+    "items": [
+     {
+      "t": "Forfaits locaux",
+      "d": "Un pays",
+      "i": "globe",
+      "c": "#0E9F6E",
+      "href": "/mobilite/forfaits/locaux",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Forfaits régionaux",
+      "d": "Plusieurs pays",
+      "i": "map",
+      "c": "#0E9F6E",
+      "href": "/mobilite/forfaits/regionaux",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Forfaits globaux",
+      "d": "Multi-continents",
+      "i": "route",
+      "c": "#0E9F6E",
+      "href": "/mobilite/forfaits/globaux",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "API eSIM",
+      "d": "Pour vos applications",
+      "i": "code",
+      "c": "#0E9F6E",
+      "href": "/developpeurs/api-esim",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "tarifs",
+  "label": "Tarifs",
+  "icon": "tag",
+  "link": "/tarifs"
+ },
+ {
+  "id": "contact",
+  "label": "Contact",
+  "icon": "pin",
+  "link": "/contact",
+  "w": 920,
+  "off": -1,
+  "foot": "Les adresses complètes et le plan d’accès sont sur la page Contact.",
+  "footLink": [
+   "Page Contact",
+   "/contact"
+  ],
+  "cta": "Nous écrire",
+  "ctaHref": "/contact/commercial",
+  "cats": [
+   {
+    "label": "Nous écrire",
+    "items": [
+     {
+      "t": "Contact commercial",
+      "d": "Devis, partenariats, grands comptes",
+      "i": "mail",
+      "c": "#0B4847",
+      "href": "/contact/commercial",
+      "b": [
+       "Réponse rapide"
+      ],
+      "k": [
+       "Devis entreprise",
+       "Partenariats",
+       "Grands comptes"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Demande d’interconnexion",
+      "d": "Opérateurs et agrégateurs",
+      "i": "plug",
+      "c": "#0B4847",
+      "href": "/contact/interconnexion",
+      "b": [
+       "SMPP",
+       "SIP"
+      ],
+      "k": [
+       "Formulaire technique",
+       "Destinations et volumes",
+       "Contact ingénieur"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Support technique",
+      "d": "Clients Dream Digital",
+      "i": "tool",
+      "c": "#2d7ad9",
+      "href": "/contact/support",
+      "b": [
+       "Support"
+      ],
+      "k": [
+       "Ouverture de ticket",
+       "Suivi des incidents",
+       "Base de connaissances"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "Nous appeler",
+      "d": "[numéro à valider]",
+      "i": "phone",
+      "c": "#0b8b6b",
+      "href": "tel:",
+      "b": [
+       "Téléphone"
+      ],
+      "k": [
+       "Équipe commerciale",
+       "Horaires à valider",
+       "FR · EN"
+      ],
+      "brand": ""
+     }
+    ]
+   },
+   {
+    "label": "Nos bureaux",
+    "compact": true,
+    "office": true,
+    "items": [
+     {
+      "t": "RDC",
+      "d": "Kinshasa · [adresse à valider]",
+      "i": "CD",
+      "c": "#0B4847",
+      "href": "/contact#rdc",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Congo",
+      "d": "[ville et adresse à valider]",
+      "i": "CG",
+      "c": "#0B4847",
+      "href": "/contact#congo",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Côte d’Ivoire",
+      "d": "[ville et adresse à valider]",
+      "i": "CI",
+      "c": "#0B4847",
+      "href": "/contact#cote-divoire",
+      "b": [],
+      "k": [],
+      "brand": ""
+     },
+     {
+      "t": "Kenya",
+      "d": "[ville et adresse à valider]",
+      "i": "KE",
+      "c": "#0B4847",
+      "href": "/contact#kenya",
+      "b": [],
+      "k": [],
+      "brand": ""
+     }
+    ]
+   }
+  ]
+ }
+]

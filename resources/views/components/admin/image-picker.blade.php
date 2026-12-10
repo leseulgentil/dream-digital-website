@@ -116,6 +116,7 @@
         var url = new URL(modalEl.dataset.libraryUrl, window.location.origin);
         url.searchParams.set('page', state.page);
         if (search.value.trim()) url.searchParams.set('q', search.value.trim());
+        if (state.folder) url.searchParams.set('folder', state.folder);
         status.textContent = 'Chargement…';
         fetch(url, { headers: { 'Accept': 'application/json' } })
           .then(function (r) { return r.json(); })

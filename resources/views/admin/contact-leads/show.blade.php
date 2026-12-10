@@ -98,6 +98,11 @@
               </div>
               <button type="submit" class="btn btn-primary">Enregistrer</button>
             </form>
+            <form method="POST" action="{{ route('admin.contact-leads.destroy', $lead) }}" class="mt-4 pt-4 border-top" onsubmit="return confirm('Supprimer définitivement cette demande et les données du contact ?');">
+              @csrf
+              @method('DELETE')
+              <button type="submit" class="btn btn-outline-danger w-100">Supprimer la demande</button>
+            </form>
           @else
             <dl class="mb-0">
               <dt>Assignée à</dt><dd>{{ $lead->assignee?->name ?? 'Personne' }}</dd>

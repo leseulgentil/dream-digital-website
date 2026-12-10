@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactLead;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class ContactLeadController extends Controller
@@ -39,9 +40,9 @@ class ContactLeadController extends Controller
             'service_interest' => $payload['service_interest'] ?? null,
             'monthly_volume' => $payload['monthly_volume'] ?? null,
             'message' => $payload['message'],
-            'source_page' => $request->headers->get('referer') ?: $request->fullUrl(),
+            'source_page' => Str::limit($request->headers->get('referer') ?: $request->fullUrl(), 255, ''),
             'ip_hash' => $request->ip() ? hash('sha256', $request->ip()) : null,
-            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+            'user_agent' => mb_strcut((string) $request->userAgent(), 0, 500),
         ]);
 
         return $this->redirectToContact($locale);

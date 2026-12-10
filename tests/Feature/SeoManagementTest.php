@@ -91,8 +91,8 @@ class SeoManagementTest extends TestCase
 
         $this->get('/sitemap.xml')
             ->assertOk()
-            ->assertSee('/fr/blog/api-sms', false)
-            ->assertDontSee('/fr/blog/otp-rdc', false);
+            ->assertSee('/fr/ressources/blog/api-sms', false)
+            ->assertDontSee('/fr/ressources/blog/otp-rdc', false);
     }
 
     public function test_keyword_suggestion_works_locally_without_external_call(): void

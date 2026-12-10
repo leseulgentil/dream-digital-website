@@ -28,13 +28,24 @@ class LegalPageSeeder extends Seeder
                 ];
 
                 if (!empty($cfg['requires_validation'])) {
-                    // Texte a valider : cree une seule fois en brouillon, jamais
-                    // ecrase ni publie par le seeder (l'equipe l'edite dans l'admin).
+                    // Texte a valider : cree une seule fois en brouillon, jamais publie par le seeder.
                     Page::firstOrCreate($keys, $this->attributes($cfg, $locale, $title) + [
                         'is_published' => false,
                         'published_at' => null,
                         'editorial_status' => Page::STATUS_IN_REVIEW,
-                        'review_notes' => 'Texte à faire valider par un juriste avant publication.',
+                        'review_notes' => 'Texte à faire valider avant publication.',
+                    ]);
+                    continue;
+                }
+
+                if (!empty($cfg['seed_once'])) {
+                    // Texte de base publie une seule fois : les modifications faites
+                    // ensuite dans l'admin ne sont jamais ecrasees par le seeder.
+                    Page::firstOrCreate($keys, $this->attributes($cfg, $locale, $title) + [
+                        'is_published' => true,
+                        'published_at' => now(),
+                        'editorial_status' => Page::STATUS_PUBLISHED,
+                        'review_notes' => 'Texte de base (10/12/2026) à adapter si besoin.',
                     ]);
                     continue;
                 }

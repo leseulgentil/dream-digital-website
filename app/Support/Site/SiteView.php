@@ -254,7 +254,7 @@ class SiteView
         $en = $p['en'] ?? [];
         $isEn = $this->locale === 'en';
         $groups = array_map(fn ($cat) => [
-            'eyebrow' => $menu['label'],
+            'eyebrow' => SiteMenu::label($menu['label'], $this->locale),
             'label' => $en[$cat['label']] ?? SiteMenu::label($cat['label'], $this->locale),
             'items' => array_map(function ($x) use ($en, $isEn) {
                 $e = $en[$x['href']] ?? ($isEn ? SiteMenu::itemEn($x['href']) : null);
@@ -262,7 +262,7 @@ class SiteView
                 return [
                     't' => $e[0] ?? $x['t'], 'd' => $e[1] ?? $x['d'], 'href' => $this->url($x['href']), 'icon' => self::icon($x['i']),
                     'tileSt' => self::tileSt($x['c']), 'plain' => empty($x['brand']), 'isDialo' => $x['brand'] === 'dialo', 'isEsim' => $x['brand'] === 'esim',
-                    'b' => $x['b'], 'hasB' => ! empty($x['b']), 'k' => $isEn ? [] : $x['k'], 'hasK' => ! $isEn && ! empty($x['k']),
+                    'b' => array_map(fn ($b) => SiteMenu::label($b, $this->locale), $x['b']), 'hasB' => ! empty($x['b']), 'k' => $isEn ? [] : $x['k'], 'hasK' => ! $isEn && ! empty($x['k']),
                 ];
             }, $cat['items']),
         ], $menu['cats'] ?? []);

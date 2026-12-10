@@ -1,0 +1,87 @@
+{
+ "cat": "Guide · API",
+ "title": "Sending an SMS with the REST API",
+ "lead": "From the test key to the first delivery receipt, in four steps.",
+ "author": "Dream Digital technical team",
+ "date": "[date to be confirmed]",
+ "reading": 15,
+ "icon": "code",
+ "color": "#6366f1",
+ "secs": [
+  [
+   "Prerequisites",
+   [
+    "A test key and a server able to receive an HTTPS webhook."
+   ]
+  ],
+  [
+   "Step 1: the request",
+   [
+    "Send POST /v1/sms with the sender, the recipient and the text."
+   ]
+  ],
+  [
+   "Step 2: the webhook",
+   [
+    "Receive the delivered or failed status on your callback_url."
+   ]
+  ],
+  [
+   "Step 3: production",
+   [
+    "Your account manager activates the production key."
+   ]
+  ]
+ ],
+ "tags": [
+  "API",
+  "SMS",
+  "Webhooks"
+ ],
+ "related": [
+  [
+   "API and documentation",
+   "Reference",
+   "/developpeurs/api"
+  ],
+  [
+   "Sandbox and Quickstart",
+   "Getting started",
+   "/developpeurs/quickstart"
+  ]
+ ],
+ "band": {
+  "title": "Need help?",
+  "text": "Our support team answers developers.",
+  "cta1": [
+   "Technical support",
+   "/contact/support"
+  ],
+  "cta2": null
+ },
+ "consentNote": "",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Resources",
+   "/ressources/blog"
+  ],
+  [
+   "Technical guides",
+   "/ressources/guides"
+  ],
+  [
+   "Guide",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplArticle",
+  "menu": "svc",
+  "noindex": true,
+  "title": "Guide — Dream Digital"
+ }
+}

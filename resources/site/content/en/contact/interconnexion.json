@@ -1,0 +1,151 @@
+{
+ "eyebrow": "Contact · Carriers",
+ "title": "Interconnection request",
+ "lead": "For carriers and aggregators: this technical information helps us prepare the interconnection.",
+ "icon": "plug",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Full name",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "company_name",
+   "label": "Company",
+   "req": true,
+   "ac": "organization"
+  },
+  {
+   "id": "email",
+   "label": "Business email",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "ac": "tel",
+   "ph": "+243 …"
+  },
+  {
+   "id": "traffic_types",
+   "label": "Traffic type",
+   "type": "checks",
+   "opts": [
+    [
+     "sms_a2p",
+     "A2P SMS"
+    ],
+    [
+     "voice",
+     "Voice"
+    ],
+    [
+     "did",
+     "DID numbers"
+    ]
+   ]
+  },
+  {
+   "id": "protocol",
+   "label": "Protocol",
+   "type": "select",
+   "opts": [
+    [
+     "smpp",
+     "SMPP 3.4"
+    ],
+    [
+     "sip",
+     "SIP"
+    ],
+    [
+     "smpp_sip",
+     "SMPP and SIP"
+    ]
+   ]
+  },
+  {
+   "id": "destinations",
+   "label": "Target destinations",
+   "wide": true,
+   "ph": "E.g. DRC, Kenya, Côte d’Ivoire"
+  },
+  {
+   "id": "monthly_volume",
+   "label": "Estimated monthly volume",
+   "ph": "Messages or minutes per month"
+  },
+  {
+   "id": "ip_addresses",
+   "label": "IP addresses to whitelist",
+   "ph": "203.0.113.10, 203.0.113.11",
+   "hint": "Comma-separated"
+  },
+  {
+   "id": "message",
+   "label": "Additional information",
+   "type": "area"
+  }
+ ],
+ "submit": "Send the technical request",
+ "conf": "a telecom engineer reviews the request and sends you the test settings.",
+ "nextTitle": "What happens next",
+ "next": [
+  [
+   "Acknowledgement",
+   "An email confirms your request."
+  ],
+  [
+   "Review",
+   "An advisor analyses your needs."
+  ],
+  [
+   "Reply",
+   "You receive a proposal or a meeting · [time to be confirmed]"
+  ]
+ ],
+ "alts": [
+  [
+   "phone",
+   "Call us",
+   "[number to be confirmed]",
+   "tel:"
+  ],
+  [
+   "mail",
+   "Write",
+   "contact@dream-digital.info",
+   "mailto:contact@dream-digital.info"
+  ],
+  [
+   "pin",
+   "Our offices",
+   "DRC, Congo, Côte d’Ivoire, Kenya",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Contact",
+   "/contact"
+  ],
+  [
+   "Interconnection request",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "contact",
+  "title": "Interconnection request — Dream Digital"
+ },
+ "form": "interconnexion"
+}

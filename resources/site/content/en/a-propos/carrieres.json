@@ -1,0 +1,91 @@
+{
+ "hero": {
+  "eyebrow": "Company",
+  "title": "Careers",
+  "lead": "Join a telecom team in Africa. The openings listed here are examples until they have been confirmed.",
+  "icon": "brief",
+  "color": "#0B4847",
+  "cta1": [
+   "Contact us",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Why join us",
+   "title": "Working at Dream Digital",
+   "cards": [
+    [
+     "users",
+     "Multi-country teams",
+     "DRC, Congo, Côte d’Ivoire, Kenya."
+    ],
+    [
+     "code",
+     "Technical projects",
+     "Telecoms, cloud, APIs."
+    ],
+    [
+     "star",
+     "Responsibility",
+     "Roles where everyone counts."
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Openings",
+   "title": "Open positions",
+   "jobs": [
+    [
+     "[Title to be confirmed] · VoIP engineer",
+     "Kinshasa or remote · [to be confirmed]",
+     "Example",
+     "/contact/commercial"
+    ],
+    [
+     "[Title to be confirmed] · Back-end developer",
+     "[Location to be confirmed]",
+     "Example",
+     "/contact/commercial"
+    ],
+    [
+     "[Title to be confirmed] · Key account sales",
+     "[Location to be confirmed]",
+     "Example",
+     "/contact/commercial"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Unsolicited application",
+  "text": "Send your CV to [address to be confirmed].",
+  "cta1": [
+   "Write to us",
+   "/contact/commercial"
+  ],
+  "cta2": null
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "About us",
+   "/a-propos"
+  ],
+  [
+   "Careers",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Careers — Dream Digital"
+ }
+}

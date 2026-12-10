@@ -1,0 +1,109 @@
+{
+ "eyebrow": "Developers · eSIM",
+ "title": "eSIM Zone API",
+ "lead": "Offer eSIM plans on your website or app: catalogue, ordering, installation QR code and usage tracking.",
+ "badges": [
+  "REST",
+  "eSIM",
+  "Partners"
+ ],
+ "secs": [
+  {
+   "id": "catalogue",
+   "title": "Catalogue",
+   "paras": [
+    "GET /v1/esim/plans returns the plans available per destination, with volume, duration and partner price."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl https://api.dream-digital.info/v1/esim/plans?country=KE \\\n  -H \"Authorization: Bearer $DD_API_KEY\""
+    ]
+   ]
+  },
+  {
+   "id": "commande",
+   "title": "Ordering",
+   "paras": [
+    "POST /v1/esim/orders creates an order and returns the installation QR code (LPA)."
+   ],
+   "code": [
+    [
+     "cURL",
+     "curl -X POST https://api.dream-digital.info/v1/esim/orders \\\n  -H \"Authorization: Bearer $DD_API_KEY\" \\\n  -d '{\"plan_id\": \"ke-5gb-30d\", \"email\": \"client@exemple.com\"}'"
+    ]
+   ]
+  },
+  {
+   "id": "suivi",
+   "title": "Usage tracking",
+   "paras": [
+    "GET /v1/esim/{iccid}/usage returns the data used and remaining."
+   ]
+  },
+  {
+   "id": "acces",
+   "title": "Partner access",
+   "paras": [
+    "The eSIM API is reserved for partners under contract."
+   ],
+   "bul": [
+    "Request via the Partners page",
+    "Commercial terms · [to be confirmed]"
+   ]
+  }
+ ],
+ "docs": [
+  [
+   "API and documentation",
+   "/developpeurs/api",
+   "code"
+  ],
+  [
+   "Sandbox and Quickstart",
+   "/developpeurs/quickstart",
+   "flask"
+  ],
+  [
+   "SMPP and SIP",
+   "/developpeurs/smpp-sip",
+   "plug"
+  ],
+  [
+   "eSIM API",
+   "/developpeurs/api-esim",
+   "mob"
+  ],
+  [
+   "Service status",
+   "/developpeurs/statut",
+   "pulse"
+  ]
+ ],
+ "sandbox": {
+  "title": "Test in the sandbox",
+  "text": "Test key, fictitious numbers, no message is actually sent or billed.",
+  "cta": "Open the Quickstart",
+  "href": "/developpeurs/quickstart"
+ },
+ "accent": "#0E9F6E",
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Developers",
+   "/developpeurs/api"
+  ],
+  [
+   "eSIM API",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplDoc",
+  "menu": "mob",
+  "title": "eSIM API — Dream Digital"
+ }
+}

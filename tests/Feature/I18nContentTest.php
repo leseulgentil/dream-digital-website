@@ -26,12 +26,39 @@ class I18nContentTest extends TestCase
             ->assertSee('SMS professionnels, OTP et campagnes', false);
     }
 
-    public function test_untranslated_en_page_falls_back_to_french_and_says_so(): void
+    public function test_every_english_page_is_translated(): void
     {
-        // Tant que la traduction n'existe pas, le contenu FR est servi avec lang="fr".
-        $this->get('/en/carriers')
+        $this->seed(\Database\Seeders\LegalPageSeeder::class);
+
+        foreach (\App\Support\Site\SiteRoutes::PAGES as $canonical) {
+            $this->assertFileExists(\App\Support\Site\SiteContent::filePath($canonical, 'en'), "Traduction manquante : $canonical");
+        }
+
+        $this->get('/en/carriers')->assertOk()->assertSee('<html lang="en">', false)->assertSee('Carriers and aggregators');
+    }
+
+    public function test_english_home_is_translated(): void
+    {
+        $this->get('/en')
             ->assertOk()
-            ->assertSee('<html lang="fr">', false);
+            ->assertSee('<html lang="en">', false)
+            ->assertSee('Connect with your customers, anywhere in the world.')
+            ->assertDontSee('Connectez vos clients, partout dans le monde.');
+    }
+
+    public function test_home_texts_can_be_overridden_from_the_admin(): void
+    {
+        \App\Models\Page::create([
+            'slug' => '/', 'section' => 'site', 'country_id' => null, 'locale' => 'fr', 'title' => 'Accueil',
+            'content_blocks' => ['slides' => [['title' => 'TITRE-ADMIN-ACCUEIL']], 'texts' => ['services.catalogue-de-services' => 'CATALOGUE-ADMIN']],
+            'is_published' => true, 'published_at' => now(),
+        ]);
+
+        $this->get('/fr')
+            ->assertOk()
+            ->assertSee('TITRE-ADMIN-ACCUEIL')
+            ->assertSee('CATALOGUE-ADMIN')
+            ->assertSee('Messagerie, voix, centre de contact et connectivité mobile'); // valeurs par défaut conservées
     }
 
     public function test_en_menu_is_english(): void

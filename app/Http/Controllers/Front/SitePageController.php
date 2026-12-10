@@ -32,7 +32,8 @@ class SitePageController extends Controller
     {
         $locale = $this->useLocale($request, $locale);
         $found = SiteContent::find('/', $locale);
-        $data = $found['data'] ?? [];
+        // Les textes de la maquette (FR) servent de valeurs par défaut aux clés absentes.
+        $data = array_replace_recursive(SiteContent::fromFile('/', 'fr') ?? [], $found['data'] ?? []);
         $meta = $data['_meta'] ?? [];
 
         $seo = [
@@ -50,6 +51,7 @@ class SitePageController extends Controller
             'seo' => $seo,
             'altHref' => SiteRoutes::alternate('/', $locale),
             'home' => $data,
+            'contentLang' => $found['locale'] ?? 'fr',
             'jsonLd' => [SiteSeo::organization($locale)],
         ]);
     }

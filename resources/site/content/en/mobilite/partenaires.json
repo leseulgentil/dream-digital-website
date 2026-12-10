@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Mobility · eSIM Zone",
+  "title": "Become an eSIM Zone partner",
+  "lead": "Travel agencies, carriers, distributors: sell eSIM plans to your customers with our distribution tools or via API.",
+  "icon": "cart",
+  "color": "#0E9F6E",
+  "badges": [
+   "Resale",
+   "API",
+   "Distribution"
+  ],
+  "cta1": [
+   "Become a partner",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "eSIM API",
+   "/developpeurs/api-esim"
+  ],
+  "points": [
+   "Resale programme",
+   "Distribution tools",
+   "API integration"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "cart",
+   "Simple resale",
+   "Sell without stock: eSIMs are delivered by QR code."
+  ],
+  [
+   "code",
+   "API",
+   "Add the catalogue to your website or app."
+  ],
+  [
+   "chart",
+   "Sales tracking",
+   "Partner dashboard · [to be confirmed]"
+  ]
+ ],
+ "steps": [
+  [
+   "Application",
+   "Tell us about your business."
+  ],
+  [
+   "Contract and access",
+   "Commercial terms and API keys."
+  ],
+  [
+   "Sales",
+   "Sales link, distribution tool or API."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Travel agencies",
+   "Offer data with the ticket."
+  ],
+  [
+   "brief",
+   "Carriers",
+   "Complement a roaming offer."
+  ],
+  [
+   "cart",
+   "E-commerce",
+   "Sell online."
+  ],
+  [
+   "users",
+   "Hotels",
+   "Offer data to your guests."
+  ]
+ ],
+ "specs": [
+  [
+   "Integration",
+   "eSIM Zone REST API"
+  ],
+  [
+   "Commission",
+   "[terms to be confirmed]"
+  ],
+  [
+   "Support",
+   "Partner team"
+  ]
+ ],
+ "faq": [
+  [
+   "Do I need to buy stock?",
+   "No, each eSIM is ordered at the time of sale."
+  ]
+ ],
+ "band": {
+  "title": "Join the programme",
+  "text": "Tell us about your customers.",
+  "cta1": [
+   "Become a partner",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "eSIM API",
+   "/developpeurs/api-esim"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Partners",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Partners — Dream Digital"
+ }
+}

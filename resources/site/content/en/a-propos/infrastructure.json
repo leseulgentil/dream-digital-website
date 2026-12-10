@@ -1,0 +1,101 @@
+{
+ "hero": {
+  "eyebrow": "Company",
+  "title": "Our infrastructure",
+  "lead": "Telecom platforms hosted in the cloud, monitored by a technical team.",
+  "icon": "server",
+  "color": "#0B4847",
+  "cta1": [
+   "Contact us",
+   "/contact"
+  ],
+  "cta2": null,
+  "points": [],
+  "badges": []
+ },
+ "blocks": [
+  {
+   "eyebrow": "Architecture",
+   "title": "Platforms in the cloud",
+   "paras": [
+    "Our messaging, voice, Dialo and eSIM Zone platforms are hosted in the cloud. This lets us add capacity quickly and avoid depending on a single physical site.",
+    "[Hosting providers and regions to be confirmed before publication.]"
+   ]
+  },
+  {
+   "eyebrow": "Operations",
+   "title": "Monitoring and security",
+   "cards": [
+    [
+     "eye",
+     "Monitoring",
+     "Route and platform monitoring · [hours to be confirmed]"
+    ],
+    [
+     "lock",
+     "Security",
+     "Controlled access, encryption, logging."
+    ],
+    [
+     "refresh",
+     "Continuity",
+     "Redundancy of critical components · [to be confirmed]"
+    ]
+   ]
+  },
+  {
+   "eyebrow": "Protocols",
+   "title": "Carrier standards",
+   "cards": [
+    [
+     "plug",
+     "SMPP 3.4",
+     "For A2P SMS."
+    ],
+    [
+     "sip",
+     "SIP",
+     "For voice."
+    ],
+    [
+     "code",
+     "REST",
+     "For developers.",
+     null,
+     "#6366f1"
+    ]
+   ]
+  }
+ ],
+ "band": {
+  "title": "Technical questions?",
+  "text": "Our engineers will answer.",
+  "cta1": [
+   "Technical support",
+   "/contact/support"
+  ],
+  "cta2": [
+   "Service status",
+   "/developpeurs/statut"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "About us",
+   "/a-propos"
+  ],
+  [
+   "Infrastructure",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplCorporate",
+  "menu": "",
+  "title": "Infrastructure — Dream Digital"
+ }
+}

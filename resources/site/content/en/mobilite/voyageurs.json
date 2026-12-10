@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Mobility · eSIM Zone",
+  "title": "eSIM for travellers",
+  "lead": "Buy a data plan for your destination before you leave, install it by scanning a QR code and get online as soon as you arrive.",
+  "icon": "plane",
+  "color": "#0E9F6E",
+  "badges": [
+   "Local",
+   "Regional",
+   "Global"
+  ],
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Local plans",
+   "/mobilite/forfaits/locaux"
+  ],
+  "points": [
+   "Over 200 destinations · to be confirmed",
+   "Payment by card or Mobile Money",
+   "Installation by QR code"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "qr",
+   "Installed in minutes",
+   "Scan the QR code you receive; the eSIM is added to your phone."
+  ],
+  [
+   "pay",
+   "Local payment",
+   "Bank card or Mobile Money · [methods to be confirmed]"
+  ],
+  [
+   "globe",
+   "No need to swap your SIM",
+   "Keep your usual number on your SIM card."
+  ]
+ ],
+ "steps": [
+  [
+   "Choose the destination",
+   "A country, a region or the world."
+  ],
+  [
+   "Pay and receive the QR code",
+   "In the app or by email."
+  ],
+  [
+   "Activate on arrival",
+   "Data works as soon as you land."
+  ]
+ ],
+ "cases": [
+  [
+   "plane",
+   "Business travel",
+   "Connected from the airport."
+  ],
+  [
+   "user",
+   "Holidays",
+   "No surprise roaming charges."
+  ],
+  [
+   "map",
+   "Multi-country tour",
+   "A regional plan."
+  ],
+  [
+   "users",
+   "Students",
+   "Data abroad from day one."
+  ]
+ ],
+ "specs": [
+  [
+   "Compatibility",
+   "eSIM-compatible phones · [list in the app]"
+  ],
+  [
+   "Validity",
+   "Depends on the plan"
+  ],
+  [
+   "Top-up",
+   "From the app"
+  ],
+  [
+   "Prices",
+   "Shown in the eSIM Zone app"
+  ]
+ ],
+ "faq": [
+  [
+   "Is my phone compatible?",
+   "Most recent phones are. The app checks compatibility before purchase."
+  ],
+  [
+   "Can I keep my number?",
+   "Yes: the eSIM adds data, and your usual SIM card stays active for calls and SMS."
+  ]
+ ],
+ "band": {
+  "title": "Leave connected",
+  "text": "Download eSIM Zone and choose your plan.",
+  "cta1": [
+   "Discover eSIM Zone",
+   "/plateformes/esim-zone"
+  ],
+  "cta2": [
+   "Global plans",
+   "/mobilite/forfaits/globaux"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Mobility",
+   "/mobilite"
+  ],
+  [
+   "Travellers",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "mob",
+  "title": "Travellers — Dream Digital"
+ }
+}

@@ -1,0 +1,136 @@
+{
+ "hero": {
+  "eyebrow": "Business · Travel and transport",
+  "title": "Travel and transport: informed and connected travellers",
+  "lead": "Booking confirmations, delay alerts, assistance and eSIM for your travellers.",
+  "icon": "plane",
+  "color": "#0B4847",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "See pricing",
+   "/tarifs"
+  ],
+  "points": [
+   "SMS",
+   "eSIM Zone",
+   "WhatsApp Business"
+  ],
+  "pointsTitle": "Recommended services"
+ },
+ "issuesHead": [
+  "Challenges",
+  "What matters in your industry"
+ ],
+ "issues": [
+  [
+   "cal",
+   "Bookings",
+   "Confirm and remind every booking."
+  ],
+  [
+   "alert",
+   "Disruptions",
+   "Warn quickly in case of delay or change."
+  ],
+  [
+   "globe",
+   "Connectivity",
+   "Travellers who can be reached at their destination."
+  ]
+ ],
+ "svcHead": [
+  "Services",
+  "Recommended services"
+ ],
+ "svcs": [
+  [
+   "sms",
+   "SMS",
+   "Confirmations and alerts.",
+   "/services/sms"
+  ],
+  [
+   "mob",
+   "eSIM Zone",
+   "Data for your travellers.",
+   "/plateformes/esim-zone",
+   "#0E9F6E"
+  ],
+  [
+   "wa",
+   "WhatsApp Business",
+   "Traveller assistance.",
+   "/services/whatsapp-business",
+   "#0b8b6b"
+  ],
+  [
+   "head",
+   "Dialo",
+   "Assistance centre.",
+   "/plateformes/dialo",
+   "#1E3A8A"
+  ]
+ ],
+ "scenHead": [
+  "Typical scenario",
+  "How it works"
+ ],
+ "scen": [
+  [
+   "Booking",
+   "Confirmation by SMS or WhatsApp."
+  ],
+  [
+   "Before departure",
+   "An eSIM plan is offered."
+  ],
+  [
+   "During the trip",
+   "Assistance reachable on WhatsApp."
+  ]
+ ],
+ "faq": [
+  [
+   "Can I resell eSIMs?",
+   "Yes, through the eSIM Zone partner programme."
+  ]
+ ],
+ "band": {
+  "title": "Support your travellers",
+  "text": "Let’s talk about your customer journeys.",
+  "cta1": [
+   "Request a quote",
+   "/contact/commercial"
+  ],
+  "cta2": [
+   "eSIM partners",
+   "/mobilite/partenaires"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Business",
+   "/entreprises"
+  ],
+  [
+   "Industries",
+   "/entreprises"
+  ],
+  [
+   "Travel and transport",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplSecteur",
+  "menu": "ent",
+  "title": "Travel and transport — Dream Digital"
+ }
+}

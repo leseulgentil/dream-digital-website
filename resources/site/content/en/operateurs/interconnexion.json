@@ -1,0 +1,140 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Interconnection",
+  "title": "SMPP and SIP interconnection",
+  "lead": "Connect your platform to ours through dedicated SMPP binds and SIP trunks, tested with you before going live.",
+  "icon": "plug",
+  "color": "#0B4847",
+  "badges": [
+   "SMPP",
+   "SIP",
+   "VPN"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Technical settings",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "Dedicated binds",
+   "Interoperability tests",
+   "Dedicated technical contact"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "lock",
+   "Secure connections",
+   "IP whitelisting and IPsec VPN on request."
+  ],
+  [
+   "tool",
+   "Supervised testing",
+   "Shared test plan, documented results."
+  ],
+  [
+   "user",
+   "Dedicated contact",
+   "An engineer follows your interconnection."
+  ]
+ ],
+ "steps": [
+  [
+   "Technical form",
+   "Destinations, volumes, protocol, IP addresses."
+  ],
+  [
+   "Exchange of settings",
+   "Credentials, ports, codecs, numbering."
+  ],
+  [
+   "Testing and acceptance",
+   "Traffic and reports validated before production."
+  ]
+ ],
+ "cases": [
+  [
+   "sms",
+   "A2P SMS",
+   "SMPP bind for your message traffic."
+  ],
+  [
+   "voice",
+   "Voice",
+   "SIP trunk for termination and transit."
+  ],
+  [
+   "did",
+   "Numbers",
+   "Delivery of inbound calls."
+  ],
+  [
+   "refresh",
+   "Redundancy",
+   "Binds and trunks on several access points · [to be confirmed]"
+  ]
+ ],
+ "specs": [
+  [
+   "SMPP",
+   "Version 3.4, TRX, TX and RX binds"
+  ],
+  [
+   "SIP",
+   "UDP, TCP, TLS"
+  ],
+  [
+   "Security",
+   "IP whitelisting, IPsec VPN"
+  ],
+  [
+   "Monitoring",
+   "Shared alerts and reports"
+  ]
+ ],
+ "faq": [
+  [
+   "What information should I provide?",
+   "Your IP addresses, target destinations, estimated volumes and preferred protocol."
+  ],
+  [
+   "Do you offer a VPN?",
+   "Yes, on request for large volumes."
+  ]
+ ],
+ "band": {
+  "title": "Let’s start the interconnection",
+  "text": "Fill in the technical form and an engineer will get back to you.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Service status",
+   "/developpeurs/statut"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "SMPP and SIP interconnection",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "SMPP and SIP interconnection — Dream Digital"
+ }
+}

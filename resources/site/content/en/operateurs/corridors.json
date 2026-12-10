@@ -1,0 +1,133 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Interconnection",
+  "title": "International corridors",
+  "lead": "Route SMS and voice between Africa and the rest of the world through corridors monitored by our team: Central, West and East Africa, Europe, the Middle East, Asia.",
+  "icon": "route",
+  "color": "#0B4847",
+  "badges": [
+   "Africa",
+   "Europe",
+   "Middle East",
+   "Asia"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "See the map",
+   "/couverture/corridors"
+  ],
+  "points": [
+   "Central, West and East Africa",
+   "Europe and the Middle East",
+   "Asia and the Americas · [to be confirmed]"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "map",
+   "Per-corridor view",
+   "Quality and availability monitored for each corridor."
+  ],
+  [
+   "users",
+   "Teams in Africa",
+   "Teams in the DRC, the Republic of the Congo, Côte d’Ivoire and Kenya."
+  ],
+  [
+   "cloud",
+   "Cloud platforms",
+   "Routing hosted in the cloud, without depending on a single site."
+  ]
+ ],
+ "steps": [
+  [
+   "Choose your corridors",
+   "Origins and destinations of your traffic."
+  ],
+  [
+   "Receive the offer",
+   "Routes, expected quality, pricing."
+  ],
+  [
+   "Open the traffic",
+   "Tests, then production."
+  ]
+ ],
+ "cases": [
+  [
+   "globe",
+   "Diaspora",
+   "Calls and SMS between Europe and Africa."
+  ],
+  [
+   "bank",
+   "Money transfers",
+   "OTPs and notifications to recipients."
+  ],
+  [
+   "plane",
+   "Travel",
+   "Notifications to travellers."
+  ],
+  [
+   "brief",
+   "International companies",
+   "Communications between subsidiaries."
+  ]
+ ],
+ "specs": [
+  [
+   "Services",
+   "A2P SMS, voice"
+  ],
+  [
+   "Regions",
+   "See the Coverage page · illustrative"
+  ],
+  [
+   "Follow-up",
+   "Indicators per corridor"
+  ]
+ ],
+ "faq": [
+  [
+   "Are the corridors shown guaranteed?",
+   "No. The map is illustrative; actual availability is confirmed in each offer."
+  ]
+ ],
+ "band": {
+  "title": "A corridor to open?",
+  "text": "Tell us your origins and destinations.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Global coverage",
+   "/couverture"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "International corridors",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "International corridors — Dream Digital"
+ }
+}

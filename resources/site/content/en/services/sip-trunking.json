@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "SIP Trunking for your IP-PBX",
+  "lead": "Connect your IP-PBX or cloud switchboard to our network to make national and international calls and receive calls on your numbers.",
+  "icon": "sip",
+  "color": "#2d7ad9",
+  "badges": [
+   "SIP",
+   "IPBX",
+   "TLS"
+  ],
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "SMPP and SIP settings",
+   "/developpeurs/smpp-sip"
+  ],
+  "points": [
+   "SIP lines for your IP-PBX",
+   "National and international calls",
+   "Technical support in French and English"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "plug",
+   "Compatible with your IP-PBX",
+   "Asterisk, FreePBX, 3CX, Cisco and any IP-PBX that follows the SIP standard · [list to be confirmed]"
+  ],
+  [
+   "lock",
+   "Encryption available",
+   "SIP over TLS and SRTP to protect voice."
+  ],
+  [
+   "tool",
+   "Assisted set-up",
+   "An engineer helps you configure and test the trunk."
+  ]
+ ],
+ "steps": [
+  [
+   "Technical discussion",
+   "IP address or registration, codecs, number of concurrent calls."
+  ],
+  [
+   "Configuration",
+   "We create the trunk; you configure your IP-PBX with our settings."
+  ],
+  [
+   "Testing and go-live",
+   "Inbound and outbound test calls, then production."
+  ]
+ ],
+ "cases": [
+  [
+   "brief",
+   "SMEs",
+   "Replace traditional lines with SIP lines."
+  ],
+  [
+   "users",
+   "Call centre",
+   "Many concurrent calls and numbers in several countries."
+  ],
+  [
+   "refresh",
+   "Backup",
+   "A second trunk to keep calling during an outage."
+  ],
+  [
+   "cloud",
+   "Cloud switchboard",
+   "Connect a switchboard hosted by a vendor."
+  ]
+ ],
+ "specs": [
+  [
+   "Authentication",
+   "By IP address or by registration (username and password)"
+  ],
+  [
+   "Transport",
+   "UDP, TCP, TLS"
+  ],
+  [
+   "Codecs",
+   "G.711, G.729 · [to be confirmed]"
+  ],
+  [
+   "Concurrent calls",
+   "According to your contract · [to be confirmed]"
+  ],
+  [
+   "Numbers",
+   "Local and international DIDs as an option"
+  ]
+ ],
+ "faq": [
+  [
+   "Is my IP-PBX compatible?",
+   "If it supports standard SIP, yes. Send us the brand and version and we will send you a configuration guide."
+  ],
+  [
+   "How many concurrent calls can I make?",
+   "The number of channels is set in your contract and can be increased on request."
+  ],
+  [
+   "What happens if my Internet connection goes down?",
+   "Inbound calls can be forwarded to a backup number or to Dialo."
+  ]
+ ],
+ "band": {
+  "title": "Connect your IP-PBX",
+  "text": "An engineer supports you from configuration to the first calls.",
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Technical support",
+   "/contact/support"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "SIP Trunking",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "SIP Trunking — Dream Digital"
+ }
+}

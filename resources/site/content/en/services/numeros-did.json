@@ -1,0 +1,148 @@
+{
+ "hero": {
+  "eyebrow": "Services · Communications",
+  "title": "Local and international DID numbers",
+  "lead": "Get phone numbers in the countries where you serve your customers and receive calls on your switchboard, your contact centre or Dialo.",
+  "icon": "did",
+  "color": "#0B4847",
+  "badges": [
+   "DID",
+   "SIP",
+   "E.164"
+  ],
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Coverage by country",
+   "/couverture/pays"
+  ],
+  "points": [
+   "Local numbers in several countries · [list to be confirmed]",
+   "Routing to your SIP trunk or to Dialo",
+   "Centralised management of your numbers"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "globe",
+   "Local presence",
+   "Your customers call a number in their own country."
+  ],
+  [
+   "route",
+   "Flexible routing",
+   "To a SIP trunk, an IP-PBX or a Dialo queue, with forwarding when unavailable."
+  ],
+  [
+   "list",
+   "One inventory",
+   "All your numbers, their countries and destinations in one place."
+  ]
+ ],
+ "steps": [
+  [
+   "Choose the countries",
+   "We check availability and the documents each country requires."
+  ],
+  [
+   "Provide the documents",
+   "Some countries require a local address or company identification."
+  ],
+  [
+   "Receive your calls",
+   "Numbers are routed to the destination of your choice."
+  ]
+ ],
+ "cases": [
+  [
+   "head",
+   "Customer service",
+   "A local number per country to the same contact centre."
+  ],
+  [
+   "cart",
+   "E-commerce",
+   "A phone ordering number in each market."
+  ],
+  [
+   "ivr",
+   "IVR",
+   "An inbound number to an interactive menu."
+  ],
+  [
+   "plane",
+   "Travel",
+   "Assistance reachable from the destination."
+  ]
+ ],
+ "specs": [
+  [
+   "Format",
+   "E.164 numbers"
+  ],
+  [
+   "Call delivery",
+   "SIP to your IP address or domain, or to Dialo"
+  ],
+  [
+   "Activation times",
+   "Varies by country · [to be confirmed]"
+  ],
+  [
+   "Supporting documents",
+   "According to local regulations"
+  ],
+  [
+   "Inbound SMS",
+   "On some numbers · [to be confirmed]"
+  ]
+ ],
+ "faq": [
+  [
+   "How long does it take to get a number?",
+   "It depends on the country: from a few hours to several weeks when a local document is required. [timeframes to be confirmed]"
+  ],
+  [
+   "Can I receive SMS on these numbers?",
+   "Only on some numbers and in some countries. Mention this need in your request."
+  ],
+  [
+   "Do the numbers work with Dialo?",
+   "Yes, each number can be connected to a Dialo queue or IVR."
+  ]
+ ],
+ "band": {
+  "title": "Numbers in your markets",
+  "text": "Tell us the countries where you want to be reachable.",
+  "cta1": [
+   "Request pricing",
+   "/tarifs/demande"
+  ],
+  "cta2": [
+   "Discover Dialo",
+   "/plateformes/dialo"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Services",
+   "/services"
+  ],
+  [
+   "DID numbers",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "svc",
+  "title": "DID numbers — Dream Digital"
+ }
+}

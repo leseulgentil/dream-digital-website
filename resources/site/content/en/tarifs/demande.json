@@ -1,0 +1,196 @@
+{
+ "eyebrow": "Pricing · Request",
+ "title": "Request pricing",
+ "lead": "The service chosen on the Pricing page is preselected. Tell us your destinations and volumes.",
+ "icon": "tag",
+ "fields": [
+  {
+   "id": "full_name",
+   "label": "Full name",
+   "req": true,
+   "ac": "name"
+  },
+  {
+   "id": "company_name",
+   "label": "Company",
+   "req": true,
+   "ac": "organization"
+  },
+  {
+   "id": "email",
+   "label": "Business email",
+   "type": "email",
+   "req": true,
+   "ac": "email"
+  },
+  {
+   "id": "phone",
+   "label": "Phone",
+   "type": "tel",
+   "ac": "tel",
+   "ph": "+243 …"
+  },
+  {
+   "id": "country",
+   "label": "Countries",
+   "type": "select",
+   "opts": [
+    [
+     "cd",
+     "DRC"
+    ],
+    [
+     "cg",
+     "Congo"
+    ],
+    [
+     "ci",
+     "Côte d’Ivoire"
+    ],
+    [
+     "ke",
+     "Kenya"
+    ],
+    [
+     "other",
+     "Other country"
+    ]
+   ]
+  },
+  {
+   "id": "service_interest",
+   "label": "Service",
+   "type": "select",
+   "opts": [
+    [
+     "",
+     "Choose a service"
+    ],
+    [
+     "sms",
+     "SMS"
+    ],
+    [
+     "voice",
+     "Voice"
+    ],
+    [
+     "did",
+     "DID numbers"
+    ],
+    [
+     "sip",
+     "SIP Trunking"
+    ],
+    [
+     "whatsapp",
+     "WhatsApp Business"
+    ],
+    [
+     "ussd",
+     "USSD"
+    ],
+    [
+     "dialo",
+     "Dialo"
+    ],
+    [
+     "esim",
+     "eSIM Zone"
+    ]
+   ],
+   "req": true
+  },
+  {
+   "id": "profile",
+   "label": "You are",
+   "type": "select",
+   "opts": [
+    [
+     "enterprise",
+     "Company"
+    ],
+    [
+     "operator",
+     "Carrier or aggregator"
+    ],
+    [
+     "reseller",
+     "Reseller partner"
+    ]
+   ]
+  },
+  {
+   "id": "destinations",
+   "label": "Destinations",
+   "wide": true,
+   "ph": "Target countries"
+  },
+  {
+   "id": "monthly_volume",
+   "label": "Estimated monthly volume"
+  },
+  {
+   "id": "message",
+   "label": "Details",
+   "type": "area"
+  }
+ ],
+ "submit": "Get my pricing",
+ "conf": "an advisor sends you a pricing proposal.",
+ "nextTitle": "What happens next",
+ "next": [
+  [
+   "Acknowledgement",
+   "An email confirms your request."
+  ],
+  [
+   "Review",
+   "An advisor analyses your needs."
+  ],
+  [
+   "Reply",
+   "You receive a proposal or a meeting · [time to be confirmed]"
+  ]
+ ],
+ "alts": [
+  [
+   "phone",
+   "Call us",
+   "[number to be confirmed]",
+   "tel:"
+  ],
+  [
+   "mail",
+   "Write",
+   "contact@dream-digital.info",
+   "mailto:contact@dream-digital.info"
+  ],
+  [
+   "pin",
+   "Our offices",
+   "DRC, Congo, Côte d’Ivoire, Kenya",
+   "/contact"
+  ]
+ ],
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Pricing",
+   "/tarifs"
+  ],
+  [
+   "Pricing request",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplFormulaire",
+  "menu": "tarifs",
+  "title": "Pricing request — Dream Digital"
+ },
+ "form": "tarif"
+}

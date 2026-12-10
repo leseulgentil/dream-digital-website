@@ -106,7 +106,7 @@ class SiteMenu
                         'isEsim' => $x['brand'] === 'esim',
                         'isOffice' => ! empty($cat['office']),
                         'plain' => empty($x['brand']) && empty($cat['office']),
-                        'badges' => $x['b'] ?? [],
+                        'badges' => array_map($L, $x['b'] ?? []),
                         'benefits' => self::benefits($x, $locale),
                     ];
                 }

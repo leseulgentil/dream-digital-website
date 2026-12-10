@@ -1,0 +1,132 @@
+{
+ "hero": {
+  "eyebrow": "Carriers · Wholesale",
+  "title": "Offers for aggregators",
+  "lead": "You resell SMS or voice: access our routes with volume pricing, dedicated routes and technical support.",
+  "icon": "layers",
+  "color": "#0B4847",
+  "badges": [
+   "SMS",
+   "Voice",
+   "Volume"
+  ],
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "SMS Wholesale",
+   "/operateurs/sms-wholesale"
+  ],
+  "points": [
+   "Volume pricing",
+   "Dedicated routes",
+   "Technical support"
+  ],
+  "pointsTitle": "Key points"
+ },
+ "proofs": [
+  [
+   "chart",
+   "Tiered pricing",
+   "Tiers based on your monthly volumes · [to be confirmed]"
+  ],
+  [
+   "route",
+   "Dedicated routes",
+   "Separate your OTP traffic from your notification traffic."
+  ],
+  [
+   "tool",
+   "Support",
+   "Help with integration and monitoring."
+  ]
+ ],
+ "steps": [
+  [
+   "Tell us about your business",
+   "Traffic types, customers, volumes."
+  ],
+  [
+   "Proposal",
+   "Routes and price list."
+  ],
+  [
+   "Interconnection",
+   "SMPP binds or SIP trunks, tests, production."
+  ]
+ ],
+ "cases": [
+  [
+   "sms",
+   "SMS aggregators",
+   "Complete your African destinations."
+  ],
+  [
+   "voice",
+   "Voice aggregators",
+   "Termination to Africa."
+  ],
+  [
+   "cloud",
+   "CPaaS",
+   "Add our routes to your platform."
+  ],
+  [
+   "brief",
+   "Integrators",
+   "Offers for your key accounts."
+  ]
+ ],
+ "specs": [
+  [
+   "Protocols",
+   "SMPP 3.4, SIP"
+  ],
+  [
+   "Contract",
+   "Prepaid or postpaid · [to be confirmed]"
+  ],
+  [
+   "Reports",
+   "Daily and monthly statements"
+  ]
+ ],
+ "faq": [
+  [
+   "Is there a minimum volume?",
+   "Terms depend on destinations. [minimum volume to be confirmed]"
+  ]
+ ],
+ "band": {
+  "title": "Let’s work together",
+  "text": "Tell us about your business.",
+  "cta1": [
+   "Request an interconnection",
+   "/contact/interconnexion"
+  ],
+  "cta2": [
+   "Sales contact",
+   "/contact/commercial"
+  ]
+ },
+ "crumbs": [
+  [
+   "Home",
+   "/"
+  ],
+  [
+   "Carriers",
+   "/operateurs"
+  ],
+  [
+   "Aggregators",
+   null
+  ]
+ ],
+ "_meta": {
+  "template": "TplProduit",
+  "menu": "op",
+  "title": "Aggregators — Dream Digital"
+ }
+}

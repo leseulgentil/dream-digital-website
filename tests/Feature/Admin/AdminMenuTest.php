@@ -71,6 +71,7 @@ class AdminMenuTest extends TestCase
             'Suppression des données',
             'Contenu',
             'Pages',
+            'Pages du site',
             'Blog et ressources',
             'Menu du site',
             'Médias',

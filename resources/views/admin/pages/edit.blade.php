@@ -12,18 +12,26 @@
 
 @section('content')
   @php
+    // Adresses du nouveau site (SiteRoutes) ; les anciennes sections accueil, marketing
+    // et produit ne sont plus affichées : leurs pages se modifient dans « Pages du site ».
+    $legacySection = in_array($page->section, ['home', 'marketing', 'product'], true);
     $publicUrl = match ($page->section) {
-      'blog' => url("/{$page->locale}/blog/{$page->slug}"),
-      'legal' => url("/{$page->locale}/legal/{$page->slug}"),
-      'marketing' => url("/{$page->locale}/{$page->slug}"),
-      'home' => url("/{$page->locale}"),
-      'product' => url("/{$page->locale}/products/{$page->slug}"),
+      'blog' => \App\Support\Site\SiteRoutes::url('/ressources/blog/'.$page->slug, $page->locale),
+      'legal' => \App\Support\Site\SiteRoutes::url('/legal/'.(config('dream-digital.legal.public_slugs.'.$page->slug) ?? $page->slug), $page->locale),
       default => null,
     };
     $targetLocale = $page->locale === 'fr' ? 'en' : 'fr';
   @endphp
 
   <div class="row g-6">
+    @if($legacySection)
+      <div class="col-12">
+        <div class="alert alert-warning mb-0" role="alert">
+          Cette page appartient à l’ancien site et n’est plus affichée. Les pages du nouveau site se modifient dans
+          <a href="{{ route('admin.site-pages.index') }}" class="alert-link">Pages du site</a>.
+        </div>
+      </div>
+    @endif
     <div class="col-12">
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-3">

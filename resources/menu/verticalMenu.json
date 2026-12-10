@@ -51,6 +51,14 @@
       "svg": "doc"
     },
     {
+      "url": "admin/site-pages",
+      "name": "Pages du site",
+      "icon": "dd-menu-icon icon-base bx bx-layout",
+      "slug": "admin.site-pages",
+      "permission": "pages.view",
+      "svg": "layers"
+    },
+    {
       "url": "admin/pages?section=blog",
       "name": "Blog et ressources",
       "icon": "dd-menu-icon icon-base bx bx-news",

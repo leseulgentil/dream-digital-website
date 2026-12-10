@@ -15,6 +15,8 @@ class SiteView
 {
     public const ACCENT = '#0B4847';
 
+    public const COLOR_PATTERN = '/^#[0-9a-fA-F]{3,8}$/';
+
     public const ESIM_MARK = 'img/site/esim-zone-mark.png';
 
     private static ?array $icons = null;
@@ -85,9 +87,15 @@ class SiteView
         return asset(self::ESIM_MARK);
     }
 
-    public static function tileSt(?string $color): string
+    /** Couleur au format #rgb à #rrggbbaa ; sinon la couleur par défaut (les couleurs finissent dans des attributs style). */
+    public static function color(mixed $value, string $default = self::ACCENT): string
     {
-        $c = $color ?: self::ACCENT;
+        return is_string($value) && preg_match(self::COLOR_PATTERN, $value) ? $value : $default;
+    }
+
+    public static function tileSt(mixed $color): string
+    {
+        $c = self::color($color);
 
         return 'background: color-mix(in oklab, '.$c.' 13%, #FFFFFF); color: '.$c;
     }
@@ -121,7 +129,7 @@ class SiteView
             : ['eyebrow' => '', 'title' => '', 'lead' => '', 'hasLead' => false];
     }
 
-    public function cards(?array $xs, ?string $defaultColor = null): array
+    public function cards(?array $xs, mixed $defaultColor = null): array
     {
         return array_map(fn ($x) => [
             'icon' => self::icon($x[0] ?? null),
@@ -141,7 +149,7 @@ class SiteView
     public function hero(?array $h, bool $dark): array
     {
         $h = $h ?? [];
-        $c = $h['color'] ?? self::ACCENT;
+        $c = self::color($h['color'] ?? null);
 
         return [
             'eyebrow' => $h['eyebrow'] ?? '', 'title' => $h['title'] ?? '', 'lead' => $h['lead'] ?? '',
@@ -276,7 +284,7 @@ class SiteView
     private function tplArticle(array $p): array
     {
         return [
-            'icon' => self::icon($p['icon'] ?? null), 'coverBg' => $p['color'] ?? self::ACCENT, 'hasConsent' => ! empty($p['consentNote']),
+            'icon' => self::icon($p['icon'] ?? null), 'coverBg' => self::color($p['color'] ?? null), 'hasConsent' => ! empty($p['consentNote']),
             'cover' => self::media($p['image'] ?? null), 'coverAlt' => $p['imageAlt'] ?? '',
             'credit' => $p['imageCredit'] ?? null, 'creditUrl' => self::httpUrl($p['imageCreditUrl'] ?? null), 'faq' => $this->faq($p['faq'] ?? null),
             'secs' => array_map(fn ($s) => [
@@ -381,7 +389,7 @@ class SiteView
             'profiles' => array_map(fn ($x) => ['key' => $x[0], 'label' => $x[1], 'on' => $x[0] === 'all', 'st' => $x[0] === 'all' ? 'background: #0B4847; color: #FFFFFF' : 'background: transparent; color: #2d2d2d'], $p['profiles'] ?? []),
             'cards' => array_map(fn ($c) => [
                 't' => $c['t'] ?? '', 'd' => $c['d'] ?? '', 's' => $c['s'] ?? '', 'pub' => ! empty($c['see']), 'icon' => self::icon($c['icon'] ?? null),
-                'bg' => 'background: '.($c['color'] ?? self::ACCENT), 'aud' => implode(' ', $c['aud'] ?? []),
+                'bg' => 'background: '.self::color($c['color'] ?? null), 'aud' => implode(' ', $c['aud'] ?? []),
                 'plain' => empty($c['brand']), 'isDialo' => ($c['brand'] ?? '') === 'dialo', 'isEsim' => ($c['brand'] ?? '') === 'esim',
                 'sst' => ! empty($c['see']) ? 'background: #e6f5f0; color: #075c46' : 'background: #f0f0f0; color: #5e5e5e',
                 'seeHref' => $this->url($c['see'] ?? '/tarifs'),
@@ -393,12 +401,12 @@ class SiteView
     private function tplListe(array $p): array
     {
         $t = $this->t();
-        $acc = $p['accent'] ?? self::ACCENT;
+        $acc = self::color($p['accent'] ?? null);
         $items = array_map(fn ($x) => [
             'title' => $x['title'] ?? '', 'text' => $x['text'] ?? '', 'cat' => $x['cat'] ?? '', 'meta' => $x['meta'] ?? '',
             'href' => $this->url($x['href'] ?? null), 'icon' => self::icon($x['icon'] ?? null), 'big' => $x['big'] ?? '',
             'badge' => $x['badge'] ?? '', 'hasBadge' => ! empty($x['badge']), 'cta' => $x['cta'] ?? $t['readMore'],
-            'coverSt' => 'background: '.($x['color'] ?? $acc), 'image' => self::media($x['image'] ?? null), 'imageAlt' => $x['imageAlt'] ?? '',
+            'coverSt' => 'background: '.self::color($x['color'] ?? null, $acc), 'image' => self::media($x['image'] ?? null), 'imageAlt' => $x['imageAlt'] ?? '',
         ], $p['items'] ?? []);
         $cats = array_merge(['all'], array_values(array_unique(array_map(fn ($x) => $x['cat'] ?? '', $p['items'] ?? []))));
 
@@ -450,7 +458,7 @@ class SiteView
                     ], $tabs, array_keys($tabs)),
                 ];
             }, $p['secs'] ?? []),
-            'accent' => $p['accent'] ?? '#4338ca', 'sbHref' => $this->url($p['sandbox']['href'] ?? '/developpeurs/quickstart'),
+            'accent' => self::color($p['accent'] ?? null, '#4338ca'), 'sbHref' => $this->url($p['sandbox']['href'] ?? '/developpeurs/quickstart'),
             'docs' => array_map(fn ($d) => [
                 't' => $d[0] ?? '', 'href' => $this->url($d[1] ?? null), 'icon' => self::icon($d[2] ?? null),
                 'cur' => ($d[1] ?? '') === $route ? 'page' : 'false',
@@ -480,7 +488,7 @@ class SiteView
     private function tplPlateforme(array $p): array
     {
         $t = $this->t();
-        $c = $p['hero']['color'] ?? '#1E3A8A';
+        $c = self::color($p['hero']['color'] ?? null, '#1E3A8A');
         $on = 'color: '.$c.'; border-bottom-color: '.$c;
         $off = 'color: #6e6e6e; border-bottom-color: transparent';
         $SH = $p['shots'] ?? [];

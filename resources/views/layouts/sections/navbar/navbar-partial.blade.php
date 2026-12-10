@@ -8,7 +8,8 @@ $initials = collect(explode(' ', trim((string) ($user?->name ?? 'Admin'))))
   ->take(2)
   ->implode('');
 $initials = $initials !== '' ? mb_strtoupper($initials) : 'DD';
-$admPending = rescue(fn () => $user ? array_sum(array_intersect_key(app(\App\Services\Inbox\Inbox::class)->counts($user), ['open_leads' => 1, 'open_deletions' => 1])) : 0, 0, false);
+$admInbox = \App\Services\Inbox\Inbox::canAccess($user);
+$admPending = $admInbox ? rescue(fn () => app(\App\Services\Inbox\Inbox::class)->counts($user)['pending'], 0, false) : 0;
 $admTitle = trim(\Illuminate\Support\Facades\View::yieldContent('title'));
 $admTitle = trim(preg_split('/\s+(?:--|—|–|-|\|)\s+/u', $admTitle)[0] ?? '');
 @endphp
@@ -45,7 +46,7 @@ $admTitle = trim(preg_split('/\s+(?:--|—|–|-|\|)\s+/u', $admTitle)[0] ?? '')
         Voir le site
       </a>
     </li>
-    @if (\Illuminate\Support\Facades\Route::has('admin.inbox.index') && $user?->hasPermission(\App\Models\RoleProfile::PERMISSION_CONTACT_LEADS_VIEW))
+    @if ($admInbox && \Illuminate\Support\Facades\Route::has('admin.inbox.index'))
     <li class="nav-item d-none d-sm-flex">
       <a class="adm-top-bell" href="{{ route('admin.inbox.index') }}" aria-label="Demandes en attente : {{ $admPending }}">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"></path></svg>

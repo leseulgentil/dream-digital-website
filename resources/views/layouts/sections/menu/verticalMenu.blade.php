@@ -50,7 +50,8 @@ $admCounts = rescue(fn () => auth()->check() ? app(\App\Services\Inbox\Inbox::cl
     @else
     @continue((isset($menu->hidden) && $menu->hidden) || (isset($menu->enabled) && ! $menu->enabled))
     @continue(isset($menu->ability) && ! (auth()->user()?->{$menu->ability}() ?? false))
-    @continue(isset($menu->permission) && ! (auth()->user()?->hasPermission($menu->permission) ?? false))
+    {{-- permission : une chaine, ou une liste (l'une ou l'autre suffit) --}}
+    @continue(isset($menu->permission) && ! (auth()->user()?->hasAnyPermission((array) $menu->permission) ?? false))
 
     {{-- active menu method --}}
     @php

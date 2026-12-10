@@ -18,9 +18,9 @@
       "name": "Boîte de réception",
       "icon": "dd-menu-icon icon-base bx bx-envelope",
       "slug": "admin.inbox",
-      "permission": "contact_leads.view",
+      "permission": ["contact_leads.view", "data_deletion.manage"],
       "svg": "mail",
-      "count": "open_leads"
+      "count": "pending"
     },
     {
       "url": "admin/contact-leads",

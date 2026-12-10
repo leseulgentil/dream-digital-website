@@ -17,6 +17,13 @@
       "permission": "pages.view"
     },
     {
+      "url": "admin/site-pages",
+      "name": "Pages du site",
+      "icon": "dd-menu-icon icon-base bx bx-layout",
+      "slug": "admin.site-pages",
+      "permission": "pages.view"
+    },
+    {
       "url": "admin/navigation",
       "name": "Navigation",
       "icon": "dd-menu-icon icon-base bx bx-menu",

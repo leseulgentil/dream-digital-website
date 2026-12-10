@@ -66,6 +66,7 @@ class AdminMenuTest extends TestCase
             'Dream Digital',
             'Dashboard',
             'Pages',
+            'Pages du site',
             'Navigation',
             'Company Profile',
             'Blog',

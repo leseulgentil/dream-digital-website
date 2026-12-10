@@ -121,3 +121,15 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
 - **Assistant IA local (RAG) retiré** : contrôleurs, modèles, services (retriever, embeddings, import web eSIM Zone), widget JS/CSS, écrans « Assistant IA » et « Base IA »,
   commandes `dd:ai-embed-knowledge` et `dd:sync-ai-web-sources`, seeders et variables `.env` associées.
   **Les tables `ai_chat_*` et `ai_knowledge_*` sont conservées** (aucune donnée supprimée). Les permissions `ai_chat.*` et `ai_knowledge.*` sont retirées des profils.
+
+## 7. Pages du nouveau site éditables dans l'admin (PR feat/back-site-pages, sur feat/front-design-c)
+
+- **Admin > Pages du site** (`admin.site-pages.index`, lecture `pages.view`, édition `pages.manage`) : toutes les pages de `SiteRoutes::PAGES` (+ accueil `/`),
+  avec leur état en FR et en EN : maquette, brouillon, publiée, « français affiché » (pas encore de traduction).
+- **Éditeur** (`admin.site-pages.edit`, `?path=/services/sms`) : arbre généré depuis le JSON de la page (`resources/site/content/{langue}/…json`) :
+  textes, liens, images (bouton Médiathèque), listes (ajouter, retirer, réordonner). Enregistré dans `pages` (section `site`, slug = chemin canonique, langue),
+  que `SiteContent` lit en priorité. Brouillon ou publication, historique avec restauration, bouton « Revenir au contenu de la maquette » (la fiche est vidée, l'historique gardé).
+- Contrôles (`App\Services\Site\SiteContentEditor::sanitize`) : même forme que la maquette (types, pas de champ inventé), 400 Ko max, liens `javascript:`/`data:` refusés.
+  Le gabarit (`_meta.template`) reste celui de la maquette ; la fiche SEO remplit `_meta` (seo_title, description, keywords, image, noindex).
+- **Menu principal** : page `/_menu` (français), `content_blocks.menu` = forme de `resources/site/menu.json`, lue par `SiteMenu`.
+- **Accueil** : éditable dès que le fil front aura déplacé ses textes dans `resources/site/content/{fr,en}/index.json` (en cours).

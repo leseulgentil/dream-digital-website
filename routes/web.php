@@ -47,6 +47,7 @@ use App\Http\Controllers\Admin\NavigationController as AdminNavigationController
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
 use App\Http\Controllers\Admin\PricingController as AdminPricingController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
+use App\Http\Controllers\Admin\SitePagesController as AdminSitePagesController;
 use App\Http\Controllers\Admin\InboxController as AdminInboxController;
 use App\Http\Controllers\Admin\SecurityController as AdminSecurityController;
 use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
@@ -328,6 +329,17 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::put('/{navigation}', 'update')->name('update');
             Route::delete('/{navigation}', 'destroy')->name('destroy');
         });
+
+    // Pages du nouveau site (section « site ») : chemin canonique en parametre ?path=
+    Route::prefix('admin/site-pages')->name('admin.site-pages.')->controller(AdminSitePagesController::class)->group(function () {
+        Route::get('/', 'index')->middleware('admin.permission:pages.view')->name('index');
+        Route::middleware('admin.permission:pages.manage')->whereIn('locale', ['fr', 'en'])->group(function () {
+            Route::get('/{locale}/edit', 'edit')->name('edit');
+            Route::put('/{locale}', 'update')->name('update');
+            Route::delete('/{locale}', 'reset')->name('reset');
+            Route::post('/{locale}/revisions/{revision}/restore', 'restore')->name('restore');
+        });
+    });
 
     Route::prefix('admin/pages')->name('admin.pages.')->controller(AdminPagesController::class)->group(function () {
         Route::get('/', 'index')->middleware('admin.permission:pages.view')->name('index');

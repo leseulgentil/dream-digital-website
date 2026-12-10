@@ -2,9 +2,12 @@
 
 namespace App\Services\Admin;
 
+use App\Models\AiUsageSetting;
+use App\Services\Ai\Gateway\AiClient;
+use App\Services\Ai\Gateway\AiGateway;
+
 use App\Models\Page;
 use App\Services\Cms\PageContentNormalizer;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 use RuntimeException;
@@ -12,7 +15,10 @@ use Throwable;
 
 class PageTranslationService
 {
-    public function __construct(private readonly PageContentNormalizer $contentNormalizer) {}
+    public function __construct(
+        private readonly PageContentNormalizer $contentNormalizer,
+        private readonly AiGateway $gateway,
+    ) {}
 
     /**
      * @return array{title: string, meta_description: ?string, content_blocks: array<string, mixed>, provider: string, fallback_used: bool, fallback_reason: ?string}
@@ -21,11 +27,13 @@ class PageTranslationService
     {
         $targetLocale = $targetLocale === 'en' ? 'en' : 'fr';
 
-        if ($this->provider() === 'openai' && filled(config('services.openai.api_key'))) {
+        $client = $this->gateway->client(AiUsageSetting::TRANSLATION);
+
+        if ($client !== null) {
             try {
                 return [
-                    ...$this->normalizeTranslatedPage($this->translateWithOpenAi($page, $targetLocale), $page, $targetLocale),
-                    'provider' => 'openai',
+                    ...$this->normalizeTranslatedPage($this->translateWithAi($client, $page, $targetLocale), $page, $targetLocale),
+                    'provider' => $client->driver,
                     'fallback_used' => false,
                     'fallback_reason' => null,
                 ];
@@ -40,92 +48,67 @@ class PageTranslationService
                     'message' => $exception->getMessage(),
                 ]);
 
-                return $this->fallback($page, $targetLocale, 'openai_error');
+                return $this->fallback($page, $targetLocale, $client->driver.'_error');
             }
         }
 
-        return $this->fallback($page, $targetLocale, $this->provider() === 'openai' ? 'missing_api_key' : null);
+        $missing = $this->provider() === 'openai' || $this->gateway->isConfigured(AiUsageSetting::TRANSLATION);
+
+        return $this->fallback($page, $targetLocale, $missing ? 'missing_api_key' : null);
     }
 
     /**
      * @return array<string, mixed>
      */
-    private function translateWithOpenAi(Page $page, string $targetLocale): array
+    private function translateWithAi(AiClient $client, Page $page, string $targetLocale): array
     {
-        $response = Http::acceptJson()
-            ->withToken((string) config('services.openai.api_key'))
-            ->timeout($this->translationTimeout())
-            ->post(rtrim((string) config('services.openai.base_url', 'https://api.openai.com/v1'), '/').'/responses', $this->openAiPayload($page, $targetLocale));
-
-        if ($response->failed()) {
-            throw new RuntimeException('OpenAI API returned HTTP '.$response->status());
-        }
-
-        $decoded = json_decode($this->extractOutputText($response->json()), true, 512, JSON_THROW_ON_ERROR);
+        $decoded = $client->json(
+            'You are Dream Digital senior bilingual CMS editor. Translate faithfully, preserve facts, preserve HTML structure, and return only valid JSON matching the schema.',
+            $this->translationPrompt($page, $targetLocale),
+            'dream_digital_translated_page',
+            $this->openAiSchema(),
+            (int) config('services.openai.max_output_tokens', 9000),
+            $this->translationTimeout(),
+        );
         $translated = $decoded['page'] ?? [];
 
         if (! is_array($translated) || $translated === []) {
-            throw new RuntimeException('OpenAI API returned no translated page.');
+            throw new RuntimeException('AI provider returned no translated page.');
         }
 
         return $translated;
     }
 
-    /**
-     * @return array<string, mixed>
-     */
-    private function openAiPayload(Page $page, string $targetLocale): array
+    private function translationPrompt(Page $page, string $targetLocale): string
     {
         $sourceLocale = $page->locale === 'en' ? 'English' : 'French';
         $targetLabel = $targetLocale === 'en' ? 'English' : 'French';
         $blocks = $page->content_blocks ?? [];
 
-        return [
-            'model' => (string) config('services.openai.model', 'gpt-5-mini'),
-            'instructions' => 'You are Dream Digital senior bilingual CMS editor. Translate faithfully, preserve facts, preserve HTML structure, and return only valid JSON matching the schema.',
-            'input' => [[
-                'role' => 'user',
-                'content' => [[
-                    'type' => 'input_text',
-                    'text' => implode("\n", [
-                        "Translate this {$page->section} CMS page from {$sourceLocale} to {$targetLabel}.",
-                        'Do not add facts, prices, countries, vendors, legal terms, dates or claims that are not in the source.',
-                        'Keep the slug unchanged outside this JSON; this payload only translates editorial content.',
-                        'Source JSON:',
-                        json_encode([
-                            'title' => $page->title,
-                            'meta_description' => $page->meta_description,
-                            'content_blocks' => [
-                                'seo_title' => $blocks['seo_title'] ?? null,
-                                'eyebrow' => $blocks['eyebrow'] ?? null,
-                                'lead' => $blocks['lead'] ?? null,
-                                'author' => $blocks['author'] ?? null,
-                                'reading_time' => $blocks['reading_time'] ?? null,
-                                'tags' => $blocks['tags'] ?? [],
-                                'image_alt' => $blocks['image_alt'] ?? null,
-                                'faq' => $blocks['faq'] ?? [],
-                                'sections' => $blocks['sections'] ?? [],
-                                'product_detail' => $blocks['product_detail'] ?? ['proofs' => [], 'workflow' => []],
-                            ],
-                        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
-                    ]),
-                ]],
-            ]],
-            'text' => [
-                'format' => [
-                    'type' => 'json_schema',
-                    'name' => 'dream_digital_translated_page',
-                    'strict' => true,
-                    'schema' => $this->openAiSchema(),
+        return implode("\n", [
+            "Translate this {$page->section} CMS page from {$sourceLocale} to {$targetLabel}.",
+            'Do not add facts, prices, countries, vendors, legal terms, dates or claims that are not in the source.',
+            'Keep the slug unchanged outside this JSON; this payload only translates editorial content.',
+            'Source JSON:',
+            json_encode([
+                'title' => $page->title,
+                'meta_description' => $page->meta_description,
+                'content_blocks' => [
+                    'seo_title' => $blocks['seo_title'] ?? null,
+                    'eyebrow' => $blocks['eyebrow'] ?? null,
+                    'lead' => $blocks['lead'] ?? null,
+                    'author' => $blocks['author'] ?? null,
+                    'reading_time' => $blocks['reading_time'] ?? null,
+                    'tags' => $blocks['tags'] ?? [],
+                    'image_alt' => $blocks['image_alt'] ?? null,
+                    'faq' => $blocks['faq'] ?? [],
+                    'sections' => $blocks['sections'] ?? [],
+                    'product_detail' => $blocks['product_detail'] ?? ['proofs' => [], 'workflow' => []],
                 ],
-            ],
-            'max_output_tokens' => (int) config('services.openai.max_output_tokens', 9000),
-        ];
+            ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES),
+        ]);
     }
 
-    /**
-     * @return array<string, mixed>
-     */
     private function openAiSchema(): array
     {
         return [
@@ -224,34 +207,6 @@ class PageTranslationService
                 ],
             ],
         ];
-    }
-
-    private function extractOutputText(array $payload): string
-    {
-        if (data_get($payload, 'status') === 'incomplete') {
-            throw new RuntimeException('OpenAI API response was incomplete.');
-        }
-
-        $direct = data_get($payload, 'output_text');
-        if (is_string($direct) && trim($direct) !== '') {
-            return $direct;
-        }
-
-        foreach ((array) data_get($payload, 'output', []) as $output) {
-            foreach ((array) data_get($output, 'content', []) as $content) {
-                $refusal = data_get($content, 'refusal');
-                if (is_string($refusal) && trim($refusal) !== '') {
-                    throw new RuntimeException('OpenAI API refused the translation request.');
-                }
-
-                $text = data_get($content, 'text');
-                if (is_string($text) && trim($text) !== '') {
-                    return $text;
-                }
-            }
-        }
-
-        throw new RuntimeException('OpenAI API response did not contain output text.');
     }
 
     /**

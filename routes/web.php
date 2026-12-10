@@ -44,6 +44,7 @@ use App\Http\Controllers\Admin\AiKnowledgeController as AdminAiKnowledgeControll
 use App\Http\Controllers\Admin\AiWebSourcesController as AdminAiWebSourcesController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
+use App\Http\Controllers\Admin\AiProvidersController as AdminAiProvidersController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
@@ -348,6 +349,7 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         Route::middleware('admin.permission:pages.manage')->group(function () {
             Route::get('/create', 'create')->name('create');
             Route::post('/generate-article', 'generateArticle')->middleware('throttle:6,1')->name('generate-article');
+            Route::post('/generate-image', 'generateImage')->middleware(['throttle:6,1', 'admin.permission:media.manage'])->name('generate-image');
             Route::post('/suggest-keywords', 'suggestKeywords')->middleware('throttle:20,1')->name('suggest-keywords');
             Route::post('/', 'store')->name('store');
             Route::get('/{page}/preview', 'preview')->name('preview');
@@ -427,6 +429,23 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::put('/{siteImage}', 'update')->name('update');
             Route::post('/{siteImage}/reset', 'reset')->name('reset');
         });
+
+    Route::prefix('admin/ai-providers')
+        ->name('admin.ai-providers.')
+        ->controller(AdminAiProvidersController::class)
+        ->middleware('admin.permission:ai_providers.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{aiProvider}/edit', 'edit')->name('edit');
+            Route::put('/{aiProvider}', 'update')->name('update');
+            Route::delete('/{aiProvider}', 'destroy')->name('destroy');
+            Route::post('/{aiProvider}/test', 'test')->middleware('throttle:10,1')->name('test');
+        });
+    Route::put('/admin/ai-usages', [AdminAiProvidersController::class, 'updateUsages'])
+        ->middleware('admin.permission:ai_providers.manage')
+        ->name('admin.ai-usages.update');
 
     Route::prefix('admin/users')
         ->name('admin.users.')

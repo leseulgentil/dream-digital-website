@@ -48,3 +48,15 @@ Composant Blade pour tout formulaire admin :
 ```
 
 Formats acceptés : JPG, PNG, WebP, GIF, AVIF, 8 Mo maximum (SVG refusé : risque de script).
+
+## 2. Fournisseurs IA et génération d'articles
+
+**Admin > Fournisseurs IA** (permission `ai_providers.manage`, propriétaire et administrateurs).
+
+- Table `ai_providers` : nom, type (`openai`, `anthropic`, `gemini`, `mistral`, `openai_compatible`), adresse, **clé chiffrée** (cast `encrypted`, APP_KEY), modèles texte et image, bouton « Tester » (liste des modèles, aucun coût).
+- Table `ai_usage_settings` : un fournisseur (et un modèle optionnel) par usage : `article_generation`, `image_generation`, `seo_keywords`, `translation`.
+- Sans réglage, l'ancienne configuration `.env` (`DD_ARTICLE_GENERATOR_PROVIDER=openai` + `OPENAI_API_KEY`) reste utilisée ; sans rien, génération locale.
+- `App\Services\Ai\Gateway\AiGateway::client($usage)` renvoie un `AiClient` (`json()` sortie structurée, `image()`, `ping()`).
+
+Génération d'articles (`POST admin.pages.generate-article`) : titre, description, sections, FAQ, texte alternatif et **`image_prompt`**. L'IA ne propose plus d'URL d'image (fini les liens Unsplash inventés).
+Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape|square|portrait`) : générée par le fournisseur d'images, rangée dans la médiathèque (dossier « IA »), renvoyée au format du sélecteur d'image. Dans l'éditeur, le bouton « Remplacer la page et générer l'image » enchaîne les deux.

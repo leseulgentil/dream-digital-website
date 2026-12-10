@@ -6,9 +6,10 @@
     'help' => null,
     'altName' => null,
     'altValue' => null,
+    'id' => null,
 ])
 @php
-  $inputId = 'dd-img-' . \Illuminate\Support\Str::slug($name, '_') . '-' . substr(md5($name), 0, 6);
+  $inputId = $id ?: 'dd-img-' . \Illuminate\Support\Str::slug($name, '_') . '-' . substr(md5($name . uniqid('', true)), 0, 6);
   $current = old($name, $value);
   $previewUrl = $current ? (preg_match('#^https?://#i', $current) ? $current : asset(ltrim($current, '/'))) : null;
 @endphp
@@ -159,7 +160,13 @@
           load(true);
           var m = modal(); if (m) m.show();
         },
-        upload: upload
+        upload: upload,
+        // Renseigne un sélecteur depuis un autre script (ex. image générée par IA).
+        set: function (inputId, item) {
+          var input = document.getElementById(inputId);
+          var root = input ? input.closest('[data-dd-image-picker]') : null;
+          if (root && root.ddApply) root.ddApply(item); else if (input) input.value = item ? item.path : '';
+        }
       };
 
       function bind(root) {
@@ -176,6 +183,7 @@
           if (alt && item && !alt.value && item.alt_text) alt.value = item.alt_text;
           input.dispatchEvent(new Event('change', { bubbles: true }));
         }
+        root.ddApply = apply;
         root.querySelector('[data-dd-image-choose]').addEventListener('click', function () {
           window.ddImagePicker.open({ folder: root.dataset.folder, onSelect: apply });
         });

@@ -44,6 +44,7 @@ return [
         'max_output_tokens' => (int) env('OPENAI_MAX_OUTPUT_TOKENS', 9000),
         'fallback_on_failure' => filter_var(env('OPENAI_FALLBACK_ON_FAILURE', true), FILTER_VALIDATE_BOOLEAN),
         'article_provider' => env('DD_ARTICLE_GENERATOR_PROVIDER', 'local'),
+        'image_model' => env('OPENAI_IMAGE_MODEL', 'gpt-image-1'),
     ],
 
 ];

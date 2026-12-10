@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Support\SiteChat;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -56,10 +57,39 @@ class SecurityHeaders
             'upgrade-insecure-requests',
         ];
 
+        foreach (SiteChat::cspSources() as $directive => $hosts) {
+            if ($hosts === []) {
+                continue;
+            }
+
+            $index = $this->directiveIndex($directives, $directive);
+            $sources = implode(' ', $hosts);
+
+            if ($index === null) {
+                $directives[] = "{$directive} 'self' {$sources}";
+            } else {
+                $directives[$index] .= ' '.$sources;
+            }
+        }
+
         if ($reportUri = config('dream-digital.security.csp.report_uri')) {
             $directives[] = 'report-uri ' . $reportUri;
         }
 
         return implode('; ', $directives);
+    }
+
+    /**
+     * @param  list<string>  $directives
+     */
+    private function directiveIndex(array $directives, string $name): ?int
+    {
+        foreach ($directives as $index => $directive) {
+            if (str_starts_with($directive, $name.' ')) {
+                return $index;
+            }
+        }
+
+        return null;
     }
 }

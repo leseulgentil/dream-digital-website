@@ -27,6 +27,12 @@ class RoleProfile extends Model
 
     public const PERMISSION_CONTACT_LEADS_VIEW = 'contact_leads.view';
 
+    public const PERMISSION_CONTACT_LEADS_MANAGE = 'contact_leads.manage';
+
+    public const PERMISSION_DATA_DELETION_MANAGE = 'data_deletion.manage';
+
+    public const PERMISSION_SERVICE_STATUS_MANAGE = 'service_status.manage';
+
     public const PERMISSION_AI_CHAT_VIEW = 'ai_chat.view';
 
     public const PERMISSION_AI_CHAT_MANAGE = 'ai_chat.manage';
@@ -66,6 +72,9 @@ class RoleProfile extends Model
             self::PERMISSION_PRICING_VIEW => 'Tarification - lecture',
             self::PERMISSION_PRICING_MANAGE => 'Tarification - edition',
             self::PERMISSION_CONTACT_LEADS_VIEW => 'Leads',
+            self::PERMISSION_CONTACT_LEADS_MANAGE => 'Demandes - traitement',
+            self::PERMISSION_DATA_DELETION_MANAGE => 'Suppression des données',
+            self::PERMISSION_SERVICE_STATUS_MANAGE => 'Statut des services',
             self::PERMISSION_AI_CHAT_VIEW => 'Assistant IA - conversations',
             self::PERMISSION_AI_CHAT_MANAGE => 'Assistant IA - parametres',
             self::PERMISSION_AI_KNOWLEDGE_VIEW => 'Base IA - lecture',
@@ -90,6 +99,9 @@ class RoleProfile extends Model
                 self::PERMISSION_PRICING_VIEW,
                 self::PERMISSION_PRICING_MANAGE,
                 self::PERMISSION_CONTACT_LEADS_VIEW,
+                self::PERMISSION_CONTACT_LEADS_MANAGE,
+                self::PERMISSION_DATA_DELETION_MANAGE,
+                self::PERMISSION_SERVICE_STATUS_MANAGE,
                 self::PERMISSION_AI_CHAT_VIEW,
                 self::PERMISSION_AI_CHAT_MANAGE,
                 self::PERMISSION_AI_KNOWLEDGE_VIEW,
@@ -106,6 +118,7 @@ class RoleProfile extends Model
                 self::PERMISSION_PRICING_VIEW,
                 self::PERMISSION_PRICING_MANAGE,
                 self::PERMISSION_CONTACT_LEADS_VIEW,
+                self::PERMISSION_CONTACT_LEADS_MANAGE,
                 self::PERMISSION_AI_CHAT_VIEW,
                 self::PERMISSION_AI_CHAT_MANAGE,
                 self::PERMISSION_AI_KNOWLEDGE_VIEW,

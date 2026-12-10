@@ -169,4 +169,17 @@ class SiteDesignPagesTest extends TestCase
             ->assertSee('id="faq-0"', false)
             ->assertDontSee('id=\\"faq-', false);
     }
+
+    public function test_article_credit_link_only_for_http_urls(): void
+    {
+        $blocks = fn (string $url) => ['lead' => 'Lead.', 'hero_image_path' => 'https://images.example.test/a.jpg', 'image_credit' => 'Photo X',
+            'image_source_url' => $url, 'sections' => [['heading' => 'H', 'body' => 'B']]];
+        Page::query()->create(['section' => 'blog', 'slug' => 'credit-js', 'locale' => 'fr', 'title' => 'Crédit JS',
+            'is_published' => true, 'published_at' => now(), 'content_blocks' => $blocks('javascript:alert(1)')]);
+        Page::query()->create(['section' => 'blog', 'slug' => 'credit-ok', 'locale' => 'fr', 'title' => 'Crédit OK',
+            'is_published' => true, 'published_at' => now(), 'content_blocks' => $blocks('https://unsplash.com/photos/x')]);
+
+        $this->get('/fr/ressources/blog/credit-js')->assertOk()->assertSee('Photo X')->assertDontSee('javascript:alert', false);
+        $this->get('/fr/ressources/blog/credit-ok')->assertOk()->assertSee('href="https://unsplash.com/photos/x"', false);
+    }
 }

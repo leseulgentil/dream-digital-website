@@ -63,6 +63,14 @@ class SiteView
         return SiteRoutes::url($href, $this->locale);
     }
 
+    /** URL externe saisie dans l'admin : seules http(s) sont gardées (pas de javascript:, data:…). */
+    public static function httpUrl(?string $url): ?string
+    {
+        $url = trim((string) $url);
+
+        return preg_match('#^https?://#i', $url) ? $url : null;
+    }
+
     public static function media(?string $path): ?string
     {
         if (blank($path)) {
@@ -270,7 +278,7 @@ class SiteView
         return [
             'icon' => self::icon($p['icon'] ?? null), 'coverBg' => $p['color'] ?? self::ACCENT, 'hasConsent' => ! empty($p['consentNote']),
             'cover' => self::media($p['image'] ?? null), 'coverAlt' => $p['imageAlt'] ?? '',
-            'credit' => $p['imageCredit'] ?? null, 'creditUrl' => $p['imageCreditUrl'] ?? null, 'faq' => $this->faq($p['faq'] ?? null),
+            'credit' => $p['imageCredit'] ?? null, 'creditUrl' => self::httpUrl($p['imageCreditUrl'] ?? null), 'faq' => $this->faq($p['faq'] ?? null),
             'secs' => array_map(fn ($s) => [
                 'h' => $s[0] ?? '', 'paras' => $s[1] ?? [], 'bul' => $s[2] ?? [], 'hasBul' => ! empty($s[2]), 'html' => $s['html'] ?? null,
             ], $p['secs'] ?? []),

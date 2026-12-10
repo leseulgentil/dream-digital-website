@@ -52,7 +52,6 @@ use App\Http\Controllers\Admin\RoleProfilesController as AdminRoleProfilesContro
 use App\Http\Controllers\apps\Email;
 use App\Http\Controllers\apps\Chat;
 use App\Http\Controllers\apps\Calendar;
-use App\Http\Controllers\apps\Kanban;
 use App\Http\Controllers\apps\EcommerceDashboard;
 use App\Http\Controllers\apps\EcommerceProductList;
 use App\Http\Controllers\apps\EcommerceProductAdd;
@@ -157,7 +156,6 @@ use App\Http\Controllers\extended_ui\SweetAlert;
 use App\Http\Controllers\extended_ui\TextDivider;
 use App\Http\Controllers\extended_ui\TimelineBasic;
 use App\Http\Controllers\extended_ui\TimelineFullscreen;
-use App\Http\Controllers\extended_ui\Tour;
 use App\Http\Controllers\extended_ui\Treeview;
 use App\Http\Controllers\extended_ui\Misc;
 use App\Http\Controllers\icons\Boxicons;
@@ -470,7 +468,6 @@ Route::get('/front-pages/help-center-article', [HelpCenterArticle::class, 'index
 Route::get('/app/email', [Email::class, 'index'])->name('app-email');
 Route::get('/app/chat', [Chat::class, 'index'])->name('app-chat');
 Route::get('/app/calendar', [Calendar::class, 'index'])->name('app-calendar');
-Route::get('/app/kanban', [Kanban::class, 'index'])->name('app-kanban');
 Route::get('/app/ecommerce/dashboard', [EcommerceDashboard::class, 'index'])->name('app-ecommerce-dashboard');
 Route::get('/app/ecommerce/product/list', [EcommerceProductList::class, 'index'])->name('app-ecommerce-product-list');
 Route::get('/app/ecommerce/product/add', [EcommerceProductAdd::class, 'index'])->name('app-ecommerce-product-add');
@@ -589,7 +586,6 @@ Route::get('/extended/ui-sweetalert2', [SweetAlert::class, 'index'])->name('exte
 Route::get('/extended/ui-text-divider', [TextDivider::class, 'index'])->name('extended-ui-text-divider');
 Route::get('/extended/ui-timeline-basic', [TimelineBasic::class, 'index'])->name('extended-ui-timeline-basic');
 Route::get('/extended/ui-timeline-fullscreen', [TimelineFullscreen::class, 'index'])->name('extended-ui-timeline-fullscreen');
-Route::get('/extended/ui-tour', [Tour::class, 'index'])->name('extended-ui-tour');
 Route::get('/extended/ui-treeview', [Treeview::class, 'index'])->name('extended-ui-treeview');
 Route::get('/extended/ui-misc', [Misc::class, 'index'])->name('extended-ui-misc');
 

@@ -103,12 +103,6 @@
           "slug": "app-calendar"
         },
         {
-          "url": "app/kanban",
-          "name": "Kanban",
-          "icon": "dd-menu-icon icon-base bx bx-grid",
-          "slug": "app-kanban"
-        },
-        {
           "name": "eCommerce",
           "icon": "dd-menu-icon icon-base bx bx-cart-alt",
           "slug": "app-ecommerce",
@@ -889,11 +883,6 @@
                   "slug": "extended-ui-timeline-fullscreen"
                 }
               ]
-            },
-            {
-              "url": "extended/ui-tour",
-              "name": "Tour",
-              "slug": "extended-ui-tour"
             },
             {
               "url": "extended/ui-treeview",

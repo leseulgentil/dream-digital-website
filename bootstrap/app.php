@@ -7,6 +7,7 @@ use App\Http\Middleware\EnsureAdminAccess;
 use App\Http\Middleware\EnsureAdminPermission;
 use App\Http\Middleware\EnsureAdminRole;
 use App\Http\Middleware\ApplyCompanyProfile;
+use App\Http\Middleware\ApplyRedirects;
 use App\Http\Middleware\InternalDemoGuard;
 use App\Http\Middleware\LocaleMiddleware;
 use App\Http\Middleware\RequestId;
@@ -20,6 +21,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware) {
+        // Redirections 301 gérées dans l'admin : avant le routage, pour couvrir les anciennes URL.
+        $middleware->prepend(ApplyRedirects::class);
         $middleware->web(append: [
             RequestId::class,
             SecurityHeaders::class,

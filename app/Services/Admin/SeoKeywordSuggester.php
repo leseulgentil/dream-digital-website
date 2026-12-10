@@ -2,9 +2,11 @@
 
 namespace App\Services\Admin;
 
-use Illuminate\Support\Facades\Http;
+use App\Models\AiUsageSetting;
+use App\Services\Ai\Gateway\AiClient;
+use App\Services\Ai\Gateway\AiGateway;
+
 use Illuminate\Support\Str;
-use RuntimeException;
 use Throwable;
 
 /**
@@ -21,6 +23,10 @@ class SeoKeywordSuggester
         'en' => ['the', 'a', 'an', 'and', 'or', 'of', 'to', 'in', 'on', 'for', 'with', 'without', 'by', 'from', 'at', 'is', 'are', 'be', 'been', 'it', 'its', 'this', 'that', 'these', 'those', 'your', 'our', 'we', 'you', 'they', 'their', 'as', 'not', 'but', 'more', 'most', 'can', 'how', 'why', 'what', 'when', 'all', 'into', 'about', 'than', 'will', 'has', 'have'],
     ];
 
+    public function __construct(private readonly AiGateway $gateway)
+    {
+    }
+
     /**
      * @param  array{title: string, text?: string|null, locale?: string|null, existing?: list<string>}  $input
      * @return array{keywords: list<string>, provider: string}
@@ -29,21 +35,17 @@ class SeoKeywordSuggester
     {
         $locale = ($input['locale'] ?? 'fr') === 'en' ? 'en' : 'fr';
 
-        if ($this->usesOpenAi()) {
+        $client = $this->gateway->client(AiUsageSetting::SEO_KEYWORDS);
+
+        if ($client !== null) {
             try {
-                return ['keywords' => $this->fromOpenAi($input, $locale, $limit), 'provider' => 'openai'];
+                return ['keywords' => $this->fromAi($client, $input, $locale, $limit), 'provider' => $client->driver];
             } catch (Throwable) {
                 // Repli local ci-dessous.
             }
         }
 
         return ['keywords' => $this->local($input, $locale, $limit), 'provider' => 'local'];
-    }
-
-    private function usesOpenAi(): bool
-    {
-        return strtolower((string) config('services.openai.article_provider', 'local')) === 'openai'
-            && filled(config('services.openai.api_key'));
     }
 
     /**
@@ -86,37 +88,21 @@ class SeoKeywordSuggester
     /**
      * @return list<string>
      */
-    private function fromOpenAi(array $input, string $locale, int $limit): array
+    private function fromAi(AiClient $client, array $input, string $locale, int $limit): array
     {
         $language = $locale === 'en' ? 'English' : 'French';
-        $response = Http::acceptJson()
-            ->withToken((string) config('services.openai.api_key'))
-            ->timeout((int) config('services.openai.timeout', 45))
-            ->post(rtrim((string) config('services.openai.base_url', 'https://api.openai.com/v1'), '/').'/responses', [
-                'model' => (string) config('services.openai.model', 'gpt-5-mini'),
-                'input' => [
-                    ['role' => 'system', 'content' => "You are an SEO assistant for Dream Digital, a B2B telecom provider in Africa (SMS, voice, DID, SIP, WhatsApp Business, USSD, eSIM). Suggest {$limit} search keywords in {$language} that real customers would type. Never invent brand names, prices or figures."],
-                    ['role' => 'user', 'content' => "Title: {$input['title']}\n\nContent:\n".Str::limit(strip_tags((string) ($input['text'] ?? '')), 6000)],
-                ],
-                'text' => ['format' => [
-                    'type' => 'json_schema',
-                    'name' => 'seo_keywords',
-                    'strict' => true,
-                    'schema' => [
-                        'type' => 'object',
-                        'additionalProperties' => false,
-                        'required' => ['keywords'],
-                        'properties' => ['keywords' => ['type' => 'array', 'items' => ['type' => 'string']]],
-                    ],
-                ]],
-            ]);
-
-        if ($response->failed()) {
-            throw new RuntimeException('OpenAI API returned HTTP '.$response->status());
-        }
-
-        $text = (string) (data_get($response->json(), 'output_text') ?? data_get($response->json(), 'output.0.content.0.text', ''));
-        $keywords = json_decode($text, true, 32, JSON_THROW_ON_ERROR)['keywords'] ?? [];
+        $keywords = $client->json(
+            "You are an SEO assistant for Dream Digital, a B2B telecom provider in Africa (SMS, voice, DID, SIP, WhatsApp Business, USSD, eSIM). Suggest {$limit} search keywords in {$language} that real customers would type. Never invent brand names, prices or figures.",
+            "Title: {$input['title']}\n\nContent:\n".Str::limit(strip_tags((string) ($input['text'] ?? '')), 6000),
+            'seo_keywords',
+            [
+                'type' => 'object',
+                'additionalProperties' => false,
+                'required' => ['keywords'],
+                'properties' => ['keywords' => ['type' => 'array', 'items' => ['type' => 'string']]],
+            ],
+            800,
+        )['keywords'] ?? [];
 
         return collect($keywords)
             ->filter(fn ($keyword) => is_string($keyword) && trim($keyword) !== '')

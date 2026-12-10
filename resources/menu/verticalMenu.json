@@ -45,11 +45,32 @@
       "permission": "media.manage"
     },
     {
+      "url": "admin/site-images",
+      "name": "Images du site",
+      "icon": "dd-menu-icon icon-base bx bx-images",
+      "slug": "admin.site-images",
+      "permission": "media.manage"
+    },
+    {
+      "url": "admin/seo",
+      "name": "SEO et redirections",
+      "icon": "dd-menu-icon icon-base bx bx-search-alt",
+      "slug": "admin.seo",
+      "permission": "seo.manage"
+    },
+    {
       "url": "admin/pricing",
       "name": "Pricing",
       "icon": "dd-menu-icon icon-base bx bx-purchase-tag-alt",
       "slug": "admin.pricing",
       "permission": "pricing.view"
+    },
+    {
+      "url": "admin/inbox",
+      "name": "Boîte de réception",
+      "icon": "dd-menu-icon icon-base bx bx-envelope",
+      "slug": "admin.inbox",
+      "permission": "contact_leads.view"
     },
     {
       "url": "admin/contact-leads",
@@ -73,18 +94,32 @@
       "permission": "service_status.manage"
     },
     {
-      "url": "admin/ai/conversations",
-      "name": "Assistant IA",
+      "url": "admin/site-chat",
+      "name": "Chat du site",
       "icon": "dd-menu-icon icon-base bx bx-message-rounded-dots",
-      "slug": "admin.ai",
-      "permission": "ai_chat.view"
+      "slug": "admin.site-chat",
+      "permission": "site_chat.manage"
     },
     {
-      "url": "admin/ai/knowledge",
-      "name": "Base IA",
-      "icon": "dd-menu-icon icon-base bx bx-brain",
-      "slug": "admin.ai.knowledge",
-      "permission": "ai_knowledge.view"
+      "url": "admin/ai-providers",
+      "name": "Fournisseurs IA",
+      "icon": "dd-menu-icon icon-base bx bx-chip",
+      "slug": "admin.ai-providers",
+      "permission": "ai_providers.manage"
+    },
+    {
+      "url": "admin/activity-log",
+      "name": "Journal d’activité",
+      "icon": "dd-menu-icon icon-base bx bx-history",
+      "slug": "admin.activity-log",
+      "permission": "activity_log.view"
+    },
+    {
+      "url": "admin/security/two-factor",
+      "name": "Sécurité du compte",
+      "icon": "dd-menu-icon icon-base bx bx-lock-alt",
+      "slug": "admin.security",
+      "permission": "admin.access"
     },
     {
       "url": "admin/users",

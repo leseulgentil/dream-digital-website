@@ -2,13 +2,19 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 
 class MediaAsset extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Média';
+
     protected $fillable = [
         'path',
         'filename',
+        'folder',
         'mime_type',
         'size_bytes',
         'width',

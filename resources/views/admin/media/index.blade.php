@@ -8,12 +8,31 @@
       <div class="card">
         <div class="card-body d-flex flex-column flex-lg-row justify-content-between gap-4">
           <div>
-            <h1 class="h3 mb-2">Media CMS</h1>
-            <p class="mb-0 text-muted">Images locales, metadonnees SEO et pages qui les utilisent.</p>
+            <h1 class="h3 mb-2">Médiathèque</h1>
+            <p class="mb-0 text-muted">Images téléversées, textes alternatifs et endroits où elles sont utilisées. « Remplacer » change le fichier partout où l’image apparaît.</p>
           </div>
-          <a href="{{ route('admin.pages.create') }}" class="btn btn-primary align-self-start">
-            <i class="bx bx-upload me-1"></i> Uploader via une page
-          </a>
+          <form method="POST" action="{{ route('admin.media.store') }}" enctype="multipart/form-data" class="d-flex flex-wrap gap-2 align-self-start">
+            @csrf
+            <select name="folder" class="form-select form-select-sm" style="width: auto" aria-label="Dossier">
+              @foreach($folders as $key => $labelFolder)
+                <option value="{{ $key }}">{{ $labelFolder }}</option>
+              @endforeach
+            </select>
+            <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="form-control form-control-sm" style="max-width: 240px" required aria-label="Image">
+            <button class="btn btn-sm btn-primary"><i class="bx bx-upload me-1"></i> Téléverser</button>
+          </form>
+        </div>
+        <div class="card-body pt-0">
+          <form method="GET" class="d-flex flex-wrap gap-2">
+            <input type="search" name="q" value="{{ $search }}" class="form-control form-control-sm" style="max-width: 280px" placeholder="Rechercher">
+            <select name="folder" class="form-select form-select-sm" style="width: auto" aria-label="Filtrer par dossier">
+              <option value="">Tous les dossiers</option>
+              @foreach($folders as $key => $labelFolder)
+                <option value="{{ $key }}" @selected($folder === $key)>{{ $labelFolder }}</option>
+              @endforeach
+            </select>
+            <button class="btn btn-sm btn-outline-primary">Filtrer</button>
+          </form>
         </div>
       </div>
     </div>
@@ -39,6 +58,8 @@
               @foreach($media as $item)
                 @php($asset = $item['asset'])
                 @php($usage = $item['usage'])
+                @php($siteImages = $item['site_images'])
+                @php($profiles = $item['profiles'])
                 <div class="col-xl-6">
                   <article class="border rounded p-3 h-100">
                     <div class="row g-3">
@@ -54,6 +75,11 @@
                         </p>
                       </div>
                       <div class="col-md-7">
+                        <form method="POST" action="{{ route('admin.media.replace', $asset) }}" enctype="multipart/form-data" class="d-flex gap-2 mb-3">
+                          @csrf
+                          <input type="file" name="image" accept="image/jpeg,image/png,image/webp,image/gif,image/avif" class="form-control form-control-sm" required aria-label="Nouveau fichier pour {{ $asset->filename }}">
+                          <button type="submit" class="btn btn-sm btn-outline-primary text-nowrap">Remplacer</button>
+                        </form>
                         <form method="POST" action="{{ route('admin.media.update', $asset) }}" class="d-flex flex-column gap-3">
                           @csrf
                           @method('PUT')
@@ -78,8 +104,8 @@
 
                         <div class="mt-3">
                           <h3 class="h6 mb-2">Utilisation</h3>
-                          @if($usage->isEmpty())
-                            <p class="small text-muted mb-2">Aucune page ne reference cette image.</p>
+                          @if($usage->isEmpty() && $siteImages->isEmpty() && $profiles->isEmpty())
+                            <p class="small text-muted mb-2">Cette image n’est utilisée nulle part.</p>
                             <form method="POST" action="{{ route('admin.media.destroy', $asset) }}" onsubmit="return confirm('Supprimer ce media du disque ?');">
                               @csrf
                               @method('DELETE')
@@ -95,6 +121,18 @@
                                   <span class="text-muted">({{ $page->section }}/{{ strtoupper($page->locale) }})</span>
                                 </li>
                               @endforeach
+                              @foreach($siteImages as $siteImage)
+                                <li>
+                                  <a href="{{ route('admin.site-images.index', ['q' => $siteImage->key]) }}">{{ $siteImage->label ?: $siteImage->key }}</a>
+                                  <span class="text-muted">(image du site)</span>
+                                </li>
+                              @endforeach
+                              @foreach($profiles as $profile)
+                                <li>
+                                  <a href="{{ route('admin.company-profile.edit') }}">{{ $profile->company_name ?: 'Profil société' }}</a>
+                                  <span class="text-muted">(image de partage {{ strtoupper((string) $profile->country_code) }}/{{ strtoupper((string) $profile->locale) }})</span>
+                                </li>
+                              @endforeach
                             </ul>
                           @endif
                         </div>
@@ -106,6 +144,9 @@
             </div>
           @endif
         </div>
+        @if($media->hasPages())
+          <div class="card-footer">{{ $media->links() }}</div>
+        @endif
       </div>
     </div>
   </div>

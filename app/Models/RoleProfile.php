@@ -2,11 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\LogsActivity;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Schema;
 
 class RoleProfile extends Model
 {
+    use LogsActivity;
+
+    protected string $activityType = 'Profil d\'accès';
+
     public const PERMISSION_ADMIN_ACCESS = 'admin.access';
 
     public const PERMISSION_DASHBOARD_VIEW = 'dashboard.view';
@@ -33,13 +38,13 @@ class RoleProfile extends Model
 
     public const PERMISSION_SERVICE_STATUS_MANAGE = 'service_status.manage';
 
-    public const PERMISSION_AI_CHAT_VIEW = 'ai_chat.view';
+    public const PERMISSION_SITE_CHAT_MANAGE = 'site_chat.manage';
 
-    public const PERMISSION_AI_CHAT_MANAGE = 'ai_chat.manage';
+    public const PERMISSION_AI_PROVIDERS_MANAGE = 'ai_providers.manage';
 
-    public const PERMISSION_AI_KNOWLEDGE_VIEW = 'ai_knowledge.view';
+    public const PERMISSION_SEO_MANAGE = 'seo.manage';
 
-    public const PERMISSION_AI_KNOWLEDGE_MANAGE = 'ai_knowledge.manage';
+    public const PERMISSION_ACTIVITY_LOG_VIEW = 'activity_log.view';
 
     public const PERMISSION_USERS_MANAGE = 'users.manage';
 
@@ -75,10 +80,10 @@ class RoleProfile extends Model
             self::PERMISSION_CONTACT_LEADS_MANAGE => 'Demandes - traitement',
             self::PERMISSION_DATA_DELETION_MANAGE => 'Suppression des données',
             self::PERMISSION_SERVICE_STATUS_MANAGE => 'Statut des services',
-            self::PERMISSION_AI_CHAT_VIEW => 'Assistant IA - conversations',
-            self::PERMISSION_AI_CHAT_MANAGE => 'Assistant IA - parametres',
-            self::PERMISSION_AI_KNOWLEDGE_VIEW => 'Base IA - lecture',
-            self::PERMISSION_AI_KNOWLEDGE_MANAGE => 'Base IA - edition',
+            self::PERMISSION_SITE_CHAT_MANAGE => 'Chat du site (Dialo)',
+            self::PERMISSION_AI_PROVIDERS_MANAGE => 'Fournisseurs IA et clés',
+            self::PERMISSION_SEO_MANAGE => 'SEO : réglages et redirections',
+            self::PERMISSION_ACTIVITY_LOG_VIEW => 'Journal d\'activité',
             self::PERMISSION_USERS_MANAGE => 'Utilisateurs',
             self::PERMISSION_PROFILES_MANAGE => 'Profils & acces',
         ];
@@ -102,10 +107,10 @@ class RoleProfile extends Model
                 self::PERMISSION_CONTACT_LEADS_MANAGE,
                 self::PERMISSION_DATA_DELETION_MANAGE,
                 self::PERMISSION_SERVICE_STATUS_MANAGE,
-                self::PERMISSION_AI_CHAT_VIEW,
-                self::PERMISSION_AI_CHAT_MANAGE,
-                self::PERMISSION_AI_KNOWLEDGE_VIEW,
-                self::PERMISSION_AI_KNOWLEDGE_MANAGE,
+                self::PERMISSION_SITE_CHAT_MANAGE,
+                self::PERMISSION_AI_PROVIDERS_MANAGE,
+                self::PERMISSION_SEO_MANAGE,
+                self::PERMISSION_ACTIVITY_LOG_VIEW,
                 self::PERMISSION_USERS_MANAGE,
             ],
             User::ROLE_EDITOR => [
@@ -119,17 +124,13 @@ class RoleProfile extends Model
                 self::PERMISSION_PRICING_MANAGE,
                 self::PERMISSION_CONTACT_LEADS_VIEW,
                 self::PERMISSION_CONTACT_LEADS_MANAGE,
-                self::PERMISSION_AI_CHAT_VIEW,
-                self::PERMISSION_AI_CHAT_MANAGE,
-                self::PERMISSION_AI_KNOWLEDGE_VIEW,
-                self::PERMISSION_AI_KNOWLEDGE_MANAGE,
+                self::PERMISSION_SEO_MANAGE,
             ],
             User::ROLE_VIEWER => [
                 self::PERMISSION_ADMIN_ACCESS,
                 self::PERMISSION_DASHBOARD_VIEW,
                 self::PERMISSION_PAGES_VIEW,
                 self::PERMISSION_PRICING_VIEW,
-                self::PERMISSION_AI_KNOWLEDGE_VIEW,
             ],
             default => [],
         };

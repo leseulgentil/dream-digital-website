@@ -98,6 +98,14 @@
                         <i class="bx bx-key"></i>
                       </button>
                     </form>
+                    @if($adminUser->hasTwoFactorEnabled() && !auth()->user()->is($adminUser))
+                      <form method="POST" action="{{ route('admin.users.reset-two-factor', $adminUser) }}" class="d-inline" onsubmit="return confirm('Réinitialiser la double authentification de cet utilisateur ? Il pourra se connecter avec son seul mot de passe puis la réactiver.');">
+                        @csrf
+                        <button type="submit" class="btn btn-sm btn-icon btn-outline-secondary me-1" title="Réinitialiser la double authentification">
+                          <i class="bx bx-shield-x"></i>
+                        </button>
+                      </form>
+                    @endif
                     @if(!auth()->user()->is($adminUser) && $adminUser->is_active)
                       <form method="POST" action="{{ route('admin.users.destroy', $adminUser) }}" class="d-inline" onsubmit="return confirm('Desactiver cet utilisateur ?');">
                         @csrf

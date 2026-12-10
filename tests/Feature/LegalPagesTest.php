@@ -37,15 +37,12 @@ class LegalPagesTest extends TestCase
     public function test_legal_pages_under_review_are_hidden(): void
     {
         $this->seed(LegalPageSeeder::class);
-        Page::create([
-            'slug' => 'cookies', 'section' => 'legal', 'country_id' => null, 'locale' => 'fr',
-            'title' => 'COOKIES-EN-REVUE', 'content_blocks' => ['sections' => [['heading' => 'H', 'body' => 'B']]],
-            'is_published' => false,
-        ]);
+        // Une page dépubliée dans l'admin disparaît du site, sans retour au texte de la config.
+        Page::where('section', 'legal')->where('slug', 'cookies')->where('locale', 'fr')
+            ->update(['title' => 'COOKIES-EN-REVUE', 'is_published' => false]);
 
         $this->get('/fr/legal/cookies')->assertNotFound()->assertDontSee('COOKIES-EN-REVUE');
-        $this->get('/fr/legal/securite')->assertNotFound();
-        $this->get('/fr/a-propos')->assertOk()->assertDontSee('/fr/legal/cookies', false)->assertDontSee('/fr/legal/securite', false);
+        $this->get('/fr/a-propos')->assertOk()->assertDontSee('/fr/legal/cookies', false);
     }
 
     public function test_data_deletion_form_page_is_always_visible(): void
@@ -85,9 +82,11 @@ class LegalPagesTest extends TestCase
     {
         $this->seed(LegalPageSeeder::class);
 
-        $this->assertSame(6, Page::where('section', 'legal')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'fr')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'en')->count());
+        $this->assertSame(18, Page::where('section', 'legal')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'fr')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'en')->count());
+        // Les 9 pages sont publiees (6 nouvelles = textes de base du 10/12/2026).
+        $this->assertSame(18, Page::where('section', 'legal')->where('is_published', true)->count());
 
         $mentionsFr = Page::where('section', 'legal')->where('slug', 'mentions')->where('locale', 'fr')->first();
         $this->assertNotNull($mentionsFr);
@@ -150,5 +149,32 @@ class LegalPagesTest extends TestCase
         $this->get('/fr/legal/conditions-utilisation')
             ->assertNotFound()
             ->assertDontSee('CGU-DRAFT-NOT-PUBLISHED');
+    }
+
+    public function test_design_legal_pages_are_published_and_never_overwritten(): void
+    {
+        $this->seed(LegalPageSeeder::class);
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertOk()->assertSee('Conditions générales de vente');
+        $this->get('/en/legal/cookies')->assertOk()->assertSee('Cookie policy');
+        $this->get('/fr/legal/securite')->assertOk()->assertSee('security@dream-digital.info');
+        $this->get('/fr/legal/mentions-legales')->assertOk()->assertSee('/fr/legal/consentement-messagerie', false);
+
+        // Le seeder n'ecrase pas un texte modifie dans l'admin.
+        Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);
+        $this->seed(LegalPageSeeder::class);
+        $this->assertSame('Securite (edite)', Page::where('slug', 'securite')->where('locale', 'fr')->value('title'));
+    }
+
+    public function test_seeder_never_rewrites_or_republishes_existing_core_legal_pages(): void
+    {
+        $this->seed(LegalPageSeeder::class);
+
+        Page::where('slug', 'mentions')->where('locale', 'fr')->update(['title' => 'Mentions (edite)', 'is_published' => false]);
+        $this->seed(LegalPageSeeder::class);
+
+        $page = Page::where('slug', 'mentions')->where('locale', 'fr')->first();
+        $this->assertSame('Mentions (edite)', $page->title);
+        $this->assertFalse((bool) $page->is_published);
+        $this->get('/fr/legal/mentions-legales')->assertNotFound();
     }
 }

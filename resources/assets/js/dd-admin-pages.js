@@ -80,8 +80,23 @@
       input.click();
     });
 
+  const insertInlineImage = media => {
+    const range = editor.getSelection(true);
+    editor.insertEmbed(range.index, 'image', media.path, 'user');
+    editor.setSelection(range.index + 1, 0, 'silent');
+    queueJsonSync();
+  };
+
   const uploadInlineImage = async () => {
-    if (!form?.dataset.mediaUploadUrl || !editor) return;
+    if (!editor) return;
+
+    // Médiathèque partagée (composant x-admin.image-picker) : choisir ou téléverser.
+    if (window.ddImagePicker) {
+      window.ddImagePicker.open({ folder: 'pages', onSelect: insertInlineImage });
+      return;
+    }
+
+    if (!form?.dataset.mediaUploadUrl) return;
 
     const file = await pickImageFile();
     if (!file) return;
@@ -103,11 +118,7 @@
       return;
     }
 
-    const media = await response.json();
-    const range = editor.getSelection(true);
-    editor.insertEmbed(range.index, 'image', media.path, 'user');
-    editor.setSelection(range.index + 1, 0, 'silent');
-    queueJsonSync();
+    insertInlineImage(await response.json());
   };
 
   const editorToSections = () => {
@@ -559,7 +570,9 @@
     setSelectValue('locale', article.locale || 'fr');
     setValue('seo_title', article.seo_title);
     setValue('meta_description', article.meta_description);
-    setValue('meta_image_path', article.meta_image_path);
+    if (article.meta_image_path) {
+      window.ddImagePicker?.set('meta_image_path', { path: article.meta_image_path, url: article.meta_image_path });
+    }
     setValue('eyebrow', article.eyebrow || 'Blog');
     setValue('lead', article.lead);
     setValue('author', article.author || 'Dream Digital');
@@ -601,6 +614,31 @@
     }
   };
 
+  const generateArticleImage = async article => {
+    if (!form?.dataset.generateImageUrl || !article.image_prompt) return;
+
+    generatorStatus.textContent = 'Génération de l’image en cours (jusqu’à une minute)...';
+
+    try {
+      const response = await fetch(form.dataset.generateImageUrl, {
+        method: 'POST',
+        headers: { Accept: 'application/json', 'Content-Type': 'application/json', 'X-CSRF-TOKEN': form.dataset.csrfToken },
+        body: JSON.stringify({ prompt: article.image_prompt, alt: article.image_alt || article.title, name: article.slug || article.title })
+      });
+      const payload = await response.json();
+      if (!response.ok) throw new Error(payload.message || 'Génération d’image impossible.');
+
+      window.ddImagePicker?.set('meta_image_path', payload);
+      setValue('image_alt', payload.alt_text || article.image_alt);
+      setValue('image_credit', payload.credit || '');
+      generatorStatus.textContent = 'Image générée et ajoutée à la médiathèque. Vous pouvez la remplacer à tout moment.';
+      document.getElementById('meta_image_path')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    } catch (error) {
+      generatorStatus.textContent = error?.message || 'Génération d’image impossible.';
+      window.alert(generatorStatus.textContent);
+    }
+  };
+
   const renderResults = articles => {
     if (!generatorResults) return;
     generatorResults.innerHTML = '';
@@ -615,12 +653,17 @@
           <p class="text-muted small mb-0">${escapeHtml(article.meta_description)}</p>
           <div class="d-grid gap-2 mt-auto">
             <button type="button" class="btn btn-sm btn-primary" data-dd-apply-full>Remplacer toute la page</button>
+            ${form?.dataset.generateImageUrl && article.image_prompt ? '<button type="button" class="btn btn-sm btn-primary" data-dd-apply-image>Remplacer la page et générer l’image</button>' : ''}
             <button type="button" class="btn btn-sm btn-outline-primary" data-dd-apply-sections>Ajouter les sections</button>
           </div>
         </div>
       `;
       card.querySelector('[data-dd-apply-full]')?.addEventListener('click', () => applyArticle(article));
       card.querySelector('[data-dd-apply-sections]')?.addEventListener('click', () => applyArticleSections(article));
+      card.querySelector('[data-dd-apply-image]')?.addEventListener('click', () => {
+        applyArticle(article);
+        generateArticleImage(article);
+      });
       generatorResults.appendChild(card);
     });
   };
@@ -677,9 +720,9 @@
 
       const payload = await response.json();
       renderResults(payload.articles || []);
-      const providerLabel = payload.provider === 'openai'
-        ? `Source: OpenAI${payload.model ? ` (${payload.model})` : ''}.`
-        : (payload.fallback_used ? 'Source: fallback local.' : 'Source: local.');
+      const providerLabel = payload.provider && payload.provider !== 'local'
+        ? `Source : ${payload.provider}${payload.model ? ` (${payload.model})` : ''}.`
+        : (payload.fallback_used ? 'Source : génération locale (fournisseur IA indisponible).' : 'Source : génération locale.');
       generatorStatus.textContent = `${(payload.articles || []).length} article(s) genere(s). ${providerLabel}`;
     } catch (error) {
       generatorStatus.textContent = error?.message || 'Erreur pendant la generation.';

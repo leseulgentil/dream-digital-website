@@ -62,6 +62,13 @@
               @error('status')<div class="invalid-feedback">{{ $message }}</div>@enderror
             </div>
             <div>
+              <label class="form-label" for="assigned_to">Responsable</label>
+              <select id="assigned_to" name="assigned_to" class="form-select mb-3">
+                <option value="">Non attribuée</option>
+                @foreach($assignees as $assignee)
+                  <option value="{{ $assignee->id }}" @selected((string) old('assigned_to', $item->assigned_to) === (string) $assignee->id)>{{ $assignee->name }}</option>
+                @endforeach
+              </select>
               <label class="form-label" for="processing_note">Note de traitement</label>
               <textarea id="processing_note" name="processing_note" rows="5" class="form-control @error('processing_note') is-invalid @enderror">{{ old('processing_note', $item->processing_note) }}</textarea>
               @error('processing_note')<div class="invalid-feedback">{{ $message }}</div>@enderror

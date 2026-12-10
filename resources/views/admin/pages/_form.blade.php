@@ -7,7 +7,7 @@
   $productDetailJson = old('product_detail_json', $productDetailJson ?? json_encode($blocks['product_detail'] ?? ['proofs' => [], 'workflow' => []], JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
 @endphp
 
-<form method="POST" action="{{ $formAction }}" id="dd-cms-page-form" class="card-body row g-4" enctype="multipart/form-data" data-generate-article-url="{{ route('admin.pages.generate-article') }}" data-media-upload-url="{{ route('admin.media.store') }}" data-csrf-token="{{ csrf_token() }}" novalidate>
+<form method="POST" action="{{ $formAction }}" id="dd-cms-page-form" class="card-body row g-4" enctype="multipart/form-data" data-generate-article-url="{{ route('admin.pages.generate-article') }}" data-media-upload-url="{{ route('admin.media.store') }}" data-generate-image-url="{{ auth()->user()?->hasPermission('media.manage') ? route('admin.pages.generate-image') : '' }}" data-csrf-token="{{ csrf_token() }}" novalidate>
   @csrf
   @if($isEdit)
     @method('PUT')
@@ -162,7 +162,7 @@
       <h5 class="mb-1">Assistant IA CMS</h5>
       <p class="text-muted mb-0">
         Genere une page complete ou des sections puis remplis le formulaire apres validation.
-        Source: {{ config('services.openai.article_provider') === 'openai' ? 'OpenAI / ' . config('services.openai.model') : 'local' }}.
+        Source : {{ app(\App\Services\Ai\Gateway\AiGateway::class)->describe('article_generation') }} · images : {{ app(\App\Services\Ai\Gateway\AiGateway::class)->describe('image_generation') }}.
       </p>
     </div>
     <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#ddGenerateArticleModal" data-dd-open-article-generator>
@@ -199,20 +199,14 @@
     @error('last_updated')<div class="invalid-feedback">{{ $message }}</div>@enderror
   </div>
 
-  <div class="col-md-4">
-    <label class="form-label" for="meta_image_path">Image OG / Blog <small class="text-muted">(URL ou chemin public/...)</small></label>
-    <input type="text" id="meta_image_path" name="meta_image_path" maxlength="500" class="form-control @error('meta_image_path') is-invalid @enderror" value="{{ old('meta_image_path', $page->meta_image_path) }}" placeholder="/img/og/mentions.png">
-    @error('meta_image_path')<div class="invalid-feedback">{{ $message }}</div>@enderror
-    @if($page->meta_image_path)
-      <small class="text-muted d-block text-truncate mt-1">{{ $page->meta_image_path }}</small>
-    @endif
+  <div class="col-md-6">
+    <x-admin.image-picker id="meta_image_path" name="meta_image_path" :value="$page->meta_image_path" label="Image principale (partage, blog)" folder="{{ $page->section === 'blog' ? 'blog' : 'pages' }}"
+      help="Choisissez une image de la médiathèque ou téléversez-en une : elle reste remplaçable." />
   </div>
 
-  <div class="col-md-4">
-    <label class="form-label" for="image_file">Uploader une image locale</label>
-    <input type="file" id="image_file" name="image_file" accept="image/jpeg,image/png,image/webp" class="form-control @error('image_file') is-invalid @enderror">
-    @error('image_file')<div class="invalid-feedback">{{ $message }}</div>@enderror
-    <small class="text-muted">JPG, PNG ou WebP. Remplace le champ image si un fichier est choisi.</small>
+  <div class="col-md-6">
+    <x-admin.image-picker id="hero_image_path" name="hero_image_path" :value="$blocks['hero_image_path'] ?? null" label="Image du bandeau (hero)" folder="pages"
+      alt-name="hero_image_alt" :alt-value="$blocks['hero_image_alt'] ?? null" />
   </div>
 
   <div class="col-md-4">

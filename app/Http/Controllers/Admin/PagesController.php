@@ -2,6 +2,11 @@
 
 namespace App\Http\Controllers\Admin;
 
+use App\Models\AiUsageSetting;
+use App\Services\Admin\ImageGeneratorService;
+use App\Services\Ai\Gateway\AiGateway;
+use App\Services\Cms\MediaLibrary;
+
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\PageRequest;
 use App\Models\Country;
@@ -232,7 +237,7 @@ class PagesController extends Controller
         return response()->json($suggester->suggest($validated));
     }
 
-    public function generateArticle(Request $request): JsonResponse
+    public function generateArticle(Request $request, AiGateway $gateway): JsonResponse
     {
         $validated = $request->validate([
             'idea' => ['required', 'string', 'max:200'],
@@ -248,12 +253,37 @@ class PagesController extends Controller
             return response()->json($this->articleGenerator->generateWithMetadata($validated));
         } catch (RuntimeException $exception) {
             return response()->json([
-                'message' => 'La generation OpenAI est indisponible pour le moment.',
+                'message' => 'La génération IA est indisponible pour le moment.',
                 'error' => $exception->getMessage(),
-                'provider' => 'openai',
+                'provider' => $gateway->client(AiUsageSetting::ARTICLE_GENERATION)?->driver ?? 'local',
                 'fallback_used' => false,
             ], 502);
         }
+    }
+
+    /**
+     * Génère l'image d'un article et l'ajoute à la médiathèque.
+     */
+    public function generateImage(Request $request, ImageGeneratorService $images, MediaLibrary $library): JsonResponse
+    {
+        $validated = $request->validate([
+            'prompt' => ['required', 'string', 'min:10', 'max:1500'],
+            'alt' => ['nullable', 'string', 'max:220'],
+            'format' => ['nullable', Rule::in(['landscape', 'square', 'portrait'])],
+            'name' => ['nullable', 'string', 'max:120'],
+        ]);
+
+        try {
+            $asset = $images->generate($validated['prompt'], $validated['format'] ?? 'landscape', $validated['alt'] ?? null, $validated['name'] ?? null);
+        } catch (Throwable $exception) {
+            Log::warning('AI image generation failed.', ['message' => $exception->getMessage()]);
+
+            return response()->json([
+                'message' => 'La génération d’image a échoué : ' . $exception->getMessage(),
+            ], 502);
+        }
+
+        return response()->json($library->toArray($asset), 201);
     }
 
     private function payload(PageRequest $request, ?Page $page = null): array
@@ -290,6 +320,8 @@ class PagesController extends Controller
             'content_blocks' => array_merge($existingBlocks, [
                 'seo_title' => $validated['seo_title'] ?? null,
                 'eyebrow' => $validated['eyebrow'] ?? null,
+                'hero_image_path' => $validated['hero_image_path'] ?? null,
+                'hero_image_alt' => $validated['hero_image_alt'] ?? null,
                 'lead' => $validated['lead'] ?? null,
                 'author' => $validated['author'] ?? null,
                 'reading_time' => $validated['reading_time'] ?? null,
@@ -405,7 +437,9 @@ class PagesController extends Controller
         $directory = public_path('img/cms/pages');
         File::ensureDirectoryExists($directory);
 
-        $extension = strtolower($file->getClientOriginalExtension() ?: $file->extension() ?: 'jpg');
+        // Extension déduite du contenu réel (jamais du nom fourni) : empêche un .svg ou .html déguisé.
+        $extension = strtolower((string) $file->extension());
+        $extension = in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true) ? $extension : 'jpg';
         $filename = now()->format('YmdHis').'-'.$validated['section'].'-'.$validated['slug'].'-'.$validated['locale'].'.'.$extension;
 
         $file->move($directory, $filename);

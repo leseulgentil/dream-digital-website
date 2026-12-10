@@ -27,7 +27,6 @@ use App\Http\Controllers\front_pages\Checkout;
 use App\Http\Controllers\front_pages\HelpCenter;
 use App\Http\Controllers\front_pages\HelpCenterArticle;
 use App\Http\Controllers\Front\BlogController;
-use App\Http\Controllers\Front\AiChatController;
 use App\Http\Controllers\Front\ContactLeadController;
 use App\Http\Controllers\Front\MarketingPageController;
 use App\Http\Controllers\Front\SitePageController;
@@ -38,17 +37,19 @@ use App\Http\Controllers\Admin\ServiceStatusController as AdminServiceStatusCont
 use App\Http\Controllers\Front\DataDeletionRequestController;
 use App\Http\Controllers\Front\FormSubmissionController;
 use App\Http\Controllers\Front\ServiceStatusController;
-use App\Http\Controllers\Admin\AiChatSettingsController as AdminAiChatSettingsController;
-use App\Http\Controllers\Admin\AiConversationsController as AdminAiConversationsController;
-use App\Http\Controllers\Admin\AiImportController as AdminAiImportController;
-use App\Http\Controllers\Admin\AiKnowledgeController as AdminAiKnowledgeController;
-use App\Http\Controllers\Admin\AiWebSourcesController as AdminAiWebSourcesController;
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
+use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
+use App\Http\Controllers\Admin\AiProvidersController as AdminAiProvidersController;
+use App\Http\Controllers\Admin\SiteChatController as AdminSiteChatController;
+use App\Http\Controllers\Admin\SeoAdminController as AdminSeoController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
 use App\Http\Controllers\Admin\PricingController as AdminPricingController;
 use App\Http\Controllers\Admin\UsersController as AdminUsersController;
+use App\Http\Controllers\Admin\InboxController as AdminInboxController;
+use App\Http\Controllers\Admin\SecurityController as AdminSecurityController;
+use App\Http\Controllers\Admin\ActivityLogController as AdminActivityLogController;
 use App\Http\Controllers\Admin\RoleProfilesController as AdminRoleProfilesController;
 use App\Http\Controllers\apps\Email;
 use App\Http\Controllers\apps\Chat;
@@ -192,12 +193,6 @@ Route::get('/healthz', HealthController::class)->name('healthz');
 Route::get('/readyz', [HealthController::class, 'ready'])->name('readyz');
 Route::get('/.well-known/security.txt', SecurityTxtController::class)->name('security.txt');
 Route::get('/_reset-country', [GeoDetectController::class, 'resetToGlobal'])->name('reset-country');
-Route::post('/ai-chat/message', [AiChatController::class, 'message'])
-  ->middleware('throttle:12,1')
-  ->name('front.ai-chat.message');
-Route::post('/ai-chat/lead', [AiChatController::class, 'lead'])
-  ->middleware('throttle:10,1')
-  ->name('front.ai-chat.lead');
 // Accueil du nouveau design (Proposition C · style Dialo).
 Route::get('/{locale}', [SitePageController::class, 'home'])
   ->whereIn('locale', ['fr', 'en'])
@@ -262,6 +257,17 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
     Route::put('/admin/company-profile', [AdminCompanyProfileController::class, 'update'])
         ->middleware('admin.permission:company_profile.manage')
         ->name('admin.company-profile.update');
+    // Boite de reception unifiee (demandes + suppressions) : permissions verifiees dans le controleur.
+    Route::prefix('admin/inbox')
+        ->name('admin.inbox.')
+        ->controller(AdminInboxController::class)
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/export', 'export')->name('export')->middleware('throttle:10,1');
+            Route::put('/settings', 'updateSettings')->name('settings.update');
+            Route::put('/{kind}/{id}/assign', 'assign')->whereIn('kind', ['lead', 'deletion'])->whereNumber('id')->name('assign');
+        });
+
     Route::get('/admin/contact-leads', [AdminContactLeadController::class, 'index'])
         ->middleware('admin.permission:contact_leads.view')
         ->name('admin.contact-leads.index');
@@ -329,6 +335,7 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         Route::middleware('admin.permission:pages.manage')->group(function () {
             Route::get('/create', 'create')->name('create');
             Route::post('/generate-article', 'generateArticle')->middleware('throttle:6,1')->name('generate-article');
+            Route::post('/generate-image', 'generateImage')->middleware(['throttle:6,1', 'admin.permission:media.manage'])->name('generate-image');
             Route::post('/suggest-keywords', 'suggestKeywords')->middleware('throttle:20,1')->name('suggest-keywords');
             Route::post('/', 'store')->name('store');
             Route::get('/{page}/preview', 'preview')->name('preview');
@@ -339,52 +346,6 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         });
     });
 
-    Route::prefix('admin/ai')
-        ->name('admin.ai.')
-        ->group(function () {
-            Route::get('/conversations', [AdminAiConversationsController::class, 'index'])
-                ->middleware('admin.permission:ai_chat.view')
-                ->name('conversations.index');
-            Route::get('/conversations/{session}', [AdminAiConversationsController::class, 'show'])
-                ->middleware('admin.permission:ai_chat.view')
-                ->name('conversations.show');
-            Route::get('/settings', [AdminAiChatSettingsController::class, 'edit'])
-                ->middleware('admin.permission:ai_chat.manage')
-                ->name('settings.edit');
-            Route::put('/settings', [AdminAiChatSettingsController::class, 'update'])
-                ->middleware('admin.permission:ai_chat.manage')
-                ->name('settings.update');
-            Route::get('/knowledge', [AdminAiKnowledgeController::class, 'index'])
-                ->middleware('admin.permission:ai_knowledge.view')
-                ->name('knowledge.index');
-            Route::post('/knowledge', [AdminAiKnowledgeController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.store');
-            Route::get('/knowledge/{chunk}/edit', [AdminAiKnowledgeController::class, 'edit'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.edit');
-            Route::put('/knowledge/{chunk}', [AdminAiKnowledgeController::class, 'update'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.update');
-            Route::delete('/knowledge/{chunk}', [AdminAiKnowledgeController::class, 'destroy'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('knowledge.destroy');
-            Route::get('/import', [AdminAiImportController::class, 'create'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('import.create');
-            Route::post('/import', [AdminAiImportController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('import.store');
-            Route::post('/web-sources', [AdminAiWebSourcesController::class, 'store'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.store');
-            Route::post('/web-sources/{webSource}/sync', [AdminAiWebSourcesController::class, 'sync'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.sync');
-            Route::delete('/web-sources/{webSource}', [AdminAiWebSourcesController::class, 'destroy'])
-                ->middleware('admin.permission:ai_knowledge.manage')
-                ->name('web-sources.destroy');
-        });
 
     Route::prefix('admin/media')
         ->name('admin.media.')
@@ -392,10 +353,79 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
         ->middleware('admin.permission:media.manage')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('/library', 'library')->name('library');
             Route::post('/', 'store')->name('store');
+            Route::post('/{media}/replace', 'replace')->name('replace');
             Route::put('/{media}', 'update')->name('update');
             Route::delete('/{media}', 'destroy')->name('destroy');
         });
+
+    Route::prefix('admin/site-images')
+        ->name('admin.site-images.')
+        ->controller(AdminSiteImagesController::class)
+        ->middleware('admin.permission:media.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/{siteImage}', 'update')->name('update');
+            Route::post('/{siteImage}/reset', 'reset')->name('reset');
+        });
+
+    Route::prefix('admin/site-chat')
+        ->name('admin.site-chat.')
+        ->controller(AdminSiteChatController::class)
+        ->middleware('admin.permission:site_chat.manage')
+        ->group(function () {
+            Route::get('/', 'edit')->name('edit');
+            Route::put('/', 'update')->name('update');
+        });
+
+    Route::prefix('admin/ai-providers')
+        ->name('admin.ai-providers.')
+        ->controller(AdminAiProvidersController::class)
+        ->middleware('admin.permission:ai_providers.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::get('/create', 'create')->name('create');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{aiProvider}/edit', 'edit')->name('edit');
+            Route::put('/{aiProvider}', 'update')->name('update');
+            Route::delete('/{aiProvider}', 'destroy')->name('destroy');
+            Route::post('/{aiProvider}/test', 'test')->middleware('throttle:10,1')->name('test');
+        });
+    Route::put('/admin/ai-usages', [AdminAiProvidersController::class, 'updateUsages'])
+        ->middleware('admin.permission:ai_providers.manage')
+        ->name('admin.ai-usages.update');
+
+    Route::prefix('admin/seo')
+        ->name('admin.seo.')
+        ->controller(AdminSeoController::class)
+        ->middleware('admin.permission:seo.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/settings', 'updateSettings')->name('settings.update');
+            Route::get('/redirects', 'redirects')->name('redirects');
+            Route::post('/redirects', 'storeRedirect')->name('redirects.store');
+            Route::post('/redirects/import', 'importRedirects')->name('redirects.import');
+            Route::get('/redirects/export', 'exportRedirects')->name('redirects.export');
+            Route::put('/redirects/{redirect}', 'updateRedirect')->name('redirects.update');
+            Route::delete('/redirects/{redirect}', 'destroyRedirect')->name('redirects.destroy');
+        });
+
+    // Securite du compte connecte : ouverte a tout utilisateur de l'admin.
+    Route::prefix('admin/security/two-factor')
+        ->name('admin.security.two-factor.')
+        ->controller(AdminSecurityController::class)
+        ->group(function () {
+            Route::get('/', 'show')->name('show');
+            Route::post('/', 'enable')->name('enable')->middleware('throttle:6,1');
+            Route::post('/confirm', 'confirm')->name('confirm')->middleware('throttle:10,1');
+            Route::post('/recovery-codes', 'regenerateRecoveryCodes')->name('recovery-codes')->middleware('throttle:6,1');
+            Route::delete('/', 'disable')->name('disable')->middleware('throttle:6,1');
+        });
+
+    Route::get('admin/activity-log', [AdminActivityLogController::class, 'index'])
+        ->middleware('admin.permission:activity_log.view')
+        ->name('admin.activity-log.index');
 
     Route::prefix('admin/users')
         ->name('admin.users.')
@@ -406,6 +436,7 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::get('/create', 'create')->name('create');
             Route::post('/', 'store')->name('store');
             Route::post('/{user}/reset-password', 'resetPassword')->name('reset-password');
+            Route::post('/{user}/reset-two-factor', 'resetTwoFactor')->name('reset-two-factor');
             Route::get('/{user}/edit', 'edit')->name('edit');
             Route::put('/{user}', 'update')->name('update');
             Route::delete('/{user}', 'destroy')->name('destroy');

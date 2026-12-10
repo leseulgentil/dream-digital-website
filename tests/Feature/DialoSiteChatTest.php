@@ -75,4 +75,17 @@ class DialoSiteChatTest extends TestCase
 
         $this->get('/fr/contact')->assertOk()->assertDontSee('cdn.dialo.test', false);
     }
+
+    public function test_legacy_ai_chat_endpoints_return_404_with_dialo(): void
+    {
+        $this->configureDialo();
+        AiChatSetting::current()->update(['enabled' => true]);
+
+        $this->postJson(route('front.ai-chat.message'), ['message' => 'Bonjour', 'locale' => 'fr'])
+            ->assertNotFound();
+        $this->postJson(route('front.ai-chat.lead'), ['locale' => 'fr', 'email' => 'exemple@exemple.test'])
+            ->assertNotFound();
+
+        $this->assertDatabaseCount('ai_chat_sessions', 0);
+    }
 }

@@ -7,6 +7,7 @@ use App\Models\ContactLead;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 /**
@@ -50,9 +51,9 @@ class FormSubmissionController extends Controller
             'country_code' => app()->bound('current_country') ? app('current_country')?->code : null,
             'details' => $details ?: null,
             'consent_at' => now(),
-            'source_page' => $request->headers->get('referer') ?: $request->fullUrl(),
+            'source_page' => Str::limit($request->headers->get('referer') ?: $request->fullUrl(), 255, ''),
             'ip_hash' => $request->ip() ? hash('sha256', $request->ip()) : null,
-            'user_agent' => substr((string) $request->userAgent(), 0, 500),
+            'user_agent' => mb_strcut((string) $request->userAgent(), 0, 500),
         ]);
 
         return $this->respond($request, $locale, 201);

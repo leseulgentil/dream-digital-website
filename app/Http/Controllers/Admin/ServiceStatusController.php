@@ -94,7 +94,10 @@ class ServiceStatusController extends Controller
 
         $validated['is_published'] = $request->boolean('is_published');
 
-        if ($validated['status'] === 'resolved' && empty($validated['resolved_at'])) {
+        if ($validated['status'] !== 'resolved') {
+            // Un incident rouvert ne doit pas garder sa date de résolution.
+            $validated['resolved_at'] = null;
+        } elseif (empty($validated['resolved_at'])) {
             $validated['resolved_at'] = now();
         }
 

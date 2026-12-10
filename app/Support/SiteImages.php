@@ -25,6 +25,9 @@ class SiteImages
     /** @var array<string, array{path: ?string, alt_fr: ?string, alt_en: ?string}>|null */
     private static ?array $map = null;
 
+    /** Le memo est lie a l'instance de l'application (tests, workers longue duree). */
+    private static ?int $appId = null;
+
     public static function url(string $key, ?string $default = null, ?string $label = null): ?string
     {
         $entry = self::entry($key, $default, $label);
@@ -79,6 +82,11 @@ class SiteImages
 
     private static function map(): array
     {
+        if (self::$appId !== spl_object_id(app())) {
+            self::$appId = spl_object_id(app());
+            self::$map = null;
+        }
+
         if (self::$map !== null) {
             return self::$map;
         }

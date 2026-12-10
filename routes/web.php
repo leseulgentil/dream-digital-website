@@ -45,6 +45,7 @@ use App\Http\Controllers\Admin\AiWebSourcesController as AdminAiWebSourcesContro
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
 use App\Http\Controllers\Admin\AiProvidersController as AdminAiProvidersController;
+use App\Http\Controllers\Admin\SeoAdminController as AdminSeoController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
 use App\Http\Controllers\Admin\PagesController as AdminPagesController;
@@ -261,7 +262,7 @@ Route::get('/{locale}/{page}', [MarketingPageController::class, 'localized'])
 // Pages legales (avant DD_PUBLIC_INDEXABLE=true)
 Route::get('/{locale}/legal/{slug}', [\App\Http\Controllers\Front\LegalController::class, 'show'])
   ->whereIn('locale', ['fr', 'en'])
-  ->whereIn('slug', ['mentions', 'cgu', 'rgpd'])
+  ->whereIn('slug', array_keys(config('dream-digital.legal.pages', [])))
   ->name('front.localized.legal');
 
 // locale
@@ -446,6 +447,21 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
     Route::put('/admin/ai-usages', [AdminAiProvidersController::class, 'updateUsages'])
         ->middleware('admin.permission:ai_providers.manage')
         ->name('admin.ai-usages.update');
+
+    Route::prefix('admin/seo')
+        ->name('admin.seo.')
+        ->controller(AdminSeoController::class)
+        ->middleware('admin.permission:seo.manage')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::put('/settings', 'updateSettings')->name('settings.update');
+            Route::get('/redirects', 'redirects')->name('redirects');
+            Route::post('/redirects', 'storeRedirect')->name('redirects.store');
+            Route::post('/redirects/import', 'importRedirects')->name('redirects.import');
+            Route::get('/redirects/export', 'exportRedirects')->name('redirects.export');
+            Route::put('/redirects/{redirect}', 'updateRedirect')->name('redirects.update');
+            Route::delete('/redirects/{redirect}', 'destroyRedirect')->name('redirects.destroy');
+        });
 
     Route::prefix('admin/users')
         ->name('admin.users.')

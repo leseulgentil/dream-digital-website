@@ -52,6 +52,13 @@
       "permission": "media.manage"
     },
     {
+      "url": "admin/seo",
+      "name": "SEO et redirections",
+      "icon": "dd-menu-icon icon-base bx bx-search-alt",
+      "slug": "admin.seo",
+      "permission": "seo.manage"
+    },
+    {
       "url": "admin/pricing",
       "name": "Pricing",
       "icon": "dd-menu-icon icon-base bx bx-purchase-tag-alt",

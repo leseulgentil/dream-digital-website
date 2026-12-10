@@ -56,9 +56,11 @@ class LegalPagesTest extends TestCase
     {
         $this->seed(LegalPageSeeder::class);
 
-        $this->assertSame(6, Page::where('section', 'legal')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'fr')->count());
-        $this->assertSame(3, Page::where('section', 'legal')->where('locale', 'en')->count());
+        $this->assertSame(18, Page::where('section', 'legal')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'fr')->count());
+        $this->assertSame(9, Page::where('section', 'legal')->where('locale', 'en')->count());
+        // Les 9 pages sont publiees (6 nouvelles = textes de base du 10/12/2026).
+        $this->assertSame(18, Page::where('section', 'legal')->where('is_published', true)->count());
 
         $mentionsFr = Page::where('section', 'legal')->where('slug', 'mentions')->where('locale', 'fr')->first();
         $this->assertNotNull($mentionsFr);
@@ -108,7 +110,7 @@ class LegalPagesTest extends TestCase
             ->assertSee('Editeur du site');
     }
 
-    public function test_unpublished_db_page_falls_back_to_config(): void
+    public function test_unpublished_db_page_is_not_found_and_never_falls_back_to_config(): void
     {
         Page::create([
             'slug' => 'cgu',
@@ -120,9 +122,34 @@ class LegalPagesTest extends TestCase
             'is_published' => false,
         ]);
 
-        $this->get('/fr/legal/cgu')
-            ->assertOk()
-            ->assertDontSee('CGU-DRAFT-NOT-PUBLISHED')
-            ->assertSee('Conditions generales');
+        $this->get('/fr/legal/cgu')->assertNotFound();
+    }
+
+    public function test_design_legal_pages_are_published_and_never_overwritten(): void
+    {
+        $this->get('/fr/legal/conditions-generales-de-vente')->assertOk()->assertSee('Conditions générales de vente');
+        $this->get('/en/legal/cookies')->assertOk()->assertSee('Cookie policy');
+
+        $this->seed(LegalPageSeeder::class);
+        $this->get('/fr/legal/securite')->assertOk()->assertSee('security@dream-digital.info');
+        $this->get('/fr/legal/mentions')->assertOk()->assertSee('/fr/legal/consentement-messagerie', false);
+
+        // Le seeder n'ecrase pas un texte modifie dans l'admin.
+        Page::where('slug', 'securite')->where('locale', 'fr')->update(['title' => 'Securite (edite)']);
+        $this->seed(LegalPageSeeder::class);
+        $this->assertSame('Securite (edite)', Page::where('slug', 'securite')->where('locale', 'fr')->value('title'));
+    }
+
+    public function test_seeder_never_rewrites_or_republishes_existing_core_legal_pages(): void
+    {
+        $this->seed(LegalPageSeeder::class);
+
+        Page::where('slug', 'mentions')->where('locale', 'fr')->update(['title' => 'Mentions (edite)', 'is_published' => false]);
+        $this->seed(LegalPageSeeder::class);
+
+        $page = Page::where('slug', 'mentions')->where('locale', 'fr')->first();
+        $this->assertSame('Mentions (edite)', $page->title);
+        $this->assertFalse((bool) $page->is_published);
+        $this->get('/fr/legal/mentions')->assertNotFound();
     }
 }

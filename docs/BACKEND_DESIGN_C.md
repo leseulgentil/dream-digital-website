@@ -60,3 +60,25 @@ Formats acceptés : JPG, PNG, WebP, GIF, AVIF, 8 Mo maximum (SVG refusé : risqu
 
 Génération d'articles (`POST admin.pages.generate-article`) : titre, description, sections, FAQ, texte alternatif et **`image_prompt`**. L'IA ne propose plus d'URL d'image (fini les liens Unsplash inventés).
 Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape|square|portrait`) : générée par le fournisseur d'images, rangée dans la médiathèque (dossier « IA »), renvoyée au format du sélecteur d'image. Dans l'éditeur, le bouton « Remplacer la page et générer l'image » enchaîne les deux.
+
+## 3. SEO global, redirections et pages légales (PR feat/back-seo)
+
+- **Admin > SEO et redirections** (`admin.seo.index`, permission `seo.manage` : propriétaire, admin, éditeur) :
+  audit des pages publiées (description manquante ou trop longue, titre long, mots-clés absents, image sans texte alternatif, noindex)
+  et réglages globaux stockés dans `site_settings` via `App\Support\SiteSettings` :
+  `seo.title_suffix`, `seo.default_description_fr|en`, `seo.default_og_image`, `seo.google_site_verification`,
+  `seo.bing_site_verification`, `seo.robots_extra`, `seo.sitemap_extra`, `seo.sitemap_exclude`.
+- **Redirections** (`admin.seo.redirects`) : 301, 302 ou 410, compteur de visites, import et export CSV (`,` ou `;`).
+  Refus : accueil, `/admin`, doublon, boucle sur soi-même ou A↔B, cible ni `/…` ni `https://…`.
+  Le middleware global `ApplyRedirects` les applique en GET/HEAD hors `/admin` et conserve la query string.
+- **sitemap.xml** : ajoute les pages CMS publiées (produit, marketing, légal, sauf noindex ; les pages `help` n’ont pas de route publique),
+  les chemins `config('dream-digital.sitemap.paths')` (pour les nouvelles vues du front) et `seo.sitemap_extra` ;
+  retire les sources de redirection et `seo.sitemap_exclude`. **robots.txt** : `Disallow: /admin` + lignes validées de `seo.robots_extra`.
+- **Pages légales du design** (slugs du design) : `conditions-generales-de-vente`, `politique-utilisation-acceptable`,
+  `consentement-messagerie`, `securite`, `cookies`, `suppression-des-donnees`, dans `config/dream-digital/legal-design-pages.php`.
+  Décision de Gentil (10/12/2026) : textes de base complets, rédigés avec les données réelles de la société, **publiés** tout de suite
+  et adaptés ensuite dans l'admin. `seed_once` : le seeder les crée publiées une seule fois et n'écrase jamais les modifications de l'admin. Les pages historiques gardent leur slug en base (`mentions`, `cgu`, `rgpd`) ;
+  `config('dream-digital.legal.public_slugs')` donne leur chemin public (`mentions-legales`, `conditions-utilisation`, `confidentialite`).
+  Forme lue par le front : section `legal`, `content_blocks` = `eyebrow`, `lead`, `last_updated`, `sections[{heading, body (HTML)}]`.
+- Pour le front : `SiteSettings::get('seo.title_suffix')`, `SiteSettings::get('seo.default_og_image')` et les codes de vérification
+  sont à injecter dans le `<head>` du nouveau layout.

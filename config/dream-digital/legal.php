@@ -23,6 +23,17 @@
 */
 
 return [
+    /*
+     * Chemin public des pages historiques dans le nouveau design
+     * (slug en base => segment sous /{locale}/legal/). Les nouvelles pages
+     * utilisent deja leur slug public.
+     */
+    'public_slugs' => [
+        'mentions' => 'mentions-legales',
+        'cgu' => 'conditions-utilisation',
+        'rgpd' => 'confidentialite',
+    ],
+
     'pages' => [
 
         'mentions' => [
@@ -183,5 +194,8 @@ return [
             ],
         ],
 
-    ],
+
+    // Pages du nouveau design (CGV, utilisation acceptable, consentement, sécurité,
+    // cookies, suppression des données) : config/dream-digital/legal-design-pages.php
+    ] + require __DIR__ . '/legal-design-pages.php',
 ];

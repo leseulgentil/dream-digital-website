@@ -32,26 +32,25 @@ class LegalController extends Controller
 
     /**
      * Lookup en DB d'abord (table `pages`, section='legal'), fallback
-     * sur config('dream-digital.legal') si pas trouve. La DB devient la
-     * source de verite si peuplee (via LegalPageSeeder ou edition admin).
+     * sur config('dream-digital.legal') seulement si aucune ligne n'existe.
+     * Des qu'une ligne existe (via LegalPageSeeder ou edition admin), la DB
+     * est la seule source de verite : une page depubliee donne une 404.
      */
     private function resolveLegal(string $slug, string $locale): ?array
     {
         $page = Schema::hasTable('pages')
-            ? Page::published()
-                ->where('section', 'legal')
-                ->where('slug', $slug)
-                ->where('locale', $locale)
-                ->whereNull('country_id')
-                ->first()
+            ? $this->legalPagesQuery($locale)->where('slug', $slug)->first()
             : null;
 
         if ($page !== null) {
-            return $this->pageToLegalArray($page);
+            return $page->is_published ? $this->pageToLegalArray($page) : null;
         }
 
         $cfg = config("dream-digital.legal.pages.$slug");
-        if (empty($cfg)) {
+        // Les pages marquees requires_validation (textes a faire valider par
+        // un juriste) ne s'affichent jamais depuis le config : seulement une
+        // fois publiees en base depuis l'admin.
+        if (empty($cfg) || !empty($cfg['requires_validation'])) {
             return null;
         }
 
@@ -87,31 +86,37 @@ class LegalController extends Controller
     }
 
     /**
-     * Liste des slugs legal disponibles pour la ToC. Privilegie DB,
-     * sinon retombe sur config.
+     * Liste des slugs legal disponibles pour la ToC : pages publiees en DB,
+     * plus les pages du config qui n'ont encore aucune ligne en DB.
      */
     private function resolveAllPages(string $locale): array
     {
         $dbPages = Schema::hasTable('pages')
-            ? Page::published()
-                ->where('section', 'legal')
-                ->where('locale', $locale)
-                ->whereNull('country_id')
-                ->orderBy('slug')
-                ->get()
+            ? $this->legalPagesQuery($locale)->orderBy('slug')->get()
             : collect();
 
-        if ($dbPages->isNotEmpty()) {
-            return $dbPages
-                ->mapWithKeys(fn (Page $p) => [$p->slug => ['slug' => $p->slug, 'title' => $p->title]])
-                ->all();
-        }
+        $fromDb = $dbPages
+            ->filter(fn (Page $p) => $p->is_published)
+            ->mapWithKeys(fn (Page $p) => [$p->slug => ['slug' => $p->slug, 'title' => $p->title]]);
 
-        return collect(config('dream-digital.legal.pages', []))
-            ->mapWithKeys(fn ($cfg, $slug) => [$slug => [
+        $knownSlugs = $dbPages->pluck('slug')->all();
+
+        $fromConfig = collect(config('dream-digital.legal.pages', []))
+            ->reject(fn ($cfg) => !empty($cfg['requires_validation']))
+            ->mapWithKeys(fn ($cfg, $slug) => [($cfg['slug'] ?? $slug) => [
                 'slug' => $cfg['slug'] ?? $slug,
                 'title' => $cfg['title'][$locale] ?? $cfg['title']['fr'] ?? $slug,
             ]])
-            ->all();
+            ->reject(fn ($item, $slug) => in_array($slug, $knownSlugs, true));
+
+        return $fromDb->union($fromConfig)->all();
+    }
+
+    private function legalPagesQuery(string $locale)
+    {
+        return Page::query()
+            ->where('section', 'legal')
+            ->where('locale', $locale)
+            ->whereNull('country_id');
     }
 }

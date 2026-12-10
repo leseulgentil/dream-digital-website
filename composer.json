@@ -23,7 +23,7 @@
   ],
   "homepage": "https://dream-digital.info",
   "require": {
-    "php": "^8.2",
+    "php": "^8.4",
     "ezyang/htmlpurifier": "^4.19",
     "laravel/framework": "^12.0",
     "laravel/tinker": "^2.10.1",
@@ -84,6 +84,11 @@
     "optimize-autoloader": true,
     "preferred-install": "dist",
     "sort-packages": true,
+    "audit": {
+      "ignore": {
+        "PKSA-t3j2-z489-s8s7": "Laravel whereRelation (2 arguments) : aucun correctif 12.x publié au 2026-12-10, et l'application n'utilise pas whereRelation. Exception validée par Gentil, à revoir le 2026-12-24 ou dès qu'une version 12.x corrigée sort."
+      }
+    },
     "allow-plugins": {
       "pestphp/pest-plugin": true,
       "php-http/discovery": true

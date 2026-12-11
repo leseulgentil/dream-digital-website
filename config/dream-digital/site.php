@@ -41,8 +41,9 @@
 
 return [
     'tagline' => [
-        'fr' => 'Voice. SMS. eSIM. And More.',
-        'en' => 'Voice. SMS. eSIM. And More.',
+        // Slogan officiel (logo) : identique en français et en anglais.
+        'fr' => 'We digitize your business',
+        'en' => 'We digitize your business',
     ],
 
     'sub_headline' => [
@@ -91,8 +92,8 @@ return [
         'email_support' => null,  // a fournir dans /admin/company-profile avant ouverture publique
         'email_security' => 'security@dream-digital.info',
         'email_privacy' => null,
-        'phone'         => null,  // a fournir dans /admin/company-profile avant ouverture publique
-        'whatsapp'      => null,  // a fournir dans /admin/company-profile avant ouverture publique
+        'phone'         => '+243 903 047 481',  // appels ; surchargeable dans /admin/company-profile
+        'whatsapp'      => '+243 903 900 947',  // surchargeable dans /admin/company-profile
         'support_hours' => null,
     ],
 
@@ -104,13 +105,16 @@ return [
 
     'company' => [
         'name'       => 'Dream Digital',
-        'legal_name' => null,  // SARL / SAS / etc. a fournir dans /admin/company-profile
-        'registration_number' => null,
-        'tax_id' => null,
+        'legal_name' => 'DREAM DIGITAL SARLU',
+        // Extrait RCCM du 07/06/2018 et attestation d'identification nationale du 11/06/2018.
+        'legal_form' => 'SARLU',
+        'share_capital' => '810 000 CDF',
+        'registration_number' => 'CD/KNG/RCCM/18-B-00794',
+        'tax_id' => '01-83-N33616M',
         'address' => [
-            'line' => null,
-            'city' => null,
-            'country' => null,
+            'line' => '10-12, Avenue Mutombo Katshi, Gombe',
+            'city' => 'Kinshasa',
+            'country' => 'RDC',
         ],
         'geo' => [
             'latitude' => null,
@@ -119,16 +123,17 @@ return [
         'entities' => [],
         'offices'    => [
             'Kinshasa (RDC)',
-            'Abidjan (CI)',
-            'Brazzaville (CG)',
+            'Congo',
+            'Côte d’Ivoire',
+            'Kenya',
         ],
     ],
 
     'meta' => [
         'title_default'       => 'Dream Digital — CPaaS / ITSP carrier-grade',
         'description_default' => [
-            'fr' => 'Voice. SMS. eSIM. And More. L\'opérateur télécom qui connecte les entreprises modernes à 200+ pays.',
-            'en' => 'Voice. SMS. eSIM. And More. The telecom operator connecting modern enterprises to 200+ countries.',
+            'fr' => 'We digitize your business. L\'opérateur télécom qui connecte les entreprises modernes à 200+ pays.',
+            'en' => 'We digitize your business. The telecom operator connecting modern enterprises to 200+ countries.',
         ],
         'og_image'            => '/img/og/dream-digital-default.png',  // surchargeable dans /admin/company-profile
     ],

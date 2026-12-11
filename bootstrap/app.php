@@ -23,6 +23,8 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $middleware) {
         // Redirections 301 gérées dans l'admin : avant le routage, pour couvrir les anciennes URL.
         $middleware->prepend(ApplyRedirects::class);
+        // Langue choisie dans le sélecteur du site : posée en JavaScript, donc non chiffrée.
+        $middleware->encryptCookies(except: ['dd_locale']);
         $middleware->web(append: [
             RequestId::class,
             SecurityHeaders::class,

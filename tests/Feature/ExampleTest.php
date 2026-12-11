@@ -15,7 +15,8 @@ class ExampleTest extends TestCase
      */
     public function test_the_application_returns_a_successful_response(): void
     {
-        $response = $this->get('/');
+        // « / » choisit la langue du navigateur (voir SitePostLaunchFixesTest).
+        $response = $this->withHeaders(['Accept-Language' => 'fr-FR,fr;q=0.9'])->get('/');
 
         $response->assertRedirect('/fr');
     }

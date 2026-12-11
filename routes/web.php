@@ -41,6 +41,7 @@ use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\SiteImagesController as AdminSiteImagesController;
 use App\Http\Controllers\Admin\AiProvidersController as AdminAiProvidersController;
 use App\Http\Controllers\Admin\SiteChatController as AdminSiteChatController;
+use App\Http\Controllers\Admin\SiteAppearanceController as AdminSiteAppearanceController;
 use App\Http\Controllers\Admin\SeoAdminController as AdminSeoController;
 use App\Http\Controllers\Admin\MediaController as AdminMediaController;
 use App\Http\Controllers\Admin\NavigationController as AdminNavigationController;
@@ -380,6 +381,15 @@ Route::middleware(['auth', 'admin.access', 'throttle:120,1'])->group(function ()
             Route::get('/', 'index')->name('index');
             Route::put('/{siteImage}', 'update')->name('update');
             Route::post('/{siteImage}/reset', 'reset')->name('reset');
+        });
+
+    Route::prefix('admin/site-appearance')
+        ->name('admin.site-appearance.')
+        ->controller(AdminSiteAppearanceController::class)
+        ->middleware('admin.permission:navigation.manage')
+        ->group(function () {
+            Route::get('/', 'edit')->name('edit');
+            Route::put('/', 'update')->name('update');
         });
 
     Route::prefix('admin/site-chat')

@@ -303,6 +303,8 @@ class SiteView
                 'id' => $o[0] ?? '', 'code' => $o[1] ?? '', 'country' => $o[2] ?? '', 'city' => $o[3] ?? '', 'addr' => $o[4] ?? '',
                 'tel' => $o[5] ?? '', 'mail' => $o[6] ?? '', 'hours' => $o[7] ?? '', 'map' => $o['map'] ?? null,
                 'telHref' => preg_match('/^\+?[0-9 ().-]{6,}$/', (string) ($o[5] ?? '')) ? 'tel:'.preg_replace('/[^+0-9]/', '', $o[5]) : null,
+                'wa' => $o['wa'] ?? '',
+                'waHref' => preg_match('/^\+?[0-9 ().-]{6,}$/', (string) ($o['wa'] ?? '')) ? 'https://wa.me/'.preg_replace('/[^0-9]/', '', $o['wa']) : null,
             ], $p['offices'] ?? []),
             'formsHead' => $this->head($p['formsHead'] ?? null), 'forms' => $this->cards($p['forms'] ?? null),
         ];

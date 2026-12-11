@@ -186,6 +186,8 @@ class CompanyProfileAdminTest extends TestCase
                 'company_name' => 'Dream Digital',
                 'legal_name' => 'DREAM DIGITAL',
                 'public_phone' => '+243 000 000 000',
+                // Seul le bureau de RDC a une adresse publiée (décision du 11/12/2026).
+                'address_line' => $countryCode === 'cd' ? '10-12, Avenue Mutombo Katshi, Gombe' : null,
                 'city' => $entity['city'],
                 'country_label' => $entity['country'],
                 'latitude' => $entity['lat'],
@@ -197,8 +199,9 @@ class CompanyProfileAdminTest extends TestCase
         $this->get('/fr/contact')
             ->assertOk()
             ->assertSee('https://www.google.com/maps?q=-4.3250,15.3222', false)
-            ->assertSee('https://www.google.com/maps?q=5.3599,-4.0083', false)
-            ->assertSee('https://www.google.com/maps?q=-4.2634,15.2429', false);
+            // Bureaux sans adresse : pays et drapeau seulement, pas de carte.
+            ->assertDontSee('https://www.google.com/maps?q=5.3599,-4.0083', false)
+            ->assertDontSee('https://www.google.com/maps?q=-4.2634,15.2429', false);
     }
 
 
@@ -244,11 +247,14 @@ class CompanyProfileAdminTest extends TestCase
         $this->assertDatabaseHas('company_profiles', [
             'country_code' => 'cd',
             'locale' => 'fr',
-            'legal_name' => 'DREAM DIGITAL',
-            'public_phone' => null,
-            'whatsapp_number' => null,
-            'address_line' => null,
+            // Identité réelle (RCCM du 07/06/2018), jamais celle des variables d'environnement.
+            'legal_name' => 'DREAM DIGITAL SARLU',
+            'public_phone' => '+243 903 047 481',
+            'whatsapp_number' => '+243 903 900 947',
+            'address_line' => '10-12, Avenue Mutombo Katshi, Gombe',
         ]);
+        $this->assertDatabaseMissing('company_profiles', ['public_phone' => '+243 SHOULD NOT LOAD']);
+        $this->assertDatabaseMissing('company_profiles', ['legal_name' => 'SHOULD NOT LOAD LTD']);
     }
 
     private function profilePayload(string $countryCode, string $locale, string $legalName, string $phone): array

@@ -16,6 +16,7 @@ class CompanyProfile extends Model
         'cd' => ['label' => 'RDC', 'city' => 'Kinshasa'],
         'ci' => ['label' => 'Cote d Ivoire', 'city' => 'Abidjan'],
         'cg' => ['label' => 'Congo', 'city' => 'Brazzaville'],
+        'ke' => ['label' => 'Kenya', 'city' => 'Nairobi'],
     ];
 
     protected $fillable = [

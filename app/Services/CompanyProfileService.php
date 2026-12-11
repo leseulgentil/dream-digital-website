@@ -61,22 +61,30 @@ class CompanyProfileService
     {
         $site = config('dream-digital.site', []);
 
-        data_set($site, 'company.name', $profile->company_name);
-        data_set($site, 'company.legal_name', $profile->legal_name);
-        data_set($site, 'contact.phone', $profile->public_phone);
-        data_set($site, 'contact.whatsapp', $profile->whatsapp_number);
-        data_set($site, 'contact.support_hours', $profile->support_hours);
-        data_set($site, 'contact.email_sales', $profile->email_sales);
-        data_set($site, 'contact.email_support', $profile->email_support);
-        data_set($site, 'contact.email_security', $profile->email_security);
-        data_set($site, 'contact.email_privacy', $profile->email_privacy);
-        data_set($site, 'company.address.line', $profile->address_line);
-        data_set($site, 'company.address.city', $profile->city);
-        data_set($site, 'company.address.country', $profile->country_label);
-        data_set($site, 'company.registration_number', $profile->registration_number);
-        data_set($site, 'company.tax_id', $profile->tax_id);
-        data_set($site, 'company.geo.latitude', $profile->latitude);
-        data_set($site, 'company.geo.longitude', $profile->longitude);
+        // Un champ laissé vide dans l'admin garde la valeur de config/dream-digital/site.php
+        // (coordonnées du siège en RDC) au lieu d'effacer l'information sur le site.
+        $set = static function (array &$site, string $key, mixed $value): void {
+            if ($value !== null && $value !== '') {
+                data_set($site, $key, $value);
+            }
+        };
+
+        $set($site, 'company.name', $profile->company_name);
+        $set($site, 'company.legal_name', $profile->legal_name);
+        $set($site, 'contact.phone', $profile->public_phone);
+        $set($site, 'contact.whatsapp', $profile->whatsapp_number);
+        $set($site, 'contact.support_hours', $profile->support_hours);
+        $set($site, 'contact.email_sales', $profile->email_sales);
+        $set($site, 'contact.email_support', $profile->email_support);
+        $set($site, 'contact.email_security', $profile->email_security);
+        $set($site, 'contact.email_privacy', $profile->email_privacy);
+        $set($site, 'company.address.line', $profile->address_line);
+        $set($site, 'company.address.city', $profile->city);
+        $set($site, 'company.address.country', $profile->country_label);
+        $set($site, 'company.registration_number', $profile->registration_number);
+        $set($site, 'company.tax_id', $profile->tax_id);
+        $set($site, 'company.geo.latitude', $profile->latitude);
+        $set($site, 'company.geo.longitude', $profile->longitude);
         data_set($site, 'company.entities', $this->entitiesForLocale($profile->locale));
         data_set($site, 'social.linkedin', $profile->social_linkedin);
         data_set($site, 'social.twitter', $profile->social_twitter);
@@ -102,7 +110,7 @@ class CompanyProfileService
         return CompanyProfile::query()
             ->where('locale', $locale)
             ->whereIn('country_code', array_keys(CompanyProfile::ENTITY_COUNTRIES))
-            ->orderByRaw("case country_code when 'cd' then 1 when 'ci' then 2 when 'cg' then 3 else 4 end")
+            ->orderByRaw("case country_code when 'cd' then 1 when 'cg' then 2 when 'ci' then 3 when 'ke' then 4 else 5 end")
             ->get()
             ->map(fn (CompanyProfile $profile): array => [
                 'country_code' => $profile->country_code,

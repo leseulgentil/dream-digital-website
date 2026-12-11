@@ -172,25 +172,29 @@
    "Technical support",
    "Dream Digital customers"
   ],
-  "tel:": [
+  "tel:+243903047481": [
    "Call us",
-   "[number to be confirmed]"
+   "+243 903 047 481"
+  ],
+  "https://wa.me/243903900947": [
+   "WhatsApp",
+   "+243 903 900 947"
   ],
   "/contact#rdc": [
    "DR Congo",
-   "Kinshasa · [address to be confirmed]"
+   "10-12, Av. Mutombo Katshi, Gombe, Kinshasa"
   ],
   "/contact#congo": [
    "Congo",
-   "[city and address to be confirmed]"
+   "Local team"
   ],
   "/contact#cote-divoire": [
    "Côte d’Ivoire",
-   "[city and address to be confirmed]"
+   "Local team"
   ],
   "/contact#kenya": [
    "Kenya",
-   "[city and address to be confirmed]"
+   "Local team"
   ]
  },
  "EN_LABELS": {
@@ -316,11 +320,12 @@
   "Opérateurs et agrégateurs": "Carriers and aggregators",
   "Formulaire technique": "Technical form",
   "Nous appeler": "Call us",
-  "[numéro à valider]": "[number to be confirmed]",
   "Téléphone": "Phone",
   "Équipe commerciale": "Sales team",
   "RDC": "DRC",
   "Côte d’Ivoire": "Côte d’Ivoire",
-  "Kenya": "Kenya"
+  "Kenya": "Kenya",
+  "Équipe locale": "Local team",
+  "Appels": "Calls"
  }
 }

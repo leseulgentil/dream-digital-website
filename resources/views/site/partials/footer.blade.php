@@ -12,8 +12,11 @@
   $company = data_get($site, 'company.legal_name') ?: data_get($site, 'company.name') ?: 'Dream Digital SARL';
   $addr = trim(implode(', ', array_filter([data_get($site, 'company.address.line'), data_get($site, 'company.address.city'), data_get($site, 'company.address.country')])));
   $phone = data_get($site, 'contact.phone');
+  $whatsapp = data_get($site, 'contact.whatsapp');
+  $waHref = $whatsapp ? 'https://wa.me/' . preg_replace('/[^0-9]/', '', $whatsapp) : null;
   $email = data_get($site, 'contact.email_sales') ?: 'contact@dream-digital.info';
   $reg = array_filter([data_get($site, 'company.registration_number') ? 'RCCM ' . data_get($site, 'company.registration_number') : null, data_get($site, 'company.tax_id') ? ($isEn ? 'Nat. ID ' : 'Id. nat. ') . data_get($site, 'company.tax_id') : null]);
+  $offices = [['cd', 'RDC', 'DR Congo'], ['cg', 'Congo', 'Congo'], ['ci', 'Côte d’Ivoire', 'Côte d’Ivoire'], ['ke', 'Kenya', 'Kenya']];
   $tx = $isEn
     ? ['pitch' => 'Telecommunications and digital services operator. Cloud-hosted platforms, teams in DR Congo, Congo, Côte d’Ivoire and Kenya.', 'addr' => '[Head office address to be confirmed]', 'phone' => '[Phone number to be confirmed]', 'rccm' => 'Company reg. [to be confirmed] · Nat. ID [to be confirmed]', 'legalNav' => 'Legal information', 'cloud' => 'Cloud-hosted platforms']
     : ['pitch' => 'Opérateur de télécommunications et de services digitaux. Plateformes hébergées dans le cloud, équipes en RDC, au Congo, en Côte d’Ivoire et au Kenya.', 'addr' => '[Adresse du siège à valider]', 'phone' => '[Téléphone à valider]', 'rccm' => 'RCCM [à valider] · Id. nat. [à valider]', 'legalNav' => 'Informations légales', 'cloud' => 'Plateformes hébergées dans le cloud'];
@@ -31,18 +34,22 @@
   $altHref = $altHref ?? SiteRoutes::url('/', $isEn ? 'fr' : 'en');
 @endphp
 <footer class="dd" style="background: #2d2d2d; color: #FFFFFF; font: 500 15px/1.5 'Montserrat', system-ui, sans-serif">
-  <div style="max-width: 1440px; margin: 0 auto; padding: 48px clamp(16px, 2.4cqi, 40px) 28px; display: flex; flex-direction: column; gap: 32px">
+  <div style="max-width: var(--dd-max, 1440px); margin: 0 auto; padding: 48px clamp(16px, 2.4cqi, 40px) 28px; display: flex; flex-direction: column; gap: 32px">
     <div style="display: flex; flex-wrap: wrap; gap: 32px">
       <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 12px">
-        <a href="{{ $u('/') }}" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none"><span style="width: 34px; height: 34px; border-radius: 10px; background: #FFFFFF; color: #0B4847; display: grid; place-items: center; font-weight: 800; font-size: 14px">DD</span><span style="font-weight: 700; font-size: 17px">Dream Digital</span></a>
+        <a href="{{ $u('/') }}" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; text-decoration: none"><span class="site-logo-mark"><img src="{{ asset('img/brand/logo-dd-icon.svg') }}" alt="" width="26" height="28"></span><span style="display: flex; flex-direction: column; line-height: 1.2"><span style="font-weight: 700; font-size: 17px">Dream Digital</span><span lang="en" style="font-size: 12px; font-weight: 600; color: rgba(255,255,255,0.78)">{{ config('dream-digital.site.tagline.' . $locale) ?: 'We digitize your business' }}</span></span></a>
         <p style="margin: 0; color: rgba(255,255,255,0.78); font-size: 14px">{{ $tx['pitch'] }}</p>
         <address style="font-style: normal; display: flex; flex-direction: column; gap: 4px; font-size: 14px; color: rgba(255,255,255,0.86)">
           <b style="color: #FFFFFF">{{ $company }}</b>
           <span>{{ $addr ?: $tx['addr'] }}</span>
-          @if ($phone)<a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" style="color: #FFFFFF">{{ $phone }}</a>@else<span>{{ $tx['phone'] }}</span>@endif
+          @if ($phone)<a href="tel:{{ preg_replace('/[^+0-9]/', '', $phone) }}" style="color: #FFFFFF">{{ $isEn ? 'Calls' : 'Appels' }} · {{ $phone }}</a>@else<span>{{ $tx['phone'] }}</span>@endif
+          @if ($whatsapp)<a href="{{ $waHref }}" class="site-wa" target="_blank" rel="noopener" style="color: #FFFFFF"><img src="{{ asset('img/brand/whatsapp.svg') }}" alt="" width="18" height="18">WhatsApp · {{ $whatsapp }}</a>@endif
           <a href="mailto:{{ $email }}" style="color: #FFFFFF; text-decoration: underline">{{ $email }}</a>
           <span>{{ $reg ? implode(' · ', $reg) : $tx['rccm'] }}</span>
         </address>
+        <ul aria-label="{{ $isEn ? 'Our offices' : 'Nos bureaux' }}" style="margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 13px; color: rgba(255,255,255,0.86)">
+          @foreach ($offices as [$cc, $fr, $en])<li style="display: inline-flex; align-items: center; gap: 6px"><img class="site-flag" src="{{ asset('img/flags/' . $cc . '.svg') }}" alt="" width="20" height="15" style="width: 20px; height: 15px">{{ $isEn ? $en : $fr }}</li>@endforeach
+        </ul>
       </div>
       <div class="dk" style="flex: 3 1 640px; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 20px">
         @foreach ($cols as $f)
@@ -61,7 +68,7 @@
     </nav>
     <div style="display: flex; flex-wrap: wrap; gap: 10px 24px; justify-content: space-between; font-size: 13px; color: rgba(255,255,255,0.72)">
       <span>© {{ date('Y') }} {{ $company }} · {{ $tx['cloud'] }}</span>
-      <span style="display: flex; gap: 14px"><a href="{{ $isEn ? $altHref : '#' }}" lang="fr" style="color: #FFFFFF">Français</a><a href="{{ $isEn ? '#' : $altHref }}" lang="en" style="color: #FFFFFF">English</a></span>
+      <span style="display: flex; gap: 14px"><a href="{{ $isEn ? $altHref : '#' }}" lang="fr" data-lang-choice="fr" class="site-wa" style="color: #FFFFFF"><img class="site-flag" src="{{ asset('img/flags/fr.svg') }}" alt="" width="20" height="15" style="width: 20px; height: 15px">Français</a><a href="{{ $isEn ? '#' : $altHref }}" lang="en" data-lang-choice="en" class="site-wa" style="color: #FFFFFF"><img class="site-flag" src="{{ asset('img/flags/gb.svg') }}" alt="" width="20" height="15" style="width: 20px; height: 15px">English</a></span>
     </div>
   </div>
 </footer>

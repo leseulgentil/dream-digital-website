@@ -17,7 +17,7 @@
         <div class="card px-sm-6 px-0">
           <div class="card-body">
             <a href="{{ url('/fr') }}" class="adm-auth-brand" aria-label="Dream Digital, retour au site">
-              <span class="adm-auth-mark" aria-hidden="true">DD</span>
+              <span class="adm-auth-mark" aria-hidden="true"><img src="{{ asset('img/brand/logo-dd-icon.svg') }}" alt="" width="24" height="26"></span>
               <span class="adm-auth-name"><b>Dream Digital</b><span>Administration</span></span>
             </a>
 

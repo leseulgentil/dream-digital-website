@@ -30,6 +30,8 @@
   $frUrl = $isEn ? $altHref : $canonical;
   $enUrl = $isEn ? $canonical : $altHref;
   $contentLang = $contentLang ?? $locale;
+  // Admin > Apparence du site : « boxed » (centré, par défaut) ou « full » (pleine largeur).
+  $layoutMode = SiteSettings::get('site.layout_width', 'boxed') === 'full' ? 'full' : 'boxed';
 @endphp
 <!DOCTYPE html>
 <html lang="{{ $contentLang }}">
@@ -73,7 +75,7 @@
     @endforeach
   @endif
 </head>
-<body class="site">
+<body class="site site--{{ $layoutMode }}" data-locale="{{ $locale }}" data-flag-base="{{ asset('img/flags') }}/">
   <a class="site-skip" href="#contenu">{{ $isEn ? 'Skip to content' : 'Aller au contenu' }}</a>
   @include('site.partials.header', ['locale' => $locale, 'current' => $current ?? '', 'altHref' => $altHref])
 

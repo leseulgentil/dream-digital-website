@@ -51,6 +51,8 @@ class LaunchReadinessCommandTest extends TestCase
             'public_phone' => null,
             'whatsapp_number' => null,
         ]);
+        // Sans repli sur les coordonnées du siège (config/dream-digital/site.php).
+        config(['dream-digital.site.contact.phone' => null, 'dream-digital.site.contact.whatsapp' => null]);
 
         $exitCode = Artisan::call('dd:launch-check', ['--testing' => true]);
         $output = Artisan::output();
@@ -230,6 +232,7 @@ class LaunchReadinessCommandTest extends TestCase
             'cd' => ['city' => 'Kinshasa', 'country' => 'RDC', 'lat' => '-4.3250', 'lng' => '15.3222'],
             'ci' => ['city' => 'Abidjan', 'country' => 'Cote d Ivoire', 'lat' => '5.3599', 'lng' => '-4.0083'],
             'cg' => ['city' => 'Brazzaville', 'country' => 'Congo', 'lat' => '-4.2634', 'lng' => '15.2429'],
+            'ke' => ['city' => 'Nairobi', 'country' => 'Kenya', 'lat' => '-1.2864', 'lng' => '36.8172'],
         ] as $countryCode => $entity) {
             CompanyProfile::create([
                 'country_code' => $countryCode,

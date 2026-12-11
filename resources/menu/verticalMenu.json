@@ -18,7 +18,10 @@
       "name": "Boîte de réception",
       "icon": "dd-menu-icon icon-base bx bx-envelope",
       "slug": "admin.inbox",
-      "permission": ["contact_leads.view", "data_deletion.manage"],
+      "permission": [
+        "contact_leads.view",
+        "data_deletion.manage"
+      ],
       "svg": "mail",
       "count": "pending"
     },
@@ -73,6 +76,14 @@
       "slug": "admin.navigation",
       "permission": "navigation.manage",
       "svg": "list"
+    },
+    {
+      "url": "admin/site-appearance",
+      "name": "Apparence du site",
+      "icon": "dd-menu-icon icon-base bx bx-layout",
+      "slug": "admin.site-appearance",
+      "permission": "navigation.manage",
+      "svg": "layers"
     },
     {
       "url": "admin/media",

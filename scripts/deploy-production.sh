@@ -24,6 +24,11 @@ esac
 
 cd "$APP_DIR"
 
+if ! php -r 'exit(version_compare(PHP_VERSION, "8.4.0", ">=") ? 0 : 1);'; then
+  echo "PHP 8.4 or newer is required, found $(php -r 'echo PHP_VERSION;')." >&2
+  exit 1
+fi
+
 php artisan down --retry=60 || true
 restore_app() {
   php artisan up || true

@@ -30,19 +30,47 @@ jobs:
     environment: production
 
     steps:
+      - name: Check required secrets
+        env:
+          DD_PROD_HOST: ${{ secrets.DD_PROD_HOST }}
+          DD_PROD_USER: ${{ secrets.DD_PROD_USER }}
+          DD_PROD_SSH_KEY: ${{ secrets.DD_PROD_SSH_KEY }}
+          DD_PROD_APP_DIR: ${{ secrets.DD_PROD_APP_DIR }}
+        run: |
+          missing=0
+          for name in DD_PROD_HOST DD_PROD_USER DD_PROD_SSH_KEY DD_PROD_APP_DIR; do
+            if [ -z "${!name}" ]; then
+              echo "::error title=Missing secret::$name is not set. Add it under Settings > Environments > production (or Settings > Secrets and variables > Actions)."
+              missing=1
+            fi
+          done
+          if [ "$missing" -ne 0 ]; then
+            echo "One or more deployment secrets are missing; nothing was sent to the server." >&2
+            exit 1
+          fi
+          echo "All required deployment secrets are present (DD_PROD_PORT is optional, default 22)."
+
       - name: Remote preflight or deploy
-        uses: appleboy/ssh-action@v1.0.3
+        uses: appleboy/ssh-action@v1.2.5
         with:
           host: ${{ secrets.DD_PROD_HOST }}
           username: ${{ secrets.DD_PROD_USER }}
           key: ${{ secrets.DD_PROD_SSH_KEY }}
           port: ${{ secrets.DD_PROD_PORT || 22 }}
+          command_timeout: 20m
           script: |
             set -e
-            cd "${{ secrets.DD_PROD_APP_DIR }}"
-            git fetch origin "${{ inputs.branch }}"
-            git checkout "${{ inputs.branch }}"
-            git pull --ff-only origin "${{ inputs.branch }}"
+            APP_DIR="${{ secrets.DD_PROD_APP_DIR }}"
+            BRANCH="${{ inputs.branch }}"
+            if [ -z "$APP_DIR" ] || [ ! -d "$APP_DIR" ]; then
+              echo "DD_PROD_APP_DIR ($APP_DIR) does not exist on the server." >&2
+              exit 1
+            fi
+            echo "PHP on server: $(php -r 'echo PHP_VERSION;')"
+            if ! php -r 'exit(version_compare(PHP_VERSION, "8.4.0", ">=") ? 0 : 1);'; then
+              echo "PHP 8.4 or newer is required (composer.json requires ^8.4). Upgrade PHP CLI and PHP-FPM on the server first." >&2
+              exit 1
+            fi
             case "${{ inputs.deploy_mode }}" in
               public)
                 LAUNCH_CHECK_ARGS="--public"
@@ -55,12 +83,23 @@ jobs:
                 exit 1
                 ;;
             esac
+            cd "$APP_DIR"
             if [ "${{ inputs.dry_run }}" = "true" ]; then
+              # Dry run: build and check the branch in a throwaway worktree so the
+              # live site (code, vendor/, public/build) is never modified.
+              git fetch origin "$BRANCH"
+              DRY_DIR="$(mktemp -d)"
+              cleanup() { git -C "$APP_DIR" worktree remove --force "$DRY_DIR" 2>/dev/null || rm -rf "$DRY_DIR"; }
+              trap cleanup EXIT
+              git worktree add --detach "$DRY_DIR" "origin/$BRANCH"
+              ln -s "$APP_DIR/.env" "$DRY_DIR/.env"
+              cd "$DRY_DIR"
               composer install --no-dev --prefer-dist --no-interaction --optimize-autoloader
               npm ci
               npm run build
               php artisan migrate:status
               php artisan dd:launch-check "$LAUNCH_CHECK_ARGS"
+              echo "Dry run OK: branch $BRANCH builds and passes launch checks. Nothing was deployed."
             else
-              DD_DEPLOY_MODE="${{ inputs.deploy_mode }}" APP_DIR="${{ secrets.DD_PROD_APP_DIR }}" BRANCH="${{ inputs.branch }}" bash scripts/deploy-production.sh
+              DD_DEPLOY_MODE="${{ inputs.deploy_mode }}" APP_DIR="$APP_DIR" BRANCH="$BRANCH" bash scripts/deploy-production.sh
             fi

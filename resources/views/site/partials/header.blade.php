@@ -9,9 +9,9 @@
 
   $isEn = $locale === 'en';
   $tx = $isEn
-    ? ['home' => 'Dream Digital — home', 'tag' => 'Telecoms', 'nav' => 'Main navigation', 'search' => 'Search', 'langAria' => 'Language: English. Switch to French', 'langTitle' => 'Version française', 'langCode' => 'EN',
+    ? ['home' => 'Dream Digital — home', 'tag' => config('dream-digital.site.tagline.en') ?: 'We digitize your business', 'nav' => 'Main navigation', 'search' => 'Search', 'langAria' => 'Language: English. Choose the language', 'langCode' => 'EN',
        'client' => 'Customer area', 'expert' => 'Talk to an expert', 'openMenu' => 'Open the menu', 'closeMenu' => 'Close the menu', 'sub' => 'Submenu', 'back' => 'Back', 'menu' => 'Menu', 'all' => 'All:', 'more' => 'See the page']
-    : ['home' => 'Dream Digital — accueil', 'tag' => 'Télécoms', 'nav' => 'Navigation principale', 'search' => 'Rechercher', 'langAria' => 'Langue : français. Passer en anglais', 'langTitle' => 'English version', 'langCode' => 'FR',
+    : ['home' => 'Dream Digital — accueil', 'tag' => config('dream-digital.site.tagline.en') ?: 'We digitize your business', 'nav' => 'Navigation principale', 'search' => 'Rechercher', 'langAria' => 'Langue : français. Choisir la langue', 'langCode' => 'FR',
        'client' => 'Espace client', 'expert' => 'Parler à un expert', 'openMenu' => 'Ouvrir le menu', 'closeMenu' => 'Fermer le menu', 'sub' => 'Sous-menu', 'back' => 'Retour', 'menu' => 'Menu', 'all' => 'Tout :', 'more' => 'Voir la page'];
   $entries = SiteMenu::forHeader($locale, $current ?? '');
   $homeHref = SiteRoutes::url('/', $locale);
@@ -32,10 +32,10 @@
 @endphp
 <div class="dd site-header" data-site-header style="position: sticky; top: 0; z-index: 50; color: #2d2d2d; font: 500 15px/1.5 'Montserrat', system-ui, sans-serif">
 <header style="position: relative; z-index: 50; background: #0B4847; color: #FFFFFF">
-  <div style="max-width: 1440px; margin: 0 auto; height: 64px; padding: 0 clamp(16px, 2cqi, 28px); display: flex; align-items: center; gap: 12px">
+  <div style="max-width: var(--dd-max, 1440px); margin: 0 auto; height: 64px; padding: 0 clamp(16px, 2cqi, 28px); display: flex; align-items: center; gap: 12px">
     <a href="{{ $homeHref }}" aria-label="{{ $tx['home'] }}" style="display: flex; align-items: center; gap: 10px; color: #FFFFFF; flex-shrink: 0; text-decoration: none">
-      <span style="width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; color: #0B4847; display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: -0.02em">DD</span>
-      <span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-weight: 700; font-size: 16px">Dream Digital</span><span style="font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .78">{{ $tx['tag'] }}</span></span>
+      <span class="site-logo-mark"><img src="{{ asset('img/brand/logo-dd-icon.svg') }}" alt="" width="26" height="28"></span>
+      <span style="display: flex; flex-direction: column; line-height: 1.15"><span style="font-weight: 700; font-size: 16px">Dream Digital</span><span lang="en" style="font-size: 11px; font-weight: 600; letter-spacing: .02em; opacity: .82; white-space: nowrap">{{ $tx['tag'] }}</span></span>
     </a>
     <nav class="dk" aria-label="{{ $tx['nav'] }}" style="display: flex; align-items: center; gap: 0; flex: 1; min-width: 0; height: 64px">
       @foreach ($entries as $n)
@@ -48,7 +48,7 @@
     </nav>
     <div class="dk" style="display: flex; align-items: center; gap: 8px; flex-shrink: 0">
       <a href="{{ $searchHref }}" aria-label="{{ $tx['search'] }}" class="site-hbtn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></a>
-      <a href="{{ $altHref }}" hreflang="{{ $isEn ? 'fr' : 'en' }}" aria-label="{{ $tx['langAria'] }}" title="{{ $tx['langTitle'] }}" class="site-hbtn" style="font-weight: 700; gap: 5px"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M3 12h18M12 3c3.5 3.5 3.5 14.5 0 18M12 3c-3.5 3.5-3.5 14.5 0 18"></path></svg>{{ $tx['langCode'] }}</a>
+      @include('site.partials.lang-switch', ['locale' => $locale, 'frHref' => $frHref, 'enHref' => $enHref, 'aria' => $tx['langAria'], 'code' => $tx['langCode']])
       @if ($clientUrl)
         <a href="{{ $clientUrl }}" aria-label="{{ $tx['client'] }}" title="{{ $tx['client'] }}" class="site-hbtn" style="width: 40px; padding: 0; justify-content: center" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg></a>
       @endif
@@ -68,7 +68,7 @@
       $fd = $itemData($n, $n['cats'][0], $first);
     @endphp
     <div class="dk fade site-mega" id="mega-{{ $n['id'] }}" data-mega-panel="{{ $n['id'] }}" role="region" aria-label="{{ $tx['sub'] }} {{ $n['label'] }}" hidden style="position: absolute; left: 0; right: 0; top: 64px; z-index: 60; padding: 12px clamp(16px, 2cqi, 28px) 20px; color: #2d2d2d">
-      <div style="max-width: 1384px; margin: 0 auto; display: flex">
+      <div style="max-width: var(--dd-max-inner, 1384px); margin: 0 auto; display: flex">
       <div style="border-radius: 18px; overflow: hidden; background: #FFFFFF; border: 1px solid #e6e6e6; box-shadow: 0 30px 80px rgba(20,20,20,0.22); width: min({{ (int) $n['w'] }}px, 100%); {{ $n['off'] < 0 ? 'margin-left: auto' : 'margin-left: ' . (int) $n['off'] . 'px' }}">
         <div style="display: grid; grid-template-columns: repeat({{ count($n['cols']) }}, minmax(0, 1fr)) 340px">
           @foreach ($n['cols'] as $sections)
@@ -81,7 +81,7 @@
                     @if ($x['plain'])<span style="width: 32px; height: 32px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; {{ $x['tileSt'] }}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $x['icon'] }}"></path></svg></span>@endif
                     @if ($x['isDialo'])<span style="width: 32px; height: 32px; border-radius: 9px; background: #1E3A8A; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; flex-shrink: 0">D</span>@endif
                     @if ($x['isEsim'])<img src="{{ $esimMark }}" alt="" width="32" height="32" style="width: 32px; height: 32px; border-radius: 9px; border: 1px solid #e6e6e6; flex-shrink: 0">@endif
-                    @if ($x['isOffice'])<span style="width: 34px; height: 34px; border-radius: 10px; background: #E2E9E9; color: #083433; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex-shrink: 0">{{ $x['code'] }}</span>@endif
+                    @if ($x['isOffice'])<img class="site-flag site-flag--lg" src="{{ asset('img/flags/' . strtolower($x['code']) . '.svg') }}" alt="" width="34" height="25">@endif
                     <span style="display: flex; flex-direction: column; min-width: 0"><b style="font-size: 14px">{{ $x['t'] }}</b><span style="font-size: 12.5px; color: #6e6e6e; line-height: 1.35">{{ $x['d'] }}</span></span>
                   </a>
                 @endforeach
@@ -124,7 +124,7 @@
       @if ($clientUrl)
         <a href="{{ $clientUrl }}" rel="noopener" style="min-height: 46px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 10px; border: 1px solid #d0d0d0; background: #FFFFFF; color: #2d2d2d; font-weight: 700; text-decoration: none">{{ $tx['client'] }}</a>
       @endif
-      <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #d0d0d0; border-radius: 10px; overflow: hidden; background: #FFFFFF"><a href="{{ $frHref }}" lang="fr" style="min-height: 44px; display: grid; place-items: center; font-weight: 700; text-decoration: none; {{ $isEn ? 'background: #FFFFFF; color: #6e6e6e' : 'background: #0B4847; color: #FFFFFF' }}" @if (! $isEn) aria-current="true" @endif>Français</a><a href="{{ $enHref }}" lang="en" style="min-height: 44px; display: grid; place-items: center; border-left: 1px solid #d0d0d0; font-weight: 700; text-decoration: none; {{ $isEn ? 'background: #0B4847; color: #FFFFFF' : 'background: #FFFFFF; color: #6e6e6e' }}" @if ($isEn) aria-current="true" @endif>English</a></div>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #d0d0d0; border-radius: 10px; overflow: hidden; background: #FFFFFF"><a href="{{ $frHref }}" lang="fr" data-lang-choice="fr" style="min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 700; text-decoration: none; {{ $isEn ? 'background: #FFFFFF; color: #6e6e6e' : 'background: #0B4847; color: #FFFFFF' }}" @if (! $isEn) aria-current="true" @endif><img class="site-flag" src="{{ asset('img/flags/fr.svg') }}" alt="" width="24" height="18">Français</a><a href="{{ $enHref }}" lang="en" data-lang-choice="en" style="min-height: 44px; display: flex; align-items: center; justify-content: center; gap: 8px; border-left: 1px solid #d0d0d0; font-weight: 700; text-decoration: none; {{ $isEn ? 'background: #0B4847; color: #FFFFFF' : 'background: #FFFFFF; color: #6e6e6e' }}" @if ($isEn) aria-current="true" @endif><img class="site-flag" src="{{ asset('img/flags/gb.svg') }}" alt="" width="24" height="18">English</a></div>
     </div>
     @foreach ($entries as $n)
       @continue (! $n['hasDD'])
@@ -138,7 +138,7 @@
                 @if ($x['plain'])<span style="width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; flex-shrink: 0; {{ $x['tileSt'] }}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $x['icon'] }}"></path></svg></span>@endif
                 @if ($x['isDialo'])<span style="width: 30px; height: 30px; border-radius: 9px; background: #1E3A8A; color: #FFFFFF; display: grid; place-items: center; font-weight: 800; flex-shrink: 0">D</span>@endif
                 @if ($x['isEsim'])<img src="{{ $esimMark }}" alt="" width="30" height="30" style="width: 30px; height: 30px; border-radius: 9px; border: 1px solid #e6e6e6; flex-shrink: 0">@endif
-                @if ($x['isOffice'])<span style="width: 30px; height: 30px; border-radius: 9px; background: #E2E9E9; color: #083433; display: grid; place-items: center; font-size: 11px; font-weight: 800; flex-shrink: 0">{{ $x['code'] }}</span>@endif
+                @if ($x['isOffice'])<img class="site-flag" src="{{ asset('img/flags/' . strtolower($x['code']) . '.svg') }}" alt="" width="30" height="22" style="width: 30px; height: 22px">@endif
                 <span style="flex: 1; display: flex; flex-direction: column"><b style="font-size: 14.5px">{{ $x['t'] }}</b><span style="font-size: 12.5px; color: #6e6e6e">{{ $x['d'] }}</span></span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#767676" stroke-width="2" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
               </button>

@@ -136,3 +136,18 @@ Image (`POST admin.pages.generate-image`, `prompt`, `alt`, `format` = `landscape
   Le gabarit (`_meta.template`) reste celui de la maquette ; la fiche SEO remplit `_meta` (seo_title, description, keywords, image, noindex).
 - **Menu principal** : page `/_menu` (français), `content_blocks.menu` = forme de `resources/site/menu.json`, lue par `SiteMenu` ; demande aussi `navigation.manage`.
 - **Accueil** : éditable dès que le fil front aura déplacé ses textes dans `resources/site/content/{fr,en}/index.json` (en cours).
+
+## 8. Corrections après la mise en ligne (fix/post-launch-corrections, 11/12/2026)
+
+- **Largeur du site** : Admin > Apparence du site (`admin.site-appearance.*`, permission `navigation.manage`), réglage `site.layout_width` (`boxed` par défaut, ou `full`).
+  Le layout pose `body.site--boxed` / `body.site--full` ; les gabarits utilisent `max-width: var(--dd-max, 1440px)` (et `--dd-max-inner` pour le méga-menu).
+- **Logos** : marque officielle `public/img/brand/logo-dd-icon.svg` dans l'en-tête, le pied de page, l'accueil et l'admin (plus de pastille « DD »). Slogan `config('dream-digital.site.tagline')` = « We digitize your business ».
+- **WhatsApp** : `public/img/brand/whatsapp.svg` (logo officiel, Simple Icons CC0) ; l'icône `wa` de `icons.json` est le même tracé, rendu plein et vert par `site.css` (`path[d^="M17.472 14.382"]`).
+- **Langue** : sélecteur à drapeaux (`site/partials/lang-switch.blade.php`, drapeaux `public/img/flags`, flag-icons MIT). Le choix est gardé un an dans le cookie non chiffré `dd_locale`.
+  `GeoDetectController` (« / ») : cookie, puis `Accept-Language`, puis pays IP donné par le proxy/CDN (`CF-IPCountry`, `CloudFront-Viewer-Country`, `X-Country-Code`, `GEOIP_COUNTRY_CODE`), sinon français.
+  Sans Cloudflare ni module GeoIP devant le site, l'étape IP ne s'applique pas.
+- **Identité et contacts** : RCCM CD/KNG/RCCM/18-B-00794, Id. nat. 01-83-N33616M, SARLU au capital de 810 000 CDF, siège 10-12, Avenue Mutombo Katshi, Gombe, Kinshasa,
+  appels +243 903 047 481, WhatsApp +243 903 900 947. Valeurs par défaut dans `config/dream-digital/site.php` ; la fiche RDC de « Coordonnées par pays » les remplace si elle est remplie
+  (un champ vide n'efface plus la valeur). Migration `2026_12_11_000001` : remplit seulement les champs vides de la fiche RDC, ajoute le Kenya, et remplace les anciens textes
+  « à valider » des pages publiées (sections `legal` et `site`) sans toucher un texte réécrit dans l'admin.
+- **Bureaux** : drapeaux partout (méga-menu, page Contact, pied de page) ; l'adresse, la ville, le téléphone et la carte ne s'affichent que pour un bureau dont l'adresse est remplie dans l'admin (aujourd'hui la RDC).

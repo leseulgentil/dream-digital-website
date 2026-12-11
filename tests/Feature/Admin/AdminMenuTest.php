@@ -74,6 +74,7 @@ class AdminMenuTest extends TestCase
             'Pages du site',
             'Blog et ressources',
             'Menu du site',
+            'Apparence du site',
             'Médias',
             'Images du site',
             'Référencement',

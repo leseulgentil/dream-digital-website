@@ -118,3 +118,34 @@ body.site.is-locked { overflow: hidden; }
 
 /* Un élément masqué l'emporte toujours sur les classes d'affichage responsive (.mb, .dk…). */
 .dd [hidden], .dd[hidden], [hidden] { display: none !important; }
+
+/* ---------- Largeur du site (Admin > Apparence du site) ----------
+ * « boxed » : contenu centré, 1440 px au plus (valeur par défaut) ;
+ * « full » : pleine largeur de l'écran, avec les mêmes marges intérieures. */
+body.site { --dd-max: 1440px; --dd-max-inner: 1384px; }
+body.site.site--full { --dd-max: 100%; --dd-max-inner: 100%; }
+
+/* ---------- Logo WhatsApp officiel ----------
+ * L'icône « wa » (icons.json) est le logo WhatsApp : il est plein et vert,
+ * même dans les gabarits qui dessinent les icônes au trait. */
+.dd path[d^="M17.472 14.382"] { fill: #25D366; stroke: none; }
+/* Pastille blanche derrière le logo, quelle que soit la couleur de la tuile. */
+.dd span:has(> svg > path[d^="M17.472 14.382"]) { background: #FFFFFF !important; box-shadow: 0 0 0 1px rgba(0, 0, 0, .08); }
+.site-wa { display: inline-flex; align-items: center; gap: 6px; }
+.site-wa img { width: 18px; height: 18px; flex-shrink: 0; }
+
+/* ---------- Drapeaux ---------- */
+.site-flag { display: inline-block; width: 24px; height: 18px; border-radius: 3px; object-fit: cover; box-shadow: 0 0 0 1px rgba(0, 0, 0, .12); flex-shrink: 0; }
+.site-flag--lg { width: 34px; height: 25px; border-radius: 4px; }
+
+/* ---------- Logo Dream Digital ---------- */
+.site-logo-mark { width: 36px; height: 36px; border-radius: 10px; background: #FFFFFF; display: grid; place-items: center; flex-shrink: 0; }
+.site-logo-mark img { width: 26px; height: 28px; display: block; }
+
+/* ---------- Sélecteur de langue ---------- */
+.site-lang { position: relative; }
+.site-lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 70; min-width: 190px; padding: 6px; border-radius: 12px; background: #FFFFFF; border: 1px solid var(--dd-line); box-shadow: 0 20px 50px rgba(20, 20, 20, .2); display: flex; flex-direction: column; gap: 2px; }
+.site-lang-menu a { min-height: 40px; padding: 0 10px; display: flex; align-items: center; gap: 10px; border-radius: 8px; color: var(--dd-ink) !important; font-size: 14px; font-weight: 600; text-decoration: none !important; }
+.site-lang-menu a:hover, .site-lang-menu a:focus-visible { background: var(--dd-soft); }
+.site-lang-menu a[aria-current="true"] { background: var(--dd-soft); color: var(--dd-accent-dark) !important; }
+.site-lang-menu a[aria-current="true"]::after { content: "✓"; margin-left: auto; font-weight: 800; }

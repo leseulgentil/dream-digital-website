@@ -417,9 +417,14 @@ class SitePageController extends Controller
             $map = ($p->latitude !== null && $p->longitude !== null && $p->latitude !== '' && $p->longitude !== '')
                 ? 'https://www.google.com/maps?q='.trim((string) $p->latitude).','.trim((string) $p->longitude) : null;
 
+            // Hors RDC, seuls le pays et son drapeau sont affichés tant que l'admin
+            // n'a pas renseigné d'adresse pour ce bureau.
+            $hasAddress = filled($p->address_line);
+
             return [
-                $o[0], $o[1], $p->country_label ?: $o[2], $p->city ?: $o[3], $p->address_line ?: $o[4],
-                $p->public_phone ?: $o[5], $p->email_sales ?: $o[6], $p->support_hours ?: $o[7], 'map' => $map,
+                $o[0], $o[1], $o[2], $hasAddress ? ($p->city ?: $o[3]) : $o[3], $p->address_line ?: $o[4],
+                $hasAddress ? ($p->public_phone ?: $o[5]) : $o[5], $p->email_sales ?: $o[6], $p->support_hours ?: $o[7],
+                'map' => $hasAddress ? $map : null, 'wa' => $hasAddress ? ($p->whatsapp_number ?: '') : '',
             ];
         }, $data['offices'] ?? []);
 

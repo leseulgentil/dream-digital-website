@@ -26,7 +26,7 @@ $admCounts = rescue(fn () => auth()->check() ? app(\App\Services\Inbox\Inbox::cl
   @if (!isset($navbarFull))
   <div class="dd-app-brand demo adm-brand">
     <a href="{{ route('admin.dashboard') }}" class="dd-app-brand-link">
-      <span class="adm-brand-mark" aria-hidden="true">DD</span>
+      <span class="adm-brand-mark" aria-hidden="true"><img src="{{ asset('img/brand/logo-dd-icon.svg') }}" alt="" width="22" height="24"></span>
       <span class="adm-brand-text"><b>Dream Digital</b><span>Administration</span></span>
     </a>
 

@@ -49,8 +49,8 @@ return [
                 [
                     'heading' => ['fr' => 'Editeur du site', 'en' => 'Publisher'],
                     'body'    => [
-                        'fr' => "Dream Digital -- operateur telecom CPaaS / ITSP.\nSiege social principal : Kinshasa, Republique Democratique du Congo.\nBureaux operationnels : Abidjan (Cote d'Ivoire), Brazzaville (Republique du Congo).\nContact commercial : sales@dream-digital.info\n\nForme juridique et numero d'immatriculation a completer apres constitution juridique formelle de la societe.",
-                        'en' => "Dream Digital -- CPaaS / ITSP telecom operator.\nMain registered office: Kinshasa, Democratic Republic of the Congo.\nOperational offices: Abidjan (Cote d'Ivoire), Brazzaville (Republic of the Congo).\nCommercial contact: sales@dream-digital.info\n\nLegal form and company registration number to be added after formal incorporation.",
+                        'fr' => "DREAM DIGITAL SARLU -- operateur telecom CPaaS / ITSP.\nSociete a responsabilite limitee unipersonnelle (SARLU) au capital de 810 000 CDF.\nSiege social : 10-12, Avenue Mutombo Katshi, Gombe, Kinshasa, Republique Democratique du Congo.\nRCCM : CD/KNG/RCCM/18-B-00794 · Id. nat. : 01-83-N33616M\nAppels : +243 903 047 481 · WhatsApp : +243 903 900 947\nContact commercial : sales@dream-digital.info\nEquipes au Congo, en Cote d'Ivoire et au Kenya.",
+                        'en' => "DREAM DIGITAL SARLU -- CPaaS / ITSP telecom operator.\nSingle-member limited liability company (SARLU) with a share capital of CDF 810,000.\nRegistered office: 10-12, Avenue Mutombo Katshi, Gombe, Kinshasa, Democratic Republic of the Congo.\nCompany reg. (RCCM): CD/KNG/RCCM/18-B-00794 · Nat. ID: 01-83-N33616M\nCalls: +243 903 047 481 · WhatsApp: +243 903 900 947\nCommercial contact: sales@dream-digital.info\nTeams in Congo, Cote d'Ivoire and Kenya.",
                     ],
                 ],
                 [

@@ -747,16 +747,32 @@
      },
      {
       "t": "Nous appeler",
-      "d": "[numéro à valider]",
+      "d": "+243 903 047 481",
       "i": "phone",
       "c": "#0b8b6b",
-      "href": "tel:",
+      "href": "tel:+243903047481",
       "b": [
-       "Téléphone"
+       "Appels"
       ],
       "k": [
        "Équipe commerciale",
-       "Horaires à valider",
+       "Support",
+       "FR · EN"
+      ],
+      "brand": ""
+     },
+     {
+      "t": "WhatsApp",
+      "d": "+243 903 900 947",
+      "i": "wa",
+      "c": "#25D366",
+      "href": "https://wa.me/243903900947",
+      "b": [
+       "WhatsApp"
+      ],
+      "k": [
+       "Réponse rapide",
+       "Équipe commerciale",
        "FR · EN"
       ],
       "brand": ""
@@ -770,7 +786,7 @@
     "items": [
      {
       "t": "RDC",
-      "d": "Kinshasa · [adresse à valider]",
+      "d": "10-12, Av. Mutombo Katshi, Gombe, Kinshasa",
       "i": "CD",
       "c": "#0B4847",
       "href": "/contact#rdc",
@@ -780,7 +796,7 @@
      },
      {
       "t": "Congo",
-      "d": "[ville et adresse à valider]",
+      "d": "Équipe locale",
       "i": "CG",
       "c": "#0B4847",
       "href": "/contact#congo",
@@ -790,7 +806,7 @@
      },
      {
       "t": "Côte d’Ivoire",
-      "d": "[ville et adresse à valider]",
+      "d": "Équipe locale",
       "i": "CI",
       "c": "#0B4847",
       "href": "/contact#cote-divoire",
@@ -800,7 +816,7 @@
      },
      {
       "t": "Kenya",
-      "d": "[ville et adresse à valider]",
+      "d": "Équipe locale",
       "i": "KE",
       "c": "#0B4847",
       "href": "/contact#kenya",

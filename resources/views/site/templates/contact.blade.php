@@ -1,6 +1,6 @@
 {{-- Généré depuis la maquette TplContact.dc.html puis adapté. --}}
 <div class="dd" style="color: #2d2d2d; font: 500 15px/1.55 'Montserrat', system-ui, sans-serif">
-<main id="contenu" style="max-width: 1440px; margin: 0 auto; padding: clamp(14px, 1.8cqi, 24px) clamp(12px, 2cqi, 28px) clamp(28px, 3cqi, 44px); display: flex; flex-direction: column; gap: clamp(14px, 1.6cqi, 20px)">
+<main id="contenu" style="max-width: var(--dd-max, 1440px); margin: 0 auto; padding: clamp(14px, 1.8cqi, 24px) clamp(12px, 2cqi, 28px) clamp(28px, 3cqi, 44px); display: flex; flex-direction: column; gap: clamp(14px, 1.6cqi, 20px)">
 <nav aria-label="{{ $t['crumbs'] ?? '' }}" style="font-size: 13px; color: #6e6e6e; display: flex; flex-wrap: wrap; gap: 6px; align-items: center">
   @foreach (($crumbs ?? []) as $l_c)@if (!empty($l_c['link']))<a href="{{ $l_c['href'] ?? '' }}" style="color: #6e6e6e">{{ $l_c['label'] ?? '' }}</a><span aria-hidden="true">›</span>@endif @if (!empty($l_c['last']))<b aria-current="page" style="color: #2d2d2d">{{ $l_c['label'] ?? '' }}</b>@endif @endforeach
 </nav>
@@ -28,12 +28,13 @@
 
 <section style="display: flex; flex-direction: column; gap: 12px"><div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px"><span style="font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #0B4847">{{ $officesHead['eyebrow'] ?? '' }}</span><h2 style="margin: 0; font-size: clamp(22px, 2.3cqi, 30px); font-weight: 800; line-height: 1.15; letter-spacing: -0.015em">{{ $officesHead['title'] ?? '' }}</h2>@if (!empty($officesHead['hasLead']))<p style="margin: 0; color: #6e6e6e; max-width: 820px">{{ $officesHead['lead'] ?? '' }}</p>@endif</div>
   <div class="g4">@foreach (($offices ?? []) as $l_o)<article id="{{ $l_o['id'] ?? '' }}" style="border-radius: 16px; background: #FFFFFF; border: 1px solid #e6e6e6; overflow: hidden; display: flex; flex-direction: column; scroll-margin-top: 80px">
-    <div style="background: #0B4847; color: #FFFFFF; padding: 16px; display: flex; gap: 12px; align-items: center"><span style="width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); display: grid; place-items: center; font-weight: 800">{{ $l_o['code'] ?? '' }}</span><span><b style="font-size: 17px">{{ $l_o['country'] ?? '' }}</b><br><span style="font-size: 13px; opacity: .85">{{ $l_o['city'] ?? '' }}</span></span></div>
+    <div style="background: #0B4847; color: #FFFFFF; padding: 16px; display: flex; gap: 12px; align-items: center"><img class="site-flag site-flag--lg" src="{{ asset('img/flags/' . strtolower($l_o['code'] ?? 'cd') . '.svg') }}" alt="" width="34" height="25"><span><b style="font-size: 17px">{{ $l_o['country'] ?? '' }}</b>@if (!empty($l_o['city']))<br><span style="font-size: 13px; opacity: .85">{{ $l_o['city'] }}</span>@endif</span></div>
     <dl style="margin: 0; padding: 16px; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 12px; font-size: 14px">
-      <dt style="color: #6e6e6e">{{ $p['lblAddr'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">{{ $l_o['addr'] ?? '' }}</dd>
-      <dt style="color: #6e6e6e">{{ $p['lblTel'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">@if (!empty($l_o['telHref']))<a href="{{ $l_o['telHref'] }}">{{ $l_o['tel'] }}</a>@else{{ $l_o['tel'] ?? '' }}@endif</dd>
-      <dt style="color: #6e6e6e">{{ $p['lblMail'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600; overflow-wrap: anywhere">{{ $l_o['mail'] ?? '' }}</dd>
-      <dt style="color: #6e6e6e">{{ $p['lblHours'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">{{ $l_o['hours'] ?? '' }}</dd>
+      @if (!empty($l_o['addr']))<dt style="color: #6e6e6e">{{ $p['lblAddr'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">{{ $l_o['addr'] }}</dd>@endif
+      @if (!empty($l_o['tel']))<dt style="color: #6e6e6e">{{ $p['lblTel'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">@if (!empty($l_o['telHref']))<a href="{{ $l_o['telHref'] }}">{{ $l_o['tel'] }}</a>@else{{ $l_o['tel'] }}@endif</dd>@endif
+      @if (!empty($l_o['wa']))<dt style="color: #6e6e6e">WhatsApp</dt><dd style="margin: 0; font-weight: 600"><a href="{{ $l_o['waHref'] }}" class="site-wa" target="_blank" rel="noopener"><img src="{{ asset('img/brand/whatsapp.svg') }}" alt="" width="18" height="18">{{ $l_o['wa'] }}</a></dd>@endif
+      @if (!empty($l_o['mail']))<dt style="color: #6e6e6e">{{ $p['lblMail'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600; overflow-wrap: anywhere"><a href="mailto:{{ $l_o['mail'] }}">{{ $l_o['mail'] }}</a></dd>@endif
+      @if (!empty($l_o['hours']))<dt style="color: #6e6e6e">{{ $p['lblHours'] ?? '' }}</dt><dd style="margin: 0; font-weight: 600">{{ $l_o['hours'] }}</dd>@endif
     </dl>
     @if (!empty($l_o['map']))<a href="{{ $l_o['map'] }}" target="_blank" rel="noopener" style="margin: auto 16px 16px; min-height: 40px; display: inline-flex; align-items: center; gap: 6px; font-weight: 700"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11zM12 12.5a2.5 2.5 0 1 0 0-5a2.5 2.5 0 0 0 0 5"></path></svg>{{ $locale === 'en' ? 'Open in Maps' : 'Voir sur la carte' }}</a>@endif
   </article>@endforeach</div>

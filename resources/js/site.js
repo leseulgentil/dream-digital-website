@@ -23,6 +23,8 @@ function setPressed(btn, on) {
   applyStyle(btn, on ? btn.dataset.stOn : btn.dataset.stOff);
 }
 
+const flagBase = () => document.body?.dataset.flagBase || '/img/flags/';
+
 /* ---------- Fiche d'aperçu (méga-menu et menu mobile) ---------- */
 function fillPreview(root, d) {
   if (!root || !d) return;
@@ -37,7 +39,8 @@ function fillPreview(root, d) {
   set('[data-preview-icon-wrap]', el => (el.hidden = !!d.office));
   set('[data-preview-office]', el => {
     el.hidden = !d.office;
-    el.textContent = d.office || '';
+    const flag = el.querySelector('[data-preview-flag]');
+    if (flag && d.office) flag.src = `${flagBase()}${String(d.office).toLowerCase()}.svg`;
   });
   set('[data-preview-badges]', el => {
     el.replaceChildren(
@@ -349,6 +352,49 @@ function initPrint() {
   $$('[data-print]').forEach(b => b.addEventListener('click', () => window.print()));
 }
 
+/* ---------- Sélecteur de langue ----------
+ * Liste déroulante avec drapeaux ; le choix est mémorisé un an dans le cookie
+ * dd_locale (préférence de langue, nécessaire au fonctionnement du site),
+ * relu par le serveur sur « / » avant la détection navigateur puis pays. */
+function rememberLocale(locale) {
+  if (!['fr', 'en'].includes(locale)) return;
+  const secure = location.protocol === 'https:' ? '; Secure' : '';
+  document.cookie = `dd_locale=${locale}; Max-Age=${60 * 60 * 24 * 365}; Path=/; SameSite=Lax${secure}`;
+}
+
+function initLangSwitch() {
+  $$('[data-lang-choice]').forEach(a => a.addEventListener('click', () => rememberLocale(a.dataset.langChoice)));
+  const root = $('[data-lang-switch]');
+  if (!root) return;
+  const btn = $('[data-lang-toggle]', root);
+  const menu = $('[data-lang-menu]', root);
+  const items = () => $$('a', menu);
+  const open = on => {
+    menu.hidden = !on;
+    btn.setAttribute('aria-expanded', on ? 'true' : 'false');
+  };
+  btn.addEventListener('click', () => {
+    const on = menu.hidden;
+    open(on);
+    if (on) (menu.querySelector('[aria-current="true"]') || items()[0])?.focus();
+  });
+  root.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && !menu.hidden) {
+      open(false);
+      btn.focus();
+    }
+    if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && !menu.hidden) {
+      e.preventDefault();
+      const list = items();
+      const i = list.indexOf(document.activeElement);
+      list[(i + (e.key === 'ArrowDown' ? 1 : -1) + list.length) % list.length]?.focus();
+    }
+  });
+  document.addEventListener('click', e => {
+    if (!root.contains(e.target)) open(false);
+  });
+}
+
 /* ---------- Bandeau cookies ---------- */
 const COOKIE_KEY = 'dd-cookie-consent';
 function initCookies() {
@@ -558,6 +604,7 @@ function init() {
   initFilters();
   initTabs();
   initPrint();
+  initLangSwitch();
   initCookies();
   initForms();
   initCarousel();

@@ -10,7 +10,7 @@
   <div style="background: #0B4847; color: #FFFFFF; padding: 16px 18px; display: flex; gap: 14px; align-items: center">
     @if ($desktop)
       <span data-preview-icon-wrap @if ($fd['office']) hidden @endif style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.1); display: grid; place-items: center; flex-shrink: 0"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path data-preview-icon d="{{ $fd['icon'] }}"></path></svg></span>
-      <span data-preview-office @if (! $fd['office']) hidden @endif style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.1); display: grid; place-items: center; flex-shrink: 0; font-weight: 800">{{ $fd['office'] }}</span>
+      <span data-preview-office @if (! $fd['office']) hidden @endif style="width: 46px; height: 46px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.45); background: rgba(255,255,255,0.1); display: grid; place-items: center; flex-shrink: 0; overflow: hidden"><img data-preview-flag src="{{ $fd['office'] ? asset('img/flags/' . strtolower($fd['office']) . '.svg') : '' }}" alt="" width="30" height="22" class="site-flag" style="width: 30px; height: 22px"></span>
     @endif
     <span style="display: flex; flex-direction: column; gap: 5px; min-width: 0">
       <span data-preview-eyebrow style="font-size: 11px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; opacity: .82">{{ $fd['eyebrow'] }}</span>

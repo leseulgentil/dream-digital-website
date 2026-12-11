@@ -19,7 +19,7 @@ class CompanyProfileRequest extends FormRequest
             'profiles' => ['required', 'array'],
         ];
 
-        foreach (array_keys(CompanyProfile::ENTITY_COUNTRIES) as $countryCode) {
+        foreach ($this->postedCountries() as $countryCode) {
             foreach (CompanyProfile::LOCALES as $locale) {
                 $base = "profiles.{$countryCode}.{$locale}";
 
@@ -57,11 +57,24 @@ class CompanyProfileRequest extends FormRequest
         return $rules;
     }
 
+    /**
+     * Pays envoyés par le formulaire (un pays ajouté plus tard, comme le Kenya,
+     * n'oblige pas un ancien formulaire à le renvoyer).
+     *
+     * @return list<string>
+     */
+    private function postedCountries(): array
+    {
+        $posted = array_keys((array) $this->input('profiles', []));
+
+        return array_values(array_intersect(array_keys(CompanyProfile::ENTITY_COUNTRIES), $posted));
+    }
+
     public function prepareForValidation(): void
     {
         $profiles = $this->input('profiles', []);
 
-        foreach (array_keys(CompanyProfile::ENTITY_COUNTRIES) as $countryCode) {
+        foreach ($this->postedCountries() as $countryCode) {
             foreach (CompanyProfile::LOCALES as $locale) {
                 $profiles[$countryCode][$locale]['country_code'] = $countryCode;
                 $profiles[$countryCode][$locale]['locale'] = $locale;

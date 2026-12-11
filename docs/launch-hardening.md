@@ -140,8 +140,12 @@ dependances, build les assets, migre, seed, cache Laravel, lance le readiness
 public puis remet le site en ligne.
 
 Le workflow GitHub Actions `Deploy production` permet un dry-run SSH manuel
-avant de lancer ce script. Secrets attendus : `DD_PROD_HOST`, `DD_PROD_USER`,
-`DD_PROD_SSH_KEY`, `DD_PROD_PORT`, `DD_PROD_APP_DIR`.
+avant de lancer ce script. Secrets attendus (environnement GitHub `production`
+ou secrets du depot) : `DD_PROD_HOST`, `DD_PROD_USER`, `DD_PROD_SSH_KEY`,
+`DD_PROD_APP_DIR`, et `DD_PROD_PORT` (optionnel, 22 par defaut). Le workflow
+s'arrete avec un message clair si l'un d'eux manque. Le dry-run construit la
+branche dans un worktree temporaire : le site en ligne n'est jamais modifie.
+Le serveur doit tourner en PHP 8.4 minimum (CLI et PHP-FPM).
 
 ## 9. Bundle production
 
